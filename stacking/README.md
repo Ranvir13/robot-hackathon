@@ -1,0 +1,120 @@
+# Cup stacking track: sort paper cups by colour and nest them
+
+One SO-101 arm, one wrist camera. **MVP:** upright paper cups of a few colours stand on the
+table; the arm sorts them by colour and nests each colour into one cup (drop a cup into
+another: the cup funnels in, so ~10-15 mm of error is fine). **Stretch:** a 2+1 pyramid
+of upside-down cups (not built yet: it needs ~5 mm accuracy and a different grasp).
+
+## How it works
+
+```
+survey pose --(wrist JPEG)--> cups.py: colour blob + Hough rim circle -> pixel centres
+            --(homography)--> calibrate.py: pixel -> table XY mm (+ rim-height parallax)
+planner.py: deterministic sort-and-nest plan, or OpenAI plan from a goal sentence
+            (model only sees cup ids/colours/pixels, never outputs coordinates; validated,
+             falls back to the deterministic plan)
+runner.py:  per step: pick_cup -> place_into -> back to survey -> re-detect -> re-match ids
+skills.py:  move above the cup at carry height -> hover -> close-up visual re-centre
+            (P-control on pixel error, <= 10 mm/step, <= 6 steps) -> descend to rim ->
+            pinch -> lift -> check the camera sees the cup colour in the lower image
+tools.py:   register(iface) adds detect_cups / pick_cup / place_into / run_stack_plan
+```
+
+Code finds positions; the LLM only chooses order. Every motion is a `robot_skills.Robot`
+call (`move_to_pose` previews, `move_to_xyz` previews, `gripper`), each first sent to an
+`approve(name, args, preview)` callback (`robot_tools.ask_terminal` = y/N per move).
+Speeds default to 0.3 rad/s (0.15 for final descents), never above 0.5. z never below 20 mm.
+
+**Grasp:** pinch the rim from above, one finger inside the cup and one outside, at
+`rim_offset_mm` from the cup centre (default 38 mm toward the robot = the near rim),
+`grasp_depth_mm` below the rim top.
+
+## Files
+
+| File | What |
+| --- | --- |
+| `calibrate.py` | homography from 4 ArUco markers; `pixel_to_table`, `parallax_correct`, save/load `calibration.json`; human CLI |
+| `cups.py` | `detect_cups`, `nearest_blob` (close-up), `colour_fill` (grasp check), `match_cups` |
+| `skills.py` | `DEFAULT_CFG`, `survey`, `pick_cup`, `place_into`, `recentre`, `calibrate_gains` |
+| `planner.py` | `deterministic_plan`, `validate_plan`, `llm_plan`, `make_plan` |
+| `runner.py` | `run_plan` + human CLI (`--detect-only`, `--gains`, `--dry-run`, `--llm`) |
+| `tools.py` | `register(iface)` for `robot_tools.RobotInterface` / `agent.py` |
+| `test_offline.py` | synthetic images + a simulated FakeRobot (no robot, no network) |
+
+```sh
+.venv/bin/python -m stacking.test_offline        # from the repo root
+```
+
+## Settings a human must choose (`stacking/config.json` overrides `skills.DEFAULT_CFG`)
+
+```json
+{"cup_height_mm": 95, "nest_step_mm": 12, "rim_offset_mm": [-38, 0], "grasp_depth_mm": 12,
+ "z_hover_mm": 60, "z_carry_mm": 240, "place_clearance_mm": 15,
+ "gripper_open": 0.7, "gripper_closed": 0.05,
+ "centre_px": [160, 140], "place_centre_px": [160, 100], "px_to_mm": [[0, -0.5], [-0.5, 0]],
+ "grasp_region": [0.2, 0.6, 0.8, 1.0], "grasp_fill_min": 0.5}
+```
+
+- **Cups:** measure the real cup: height (`cup_height_mm`), rim radius (-> `rim_offset_mm`),
+  how much each nested cup raises the rim (`nest_step_mm`). Pick cup colours that match
+  `vision.COLOURS` (red/orange/yellow/green/blue) and tune those HSV ranges under venue light.
+  Keep cups >= 2 cm apart: touching same-colour cups merge into one blob.
+- **Heights:** `z_carry_mm` must clear every rim with a cup hanging from the gripper:
+  `z_carry >= tallest rim + cup_height - grasp_depth + clearance` (a 5-cup tower needs ~300).
+  Check that height is reachable over the whole work area.
+- **Gripper:** `gripper_open` must fit the rim wall between the fingers; `gripper_closed`
+  should pinch the paper without crushing it.
+- **Gains / pixels** (`centre_px`, `place_centre_px`, `px_to_mm`, `grasp_region`): see below.
+
+## Poses to teach (`uv run teach.py`)
+
+- `survey`: camera looking straight down at the cup area from ~35-45 cm, whole area in view,
+  no part of the arm in the picture. All detection happens here, so keep it fixed after
+  calibrating (re-teaching = re-calibrating).
+- Everything else is Cartesian from the config heights (carry / hover / rim). `move_to_xyz`
+  does not let us choose the gripper orientation (the server's projection picks it):
+  check in the dry run that the fingers point down and the jaw line crosses the rim.
+
+## Calibration (human, at the robot)
+
+1. **Homography.** Print ArUco DICT_4X4_50 markers 0-3 (~3-4 cm), tape them flat near the
+   corners of the cup area. Run `uv run python -m stacking.calibrate` (approve the move to
+   `survey`). It photographs the markers, then for each marker asks you to put the arm in
+   Manual ("Disable in place" in the console), guide the gripper tip onto the marker centre
+   and press Enter (it reads `tool_mm`). Use `--typed` to type XY instead. It prints the
+   reprojection error per marker: aim for < 3 mm; > 5 mm means a bad reading, redo it.
+   `--camera-offset x,y,z` (default 0,0,50 mm) is the camera position relative to the tool
+   point at survey; it is used to correct the rim-height parallax (rims are ~95 mm above
+   the plane the homography was made on). Residual error is removed by the close-up re-centre.
+2. **Detection check:** `uv run python -m stacking.runner --detect-only` -> prints cups and
+   writes `stacking/last_survey.jpg` with circles and ids. Each cup must appear exactly once.
+3. **Pinch pixel (`centre_px`).** By hand, put the gripper in the exact pinch spot on one
+   cup's rim at hover height (rim + `z_hover_mm`), look at the wrist image (console), and
+   write down the pixel of the cup centre. Do the same at carry height above a cup for
+   `place_centre_px` (it must be above the grasp region, which the held cup covers).
+4. **Gains.** `uv run python -m stacking.runner --gains red` hovers over a red cup, nudges
+   +8 mm X and +8 mm Y, measures how the cup moves in the image and prints `px_to_mm`.
+   Copy it into `config.json`. If re-centring oscillates, scale the matrix down (x0.7).
+5. **Grasp check.** Hold a cup in the gripper at carry height, look at the image: the cup
+   must fill `grasp_region`; set `grasp_fill_min` a bit below the measured fill and well
+   above what an empty gripper sees (a cup on the table below must not count).
+
+## Safe first-test order
+
+1. `test_offline` passes on your laptop.
+2. `--detect-only` with cups on the table (survey move only).
+3. **Dry run** with no grasp: `uv run python -m stacking.runner --dry-run`. The arm goes
+   above each cup at carry height, down to hover (60 mm above the rims), re-centres and goes
+   back up; the gripper never moves and it never descends to the rim. Watch the re-centre
+   converge (2-3 steps) and the fingers line up with the rim.
+4. One real pick and place, at the robot, approving each move, via the agent tools or
+   `python -m stacking.runner` with two cups of one colour.
+5. Full sort-and-nest with the deterministic plan, then `--llm --goal "..."`.
+
+Keep a hand on STOP. A failed place stops the run with `holding` set: take the cup by hand.
+
+## Integration
+
+Shared files are not edited. To give the OpenAI agent these tools, after creating the
+interface in `agent.py`: `from stacking import tools; tools.register(iface)` (it appends
+the specs to `robot_tools.TOOLS` and the names to `robot_tools.MOTION`).
