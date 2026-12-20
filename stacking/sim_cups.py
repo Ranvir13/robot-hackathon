@@ -251,7 +251,7 @@ class Trial:
                                height_mm=round(float(self.cup(src).qpos[2]*1000+HEIGHT), 2)))
         self.jaw = min(self.cfg.opening, self.jaw + .24)
 
-    def run(self, calls):
+    def run(self, calls, *, sources=('L', 'R')):
         src = None
         for action, param, *speeds in calls:
             if action == 'move_to_pose':
@@ -274,7 +274,7 @@ class Trial:
                 raise ValueError(action)
         if self.lowest < 10:
             self.issues.add('Fingertip below 10 mm table guard')
-        if self.held or len(self.drops) != 2:
+        if self.held or tuple(drop["source"] for drop in self.drops) != sources:
             self.issues.add('Incomplete plan')
         return dict(ok=not self.issues, issues=sorted(self.issues), drops=self.drops,
                     lowest_finger_mm=round(float(self.lowest), 1),

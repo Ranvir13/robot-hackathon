@@ -9,7 +9,7 @@ from stacking.sim_cups import CANDIDATE, simulate
 from stacking.sim_scene import ROOT
 
 
-def replay(path):
+def replay(path, *, pair=False):
     path.parent.mkdir(exist_ok=True, parents=True)
     width, height, fps = 960, 544, 15
     writer = imageio_ffmpeg.write_frames(
@@ -28,16 +28,16 @@ def replay(path):
             renderer = mj.Renderer(m, height=height, width=width)
         if label in ("above_L", "above_R", "grip_L", "grip_R"):
             source = label[-1]
-        if label == "Open" and previous == "R release":
+        if label == "Open" and previous == ("L release" if pair else "R release"):
             label = "Final stack"
         if label == "Open" and previous == "Final stack":
             label = previous
         part = "Left" if source == "L" else "Right"
         text = {
-            "Start": "Three yellow rims",
+            "Start": "Two yellow rims" if pair else "Three yellow rims",
             "Open": "Open gripper",
-            "above_M": f"{part} cup to centre",
-            "Final stack": "Three nested cups",
+            "above_M": "Carry to right cup" if pair else f"{part} cup to centre",
+            "Final stack": "Two nested cups" if pair else "Three nested cups",
         }.get(label, label)
         if label == f"above_{source}":
             text = f"Lift {part.lower()} cup" if d.qpos[5] < .12 else f"Approach {part.lower()} cup"
@@ -53,8 +53,9 @@ def replay(path):
         for pos, msg, colour, scale in (
                 ((22, 34), "SIMULATION", (255, 197, 56), .68),
                 ((196, 34), text, (247, 249, 251), .68),
-                ((770, 33), "SO-101    /    3 cups", (157, 183, 206), .58),
-                ((22, height+80), "Matched angles   /   45 deg spacing   /   7 mm assumed sag",
+                ((770, 33), f"SO-101    /    {2 if pair else 3} cups", (157, 183, 206), .58),
+                ((22, height+80), ("50 mm cups   /   70 mm rims   /   7 mm assumed sag" if pair else
+                                   "Matched angles   /   45 deg spacing   /   7 mm assumed sag"),
                  (198, 215, 230), .52),
                 ((740, height+80), "Grip is assumed", (255, 197, 56), .55)):
             cv2.putText(canvas, msg, pos, cv2.FONT_HERSHEY_SIMPLEX, scale, colour, 1, cv2.LINE_AA)
@@ -66,7 +67,11 @@ def replay(path):
         previous = label
 
     try:
-        result = simulate(CANDIDATE, draw)
+        if pair:
+            from stacking.sim_pair import simulate_pair
+            result = simulate_pair(draw)
+        else:
+            result = simulate(CANDIDATE, draw)
         if not result["ok"]:
             raise RuntimeError(result["issues"])
         print(result)
@@ -77,4 +82,9 @@ def replay(path):
 
 
 if __name__ == "__main__":
-    replay(ROOT / "logs" / "cup-stack-simulation.mp4")
+    import argparse
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--pair", action="store_true", help="use the two taped squares")
+    pair = parser.parse_args().pair
+    name = "pair-simulation.mp4" if pair else "cup-stack-simulation.mp4"
+    replay(ROOT / "logs" / name, pair=pair)

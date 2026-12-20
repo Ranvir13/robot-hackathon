@@ -44,6 +44,27 @@ class CupSimulation(unittest.TestCase):
         with self.assertRaises(ValueError):
             self.sim.Trial(replace(self.sim.CANDIDATE, carry=150, tilt=0))
 
+    def test_pair_on_taped_squares(self):
+        from stacking.sim_pair import simulate_pair
+        path = Path(self.sim.ROOT, "poses.json")
+        before = path.read_bytes()
+        result = simulate_pair()
+        self.assertEqual(path.read_bytes(), before)
+        self.assertTrue(result["ok"], result["issues"])
+        self.assertEqual([d["source"] for d in result["drops"]], ["L"])
+        self.assertAlmostEqual(result["drops"][0]["height_mm"], 66, delta=3)
+        self.assertGreater(result["drops"][0]["clearance_mm"], 10)
+        self.assertGreater(result["inner_margin_mm"], 0)
+
+    def test_pair_blocks_bad_alignment(self):
+        from stacking.sim_pair import simulate_pair
+        clip = simulate_pair(source_error=(5, 0))
+        self.assertFalse(clip["ok"])
+        self.assertLess(clip["inner_margin_mm"], 0)
+        miss = simulate_pair(target_error=(0, 8))
+        self.assertFalse(miss["ok"])
+        self.assertGreater(miss["drops"][0]["offset_mm"], 7)
+
 
 if __name__ == "__main__":
     unittest.main()

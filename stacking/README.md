@@ -39,6 +39,28 @@ the sync. The fake rehearsal needs no robot login or OpenAI key on the host.
 5. Revoke the simulated lease on the operator page and press Ctrl+C in the
    host terminal when finished.
 
+## Two cups on taped squares
+
+[Watch the two-cup simulation](results/pair-simulation.mp4). The arm starts
+at a measured 150 mm tool height. The left cup moves into the cup on the right.
+The model assumes a secure grasp, estimated cup positions and 7 mm of carry sag.
+It uses the same cup dimensions and contact model as the three-cup test below.
+The right cup occupies slot M in the physics model. The unused third cup is
+parked outside the work area.
+
+With the local RUA model files described below, run these offline commands.
+
+```sh
+uv run --frozen --with mujoco==3.5.0 python -m stacking.sim_pair
+MUJOCO_GL=egl uv run --frozen --with mujoco==3.5.0 --with imageio-ffmpeg python -m stacking.sim_replay --pair
+```
+
+The nominal run gave 14.6 mm of clearance over the receiving rim and a
+66 mm settled stack. The inner finger cleared the source wall by only 3 mm.
+Moving either cup by 5 mm in any one of four directions failed the simulation
+checks. Camera alignment, slip and real clearance still need physical verification.
+These commands do not write poses or connect to the robot.
+
 ## Colour sorting
 
 One SO-101 arm, one wrist camera. **MVP:** upright paper cups of a few colours stand on the
