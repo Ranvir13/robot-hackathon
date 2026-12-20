@@ -124,7 +124,11 @@ class Robot:
                 return
             print("[skills] refreshing RUA token")
             await self._close()
-            await self._open()
+            try:
+                await self._open()
+            except Exception:
+                self._expires = 0.0  # not connected: retry on the next call
+                raise
 
     async def __aenter__(self) -> "Robot":
         await self._open()
@@ -147,8 +151,13 @@ class Robot:
             raise SkillError(f"Could not enable the arm: {result}")
 
     async def stop(self) -> None:
-        """Brake and hold with torque on. Never waits for a token refresh."""
-        await self.arm.stop()
+        """Brake and hold with torque on. Reconnects once if the connection is dead."""
+        try:
+            await self.arm.stop()
+        except Exception:
+            self._expires = 0.0
+            await self.ensure_fresh()
+            await self.arm.stop()
 
     # ---- motion --------------------------------------------------------
     async def _run(self, steps, purpose: str, expected_revision: int | None = None) -> None:
