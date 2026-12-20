@@ -126,7 +126,7 @@ class Console:
             await self.robot.__aexit__(None, None, None)
 
     async def frame_loop(self) -> None:
-        from robot_tools import SIDE_CAMERA
+        from robot_tools import side_camera
         self.side_frame, n = None, 0
         while True:
             if not self.connected:
@@ -137,9 +137,10 @@ class Console:
                 self.frame_time = time.time()
                 self.frame_error = None
                 n += 1
-                if n % 3 == 0 and SIDE_CAMERA in (getattr(self.robot, "cameras", None) or []):
+                cam = side_camera(getattr(self.robot, "cameras", None))
+                if n % 3 == 0 and cam:
                     try:
-                        self.side_frame = await self.robot.get_jpeg(SIDE_CAMERA)
+                        self.side_frame = await self.robot.get_jpeg(cam)
                     except Exception:
                         self.side_frame = None
             except Exception as e:  # keep the feed alive

@@ -23,7 +23,15 @@ import vision
 from robot_skills import Robot, SkillError
 
 VISION_MODEL = os.environ.get("OPENAI_VISION_MODEL", "gpt-6.1-terra")
-SIDE_CAMERA = os.environ.get("RUA_SIDE_CAMERA", "iphone_side_13")  # phone streamed via RUA
+SIDE_CAMERA = os.environ.get("RUA_SIDE_CAMERA", "")  # phone streamed via RUA; "" = auto
+
+
+def side_camera(cameras) -> str | None:
+    """The phone camera: $RUA_SIDE_CAMERA, else any camera with 'phone' in its name."""
+    cams = list(cameras or [])
+    if SIDE_CAMERA in cams:
+        return SIDE_CAMERA
+    return next((c for c in cams if "phone" in c.lower()), None)
 MAX_RELATIVE_MM = 40.0  # biggest single Cartesian nudge
 MOTION = {"enable", "move_to_pose", "move_relative", "gripper"}
 
@@ -136,9 +144,10 @@ class RobotInterface:
         from openai import AsyncOpenAI
 
         images, names = [], []
-        if SIDE_CAMERA in (getattr(self.robot, "cameras", None) or []):
+        cam = side_camera(getattr(self.robot, "cameras", None))
+        if cam:
             try:
-                images.append(await self.robot.get_jpeg(SIDE_CAMERA))
+                images.append(await self.robot.get_jpeg(cam))
                 names.append("side view of the robot arm")
             except Exception:
                 pass
