@@ -9,6 +9,7 @@ dependencies = [
     "opencv-python",
     "numpy",
     "aiohttp>=3.14.5",
+    "sounddevice",
 ]
 
 [tool.uv]
