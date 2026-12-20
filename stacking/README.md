@@ -242,3 +242,41 @@ Keep a hand on STOP. A failed place stops the run with `holding` set: take the c
 Shared files are not edited. To give the OpenAI agent these tools, after creating the
 interface in `agent.py`: `from stacking import tools; tools.register(iface)` (it appends
 the specs to `robot_tools.TOOLS` and the names to `robot_tools.MOTION`).
+
+## Supervised fixed sequence on the SO-101
+
+`python -m stacking.fixed_stack` checks the saved positions offline. It never
+connects unless a human explicitly selects real mode. The fixed order is L into M,
+then the nested pair from M into R. No camera or model selects a target.
+
+**Hardware prerequisites**. Have the organiser resolve the stopped jaw and
+verify empty jaw travel before attempting any pickup. The assigned operator
+must validate the grip on both walls, placement, carry clearance, and the full
+swept path separately. A completed jaw command does not prove that a cup is
+held. Do not use the old generated poses or copy coordinates from the replay.
+
+The operator must record five measured positions in the unchanged workspace
+with the console's Teach feature. Use the organiser's supervised teaching procedure.
+
+| Position | Purpose |
+|---|---|
+| `carry_L` | Start and lift above the first rim |
+| `pinch_L` | First rim pinch |
+| `carry_M` | First release and lift of the pair |
+| `pinch_pair_M` | Pinch both nested walls at M |
+| `carry_R` | Release above the third cup |
+
+Use a single operator and controller. The runner starts with the empty arm
+already holding at `carry_L` at the tested opening. After the offline check and
+hardware prerequisites, the operator can use the following template with
+the assigned arm ID and the two tested jaw fractions.
+
+```sh
+python -m stacking.fixed_stack --real --arm "$ARM_ID" --opened "$TESTED_OPEN" --closed "$TESTED_CLOSE"
+```
+
+Review each preview and inspect the grip from outside the sweep before approving
+a lift or transfer. Keep RUA Stop accessible. A refusal, stale feedback, changed
+revision or stopped jaw halts the sequence. The script never enables, retries,
+releases on failure or performs automatic recovery. The operator must check
+the actual state with the organiser after any interruption.
