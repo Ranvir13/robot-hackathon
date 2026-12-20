@@ -139,7 +139,7 @@ if __name__ == "__main__":
     os.umask(0o077)
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--seconds", type=int, help="Stop after this many seconds")
-    parser.add_argument("--camera", default="iphone_side_13")
+    parser.add_argument("--camera", default="iphone_overhead_13")
     args = parser.parse_args()
     if args.seconds is not None and args.seconds <= 0:
         parser.error("--seconds must be positive")
