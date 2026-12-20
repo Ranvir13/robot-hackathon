@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Robot console</title>
+<style>
+:root{--bg:#0f1317;--panel:#171d23;--line:#2a333c;--ink:#e8edf2;--mute:#8d99a6;--acc:#ffd84a;--red:#e5383b;--ok:#3fb950}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 system-ui,sans-serif}
+header{display:flex;align-items:center;gap:14px;padding:10px 16px;border-bottom:1px solid var(--line);flex-wrap:wrap}
+header h1{font-size:18px;margin:0}
+.pill{font-size:13px;padding:3px 9px;border-radius:99px;background:var(--panel);border:1px solid var(--line)}
+.pill.holding,.pill.moving{border-color:var(--acc);color:var(--acc)}
+.pill.faulted{border-color:var(--red);color:var(--red)}
+main{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(320px,1fr);gap:16px;padding:16px}
+@media(max-width:900px){main{grid-template-columns:minmax(0,1fr)}}
+section{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:14px;margin-bottom:16px}
+h2{font-size:14px;color:var(--mute);margin:0 0 10px;font-weight:600}
+#cam{width:100%;aspect-ratio:4/3;background:#000;border-radius:6px;object-fit:contain;image-rendering:auto;display:block}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:6px 0}
+button,select,input{font:inherit;font-size:15px;color:var(--ink);background:#222a32;border:1px solid var(--line);border-radius:6px;padding:8px 12px;min-height:40px}
+button{cursor:pointer}button:hover{border-color:var(--mute)}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--acc);outline-offset:1px}
+button:disabled{opacity:.45;cursor:not-allowed}
+input[type=text]{flex:1}
+#stop{width:100%;min-height:64px;background:var(--red);border-color:var(--red);color:#fff;font-size:22px;font-weight:800;letter-spacing:.5px}
+.go{background:var(--acc);color:#111;border-color:var(--acc);font-weight:700}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
+td{padding:3px 6px;border-bottom:1px solid var(--line);font-size:14px}
+td:last-child{text-align:right}
+#preview{font-size:14px;margin-top:8px}
+#preview .big{color:var(--acc);font-weight:700}
+#log{height:180px;overflow:auto;font:13px/1.5 ui-monospace,monospace;color:var(--mute);background:#0b0e11;border-radius:6px;padding:8px}
+#log .fail{color:var(--red)}#log .done{color:var(--ok)}
+#answer{white-space:pre-wrap;font-size:14px;margin-top:8px}
+#dets{font:13px ui-monospace,monospace;color:var(--mute);margin-top:6px;max-height:90px;overflow:auto}
+.muted{color:var(--mute);font-size:13px}
+input[type=range]{flex:1;min-height:auto;padding:0}
+</style>
+</head>
+<body>
+<header>
+  <h1>Robot console</h1>
+  <span class="pill" id="mode">connecting…</span>
+  <span class="pill" id="busy">idle</span>
+  <span class="pill" id="token">token –</span>
+  <span class="muted">Space = STOP</span>
+</header>
+<main>
+<div>
+  <section>
+    <div class="row" style="margin-top:0">
+      <h2 style="margin:0">Wrist camera</h2>
+      <select id="vmode" aria-label="Overlay">
+        <option value="none">No overlay</option>
+        <option value="colour">Colour blobs</option>
+        <option value="aruco">ArUco markers</option>
+      </select>
+      <button id="snap">Save snapshot</button>
+      <span class="muted" id="fage"></span>
+    </div>
+    <img id="cam" alt="Wrist camera feed">
+    <div id="dets"></div>
+  </section>
+  <section>
+    <h2>Ask GPT about this frame</h2>
+    <div class="row"><input type="text" id="q" placeholder="What objects are on the table and where?"><button id="ask">Ask</button></div>
+    <div id="answer" class="muted"></div>
+  </section>
+  <section>
+    <h2>Log</h2>
+    <div id="log"></div>
+  </section>
+</div>
+<div>
+  <section>
+    <button id="stop">STOP</button>
+    <div class="row"><button id="enable">Enable (hold pose)</button><span class="muted">Disable / hand-guide from the RUA viewer.</span></div>
+  </section>
+  <section>
+    <h2>Arm state</h2>
+    <table id="joints"></table>
+  </section>
+  <section>
+    <h2>Move to taught pose</h2>
+    <div class="row">
+      <select id="pose" aria-label="Pose"></select>
+      <label class="muted" for="speed">speed</label>
+      <input type="range" id="speed" min="0.05" max="0.5" step="0.05" value="0.25">
+      <span id="speedv">0.25</span><span class="muted">rad/s</span>
+    </div>
+    <div class="row"><button id="prev">1 · Preview</button><button id="go" class="go" disabled>2 · Go</button></div>
+    <div id="preview" class="muted">Preview shows how far each joint will travel. Go stays locked until then.</div>
+  </section>
+  <section>
+    <h2>Gripper</h2>
+    <div class="row">
+      <input type="range" id="grip" min="0" max="1" step="0.05" value="0.5">
+      <span id="gripv">0.50</span>
+      <button id="gripgo">Set</button>
+    </div>
+    <div class="row"><button data-g="0">Close</button><button data-g="0.5">Half</button><button data-g="1">Open</button></div>
+  </section>
+  <section>
+    <h2>Teach pose (move the arm by hand first)</h2>
+    <div class="row"><input type="text" id="tname" placeholder="pose name, e.g. survey"><button id="teach">Save current</button></div>
+    <div class="row"><button id="del">Delete selected pose</button></div>
+  </section>
+  <section>
+    <h2>Speak (OpenAI TTS)</h2>
+    <div class="row"><input type="text" id="say" placeholder="Hello judges"></div>
+    <div class="row">
+      <select id="voice" aria-label="Voice">
+        <option>ash</option><option>alloy</option><option>ballad</option><option>coral</option><option>echo</option><option>sage</option><option>shimmer</option><option>verse</option>
+      </select>
+      <input type="text" id="style" placeholder="style, e.g. hype sports commentator">
+      <button id="sayb">Say</button>
+    </div>
+  </section>
+</div>
+</main>
+<script>
+{
+const $=id=>document.getElementById(id);
+let lastLog=0,token=null,busy=false;
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+async function api(path,data){
+  const r=await fetch(path,{method:data===undefined?'GET':'POST',headers:{'Content-Type':'application/json'},body:data===undefined?undefined:JSON.stringify(data)});
+  const txt=await r.text();let j;try{j=JSON.parse(txt)}catch{j={ok:false,error:txt}}
+  if(!r.ok||j.ok===false)throw new Error(j.error||txt||r.status);
+  return j;
+}
+function note(msg){const d=document.createElement('div');d.className='fail';d.textContent='! '+msg;$('log').append(d);$('log').scrollTop=1e9}
+async function act(btn,fn){btn.disabled=true;try{await fn()}catch(e){note(e.message)}finally{btn.disabled=false}}
+
+function frame(){
+  const img=new Image();
+  img.onload=()=>{$('cam').src=img.src;setTimeout(frame,250)};
+  img.onerror=()=>setTimeout(frame,1000);
+  img.src='/api/frame.jpg?mode='+$('vmode').value+'&t='+Date.now();
+}
+async function dets(){
+  const m=$('vmode').value;
+  if(m!=='none'){try{const j=await api('/api/detections?mode='+m);$('dets').textContent=j.detections.map(d=>d.kind==='aruco'?`aruco #${d.id} @ (${d.cx.toFixed(0)}, ${d.cy.toFixed(0)})`:`${d.colour} @ (${d.cx}, ${d.cy}) area ${d.area}`).join('\n')||'nothing detected'}catch(e){}}
+  else $('dets').textContent='';
+  setTimeout(dets,700);
+}
+let poseList='';
+async function state(){
+  try{
+    const s=await api('/api/state');
+    $('mode').textContent=s.arm+' · '+s.mode+(s.fault?' · '+s.fault:'');
+    $('mode').className='pill '+s.mode;
+    busy=!!s.busy;$('busy').textContent=s.busy||'idle';
+    $('token').textContent='token '+s.token_min_left+' min';
+    $('fage').textContent=s.frame_age_s!=null?`frame ${s.frame_age_s}s old`:'';
+    const rows=s.joint_names.map((n,i)=>`<tr><td>${esc(n)}</td><td>${s.joints_deg[i]??'–'}°</td></tr>`);
+    rows.push(`<tr><td>gripper</td><td>${s.gripper??'–'}</td></tr>`);
+    rows.push(`<tr><td>tool x, y, z</td><td>${s.tool_mm?s.tool_mm.join(', ')+' mm':'–'}</td></tr>`);
+    $('joints').innerHTML=rows.join('');
+    const pl=s.poses.join('|');
+    if(pl!==poseList){poseList=pl;const cur=$('pose').value;$('pose').innerHTML=s.poses.length?s.poses.map(p=>`<option>${esc(p)}</option>`).join(''):'<option value="">no poses yet</option>';if(s.poses.includes(cur))$('pose').value=cur}
+  }catch(e){$('mode').textContent='offline: '+e.message;$('mode').className='pill faulted'}
+  setTimeout(state,500);
+}
+async function logs(){
+  try{const j=await api('/api/log?after='+lastLog);for(const l of j.lines){lastLog=l.n;const d=document.createElement('div');d.className=/FAIL|error/.test(l.msg)?'fail':/DONE/.test(l.msg)?'done':'';d.textContent=l.t+'  '+l.msg;$('log').append(d)}if(j.lines.length)$('log').scrollTop=1e9}catch(e){}
+  setTimeout(logs,800);
+}
+function lockGo(){token=null;$('go').disabled=true}
+
+$('stop').onclick=()=>api('/api/stop',{}).catch(e=>note(e.message));
+document.addEventListener('keydown',e=>{if(e.code==='Space'&&!/INPUT|SELECT|TEXTAREA/.test(document.activeElement.tagName)){e.preventDefault();$('stop').click()}});
+$('enable').onclick=e=>act(e.target,()=>api('/api/enable',{}));
+$('speed').oninput=()=>{$('speedv').textContent=(+$('speed').value).toFixed(2);lockGo()};
+$('pose').onchange=lockGo;
+$('prev').onclick=e=>act(e.target,async()=>{
+  lockGo();
+  const p=await api('/api/preview',{pose:$('pose').value,speed:+$('speed').value});
+  token=p.token;
+  $('preview').innerHTML=`<table>${p.travel.map(t=>`<tr><td>${esc(t.joint)}</td><td>${t.from_deg}° → ${t.to_deg}°</td><td>${t.delta_deg>0?'+':''}${t.delta_deg}°</td></tr>`).join('')}</table><p>Largest move <span class="big">${p.max_delta_deg}°</span> at ${p.speed} rad/s. Server check OK. Go is valid for 60 s.</p>`;
+  $('go').disabled=false;
+  setTimeout(()=>{if(token===p.token)lockGo()},60000);
+});
+$('go').onclick=e=>act(e.target,async()=>{
+  const t=token;lockGo();
+  if(!confirm(`Move the arm to "${$('pose').value}" now?`))return;
+  await api('/api/go',{token:t});
+});
+$('grip').oninput=()=>$('gripv').textContent=(+$('grip').value).toFixed(2);
+const grip=v=>{if(confirm(`Move the gripper to ${v}?`))return api('/api/gripper',{opening:v})};
+$('gripgo').onclick=e=>act(e.target,()=>grip(+$('grip').value));
+document.querySelectorAll('[data-g]').forEach(b=>b.onclick=()=>act(b,()=>grip(+b.dataset.g)));
+$('teach').onclick=e=>act(e.target,async()=>{await api('/api/teach',{name:$('tname').value});$('tname').value=''});
+$('del').onclick=e=>act(e.target,async()=>{const n=$('pose').value;if(n&&confirm(`Delete pose "${n}"?`))await api('/api/delete_pose',{name:n})});
+$('snap').onclick=e=>act(e.target,()=>api('/api/snapshot',{}));
+$('sayb').onclick=e=>act(e.target,()=>api('/api/say',{text:$('say').value,voice:$('voice').value,style:$('style').value}));
+$('ask').onclick=e=>act(e.target,async()=>{$('answer').textContent='thinking…';const j=await api('/api/ask',{question:$('q').value});$('answer').textContent=`${j.answer}\n\n(${j.model}, ${j.seconds}s)`});
+$('q').addEventListener('keydown',e=>{if(e.key==='Enter')$('ask').click()});
+
+frame();dets();state();logs();
+}
+</script>
+</body>
+</html>

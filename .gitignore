@@ -1,0 +1,20 @@
+# secrets
+.env
+.env.*
+*.key
+*token*
+credentials*.json
+
+# python / uv
+.venv/
+__pycache__/
+*.pyc
+
+# robot data
+snapshots/
+*.wav
+*.mp3
+
+# vendored SDK docs clone (has its own repo)
+rua-docs/
+plan/
