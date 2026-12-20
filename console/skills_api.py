@@ -43,6 +43,9 @@ WHITELIST: dict[str, tuple] = {
     "place_into": ("NEST INTO", "target", "stacking", True, "place_into", {}),
     "run_stack_plan": ("STACK EVERYTHING BY COLOUR", None, "stacking", True, "run_stack_plan",
                        {"goal": "nest each colour into one stack", "use_llm": False}),
+    "pick_spot": ("PICK FROM", "spot", "stacking", True, "pick_spot", {}),
+    "drop_on": ("DROP ONTO", "spot", "stacking", True, "drop_on", {}),
+    "stack_spots": ("STACK ALL ONTO M", None, "stacking", True, "stack_spots", {"target": "M"}),
     "pick_cube": ("PICK CUBE", None, "throwing", True, "pick_cube", {}),
     "drop_shot": ("DROP SHOT", None, "throwing", True, "drop_shot", {}),
     "throw": ("THROW", None, "throwing", True, "throw", {"preset": "soft"}),
@@ -52,7 +55,7 @@ WHITELIST: dict[str, tuple] = {
     "check_grasp": ("CHECK GRASP", None, "core", False, "check_grasp", {}),
     "say": ("SAY", None, "core", False, "say", {}),
 }
-ALLOWED_ARGS = {"pick_cup": {"cup_id"}, "place_into": {"target_id"}, "say": {"text"},
+ALLOWED_ARGS = {"pick_spot": {"spot"}, "drop_on": {"spot"}, "stack_spots": {"target"}, "pick_cup": {"cup_id"}, "place_into": {"target_id"}, "say": {"text"},
                 "run_stack_plan": {"goal", "use_llm"}, "throw": {"preset"}, "score_shot": {"use_llm"}}
 
 source_var: contextvars.ContextVar[str] = contextvars.ContextVar("source", default="cli")
@@ -126,10 +129,19 @@ class SkillAPI:
             pass
         return web.json_response({
             "ok": True, "mode": mode, "robot_online": online, "lease_s_left": self.lease_left(),
-            "busy": self.c.busy, "holding": self.holding, "objects": self.objects,
+            "busy": self.c.busy, "holding": self.holding, "objects": self.objects + self.spot_objects(),
             "skills": self.skills_list(), "last_result": self.last_result,
             "survey_id": self.survey_id,
         })
+
+    def spot_objects(self) -> list[dict]:
+        try:
+            from stacking.spots import taught_spots
+            st = getattr(self.c.iface, "spot_state", {"count": {}})
+            return [{"id": s, "kind": "spot", "colour": None, "px": 0, "py": 0,
+                     "cups": st["count"].get(s, 0)} for s in taught_spots()]
+        except Exception:
+            return []
 
     async def frame(self, request):
         """Live frame; with overlay=labels and a survey: live on top, last survey (labelled) below."""
@@ -243,6 +255,10 @@ class SkillAPI:
             self.survey_id += 1
         elif name == "pick_cup":
             self.holding = args.get("cup_id")
+        elif name == "pick_spot":
+            self.holding = f"cup from {args.get('spot')}"
+        elif name in ("drop_on", "stack_spots"):
+            self.holding = None
         elif name == "pick_cube":
             self.holding = "cube"
         elif name in ("place_into", "drop_shot", "throw", "run_stack_plan"):

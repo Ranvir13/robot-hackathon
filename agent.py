@@ -23,7 +23,7 @@ from robot_tools import RobotInterface, ask_terminal, deny_all
 
 def register_tracks(iface: RobotInterface) -> None:
     """Add idea-specific skills (each track has register(iface))."""
-    for mod in ("stacking.tools", "throwing.tools"):
+    for mod in ("stacking.tools", "stacking.spots", "throwing.tools"):
         try:
             __import__(mod, fromlist=["register"]).register(iface)
         except ModuleNotFoundError:

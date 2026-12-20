@@ -142,11 +142,25 @@ class Robot:
         await self.ensure_fresh()
         return await self.arm.state()
 
+    async def _session_retry(self, fn):
+        """Run fn(); if the server dropped our session (controller outage), reconnect once and
+        retry. Safe: 'Connect to the robot first' means the request was rejected unstarted."""
+        try:
+            return await fn()
+        except Exception as e:
+            if "Connect to the robot first" not in str(e):
+                raise
+            print("[skills] session dropped by server; reconnecting")
+            self._expires = 0.0
+            await self.ensure_fresh()
+            return await fn()
+
     async def enable(self) -> None:
         """Power the motors, holding the current pose (no motion)."""
+        await self.ensure_fresh()
         if (await self.state()).mode == ArmMode.holding:
             return
-        result = await self.arm.enable()
+        result = await self._session_retry(lambda: self.arm.enable())
         if not result.completed:
             raise SkillError(f"Could not enable the arm: {result}")
 
@@ -162,8 +176,8 @@ class Robot:
     # ---- motion --------------------------------------------------------
     async def _run(self, steps, purpose: str, expected_revision: int | None = None) -> None:
         await self.ensure_fresh()
-        result = await self.arm.run_job(steps, purpose=purpose,
-                                        expected_revision=expected_revision)
+        result = await self._session_retry(lambda: self.arm.run_job(
+            steps, purpose=purpose, expected_revision=expected_revision))
         if not isinstance(result.phase, JobRunCompleted):
             raise SkillError(f"{purpose!r} did not complete: {result.phase}")
 

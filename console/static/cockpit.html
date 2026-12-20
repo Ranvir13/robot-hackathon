@@ -109,6 +109,10 @@ function expandSkill(s, objects) {
     const key = s.needs === 'cup' ? 'cup_id' : 'target_id';
     return cups.map(o => ({text: `${verb} ${o.id}`, skill: s.name, args: {...base, [key]: o.id}, motion}));
   }
+  if (s.needs === 'spot') {
+    const spots = objects.filter(o => o.kind === 'spot');
+    return spots.map(o => ({text: `${label} ${o.id}`, skill: s.name, args: {...base, spot: o.id}, motion}));
+  }
   if (s.name === 'throw' && !s.args) {   // fixed presets only, never raw params
     return ['soft', 'medium'].map(p => ({text: `THROW ${p.toUpperCase()}`, skill: 'throw', args: {preset: p}, motion}));
   }
