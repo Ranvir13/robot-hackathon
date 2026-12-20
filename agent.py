@@ -17,7 +17,17 @@ import os
 from openai import AsyncOpenAI
 
 from robot_skills import Robot
-from robot_tools import TOOLS, RobotInterface, ask_terminal, deny_all
+import robot_tools
+from robot_tools import RobotInterface, ask_terminal, deny_all
+
+
+def register_tracks(iface: RobotInterface) -> None:
+    """Add idea-specific skills (each track has register(iface))."""
+    for mod in ("stacking.tools", "throwing.tools"):
+        try:
+            __import__(mod, fromlist=["register"]).register(iface)
+        except ModuleNotFoundError:
+            pass
 
 MODEL = os.environ.get("OPENAI_AGENT_MODEL", "gpt-6.3-astra")
 INSTRUCTIONS = """You control a 5-joint SO-101 robot arm with a gripper through tools.
@@ -41,11 +51,12 @@ def image_message(jpeg: bytes, note: str) -> dict:
 async def run(goal: str, model: str, max_turns: int, allow_motion: bool) -> None:
     async with Robot() as robot, AsyncOpenAI() as client:
         iface = RobotInterface(robot, approve=ask_terminal if allow_motion else deny_all)
+        register_tracks(iface)
         first = await robot.get_wrist_jpeg()
         pending: list = [{"role": "user", "content": goal}, image_message(first, "Current wrist view.")]
         previous = None
         for turn in range(1, max_turns + 1):
-            r = await client.responses.create(model=model, instructions=INSTRUCTIONS, tools=TOOLS,
+            r = await client.responses.create(model=model, instructions=INSTRUCTIONS, tools=robot_tools.SPECS,
                                               input=pending, previous_response_id=previous)
             previous, pending = r.id, []
             calls = [o for o in r.output if o.type == "function_call"]
