@@ -58,3 +58,16 @@ uv run realtime_agent.py --server http://127.0.0.1:8800   # voice agent (needs l
 - Motion is LOCKED until the operator clicks "Allow motion 2 min / 5 min" on http://127.0.0.1:8800 (localhost only).
 - Remote clients can only reach the cockpit, scene, frame, skill and stop endpoints. Every call is logged in `logs/skills.jsonl`.
 - Tests: `console/test_skill_server.py` (25 safety checks), `test_realtime_agent.py`.
+
+## Stacking show (the demo)
+
+```sh
+uv run demo.py --fake          # rehearse offline
+uv run demo.py                 # real arm: GPT plans + commentates, asks y/N once
+```
+- 3 taught table spots **L, M, R** (`stacking/spots.py`): `grip_X` (rim pinch) and `above_X` (carry height)
+  in `poses.json`; L and R are M rotated ±40° at the base.
+- `pick_spot` → GPT (`gpt-6.1-terra`) checks the side camera (iPhone streamed via RUA, `RUA_SIDE_CAMERA`)
+  that the cup is off the table, re-grips once if not. `drop_on` releases over the target so it nests.
+- `gpt-6.3-astra` plans the order and writes the hype lines; commentary never blocks the motion.
+- Skydive cockpit shows the side view + wrist camera and has PICK FROM / DROP ONTO / STACK ALL buttons.

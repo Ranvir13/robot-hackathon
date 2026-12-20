@@ -23,6 +23,7 @@ import vision
 from robot_skills import Robot, SkillError
 
 VISION_MODEL = os.environ.get("OPENAI_VISION_MODEL", "gpt-6.1-terra")
+SIDE_CAMERA = os.environ.get("RUA_SIDE_CAMERA", "iphone_side_13")  # phone streamed via RUA
 MAX_RELATIVE_MM = 40.0  # biggest single Cartesian nudge
 MOTION = {"enable", "move_to_pose", "move_relative", "gripper"}
 
@@ -130,22 +131,33 @@ class RobotInterface:
         return {"image_size": [320, 240], "detections": dets[:12]}
 
     async def tool_check_grasp(self) -> dict:
+        """GPT vision: is a cup held in the gripper and off the table? Uses the side camera
+        (phone) when RUA lists it, plus the wrist camera."""
         from openai import AsyncOpenAI
 
-        jpeg = await self.robot.get_wrist_jpeg()
+        images, names = [], []
+        if SIDE_CAMERA in (getattr(self.robot, "cameras", None) or []):
+            try:
+                images.append(await self.robot.get_jpeg(SIDE_CAMERA))
+                names.append("side view of the robot arm")
+            except Exception:
+                pass
+        images.append(await self.robot.get_wrist_jpeg())
+        names.append("wrist camera above the gripper, looking at its fingers")
+        content = [{"type": "input_text", "text":
+                    "Robot arm with a two-finger gripper. Images: " + "; ".join(
+                        f"#{i + 1} {n}" for i, n in enumerate(names)) +
+                    ". Is a paper cup held by the gripper AND lifted off the table (not resting "
+                    "on it)? Answer 'yes' or 'no' first, then a few words."}]
+        content += [{"type": "input_image", "image_url": "data:image/jpeg;base64," +
+                     base64.b64encode(j).decode()} for j in images]
         async with AsyncOpenAI() as client:
-            r = await client.responses.create(
-                model=VISION_MODEL,
-                input=[{"role": "user", "content": [
-                    {"type": "input_text", "text":
-                        "Wrist camera above a robot gripper, looking at its fingers. Is an object "
-                        "held between the fingers? Answer 'yes' or 'no', then a few words."},
-                    {"type": "input_image",
-                     "image_url": "data:image/jpeg;base64," + base64.b64encode(jpeg).decode()},
-                ]}],
-            )
+            r = await client.responses.create(model=VISION_MODEL,
+                                              input=[{"role": "user", "content": content}])
         text = r.output_text.strip()
-        return {"holding": text.lower().startswith("yes"), "detail": text}
+        self.last_jpeg = images[0]
+        return {"holding": text.lower().startswith("yes"), "detail": text,
+                "used_side_camera": len(images) > 1}
 
     async def tool_say(self, text: str, style: str = "") -> dict:
         await say.speak_async(text, instructions=style or None)

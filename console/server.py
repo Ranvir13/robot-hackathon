@@ -81,6 +81,11 @@ class Console:
         self.api = SkillAPI(self, key)
         self.iface = RobotInterface(self.robot, approve=self.api.approve)
         register_tracks(self.iface)
+        self.voice = None
+        if os.environ.get("OPENAI_API_KEY") and not fake and os.environ.get("NARRATE", "1") != "0":
+            from demo import Voice
+            self.voice = Voice(True)
+            self.iface.narrate = self.voice.say
         self.cockpit_url = ""
         self.frame: bytes | None = None
         self.frame_time = 0.0
@@ -121,6 +126,8 @@ class Console:
             await self.robot.__aexit__(None, None, None)
 
     async def frame_loop(self) -> None:
+        from robot_tools import SIDE_CAMERA
+        self.side_frame, n = None, 0
         while True:
             if not self.connected:
                 await asyncio.sleep(1.0)
@@ -129,6 +136,12 @@ class Console:
                 self.frame = await self.robot.get_wrist_jpeg()
                 self.frame_time = time.time()
                 self.frame_error = None
+                n += 1
+                if n % 3 == 0 and SIDE_CAMERA in (getattr(self.robot, "cameras", None) or []):
+                    try:
+                        self.side_frame = await self.robot.get_jpeg(SIDE_CAMERA)
+                    except Exception:
+                        self.side_frame = None
             except Exception as e:  # keep the feed alive
                 if str(e) != self.frame_error:
                     log(f"camera error: {e}")
@@ -169,6 +182,8 @@ async def index(_):
 
 
 async def frame(request):
+    if request.query.get("cam") == "side" and getattr(C, "side_frame", None):
+        return web.Response(body=C.side_frame, content_type="image/jpeg", headers={"Cache-Control": "no-store"})
     if request.query.get("overlay") == "labels" or not is_local(request):
         return await C.api.frame(request)
     if C.frame is None:

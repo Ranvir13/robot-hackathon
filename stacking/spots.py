@@ -14,6 +14,7 @@ Every motion goes through iface.approve (lease on the skill server, y/N in the C
 """
 
 import asyncio
+import os
 
 import robot_tools
 from robot_skills import SkillError, load_poses
@@ -22,6 +23,8 @@ SPOTS = ["L", "M", "R"]
 SPEED = 0.35        # rad/s for travel (cap 0.5)
 SPEED_SLOW = 0.2    # rad/s for the last move onto the rim
 OPEN, CLOSED = 0.7, 0.05
+VERIFY = os.environ.get("SPOTS_VERIFY", "1") != "0"   # GPT checks each lift (side camera)
+RETRIES = 1                                            # re-grip once if the check says no
 
 SPECS = [
     robot_tools._fn("pick_spot", "Pick the top cup standing on a taught table spot by its rim, "
@@ -62,8 +65,36 @@ def register(iface: robot_tools.RobotInterface) -> None:
         await iface._approved("gripper", {"opening": opening, "why": why})
         await iface.robot.gripper(opening)
 
+    def narrate(text: str) -> None:
+        """Fire-and-forget commentary if the caller installed iface.narrate."""
+        fn = getattr(iface, "narrate", None)
+        if fn:
+            fn(text)
+
+    async def verify() -> dict:
+        if os.environ.get("SPOTS_VERIFY", "1") == "0":
+            return {"holding": True, "detail": "not checked"}
+        try:
+            return await iface.tool_check_grasp()
+        except Exception as e:  # vision down: don't block the demo
+            return {"holding": True, "detail": f"check skipped: {e}"}
+
     async def tool_pick_spot(spot: str) -> dict:
         s = _spot(spot)
+        last = None
+        for attempt in range(RETRIES + 1):
+            r = await _pick_once(s)
+            last = await verify()
+            if last["holding"]:
+                narrate(f"Got the cup from {s}.")
+                st["holding"], st["count"][s] = s, st["count"][s] - 1
+                return {**r, "verified": last["detail"], "attempts": attempt + 1}
+            narrate("Missed it. Let me try that again." if attempt < RETRIES else "No luck.")
+            await grip(OPEN, "release missed grasp")
+            await pose(f"above_{s}")
+        raise SkillError(f"grasp failed on {s} after {RETRIES + 1} tries: {last['detail']}")
+
+    async def _pick_once(s: str) -> dict:
         if st["holding"]:
             raise SkillError(f"already holding a cup from {st['holding']}; drop_on a spot first")
         if st["count"].get(s, 0) < 1:
@@ -76,13 +107,13 @@ def register(iface: robot_tools.RobotInterface) -> None:
         await grip(CLOSED, f"pinch rim on {s}")
         await asyncio.sleep(0.3)
         await pose(f"above_{s}", SPEED_SLOW)
-        st["holding"], st["count"][s] = s, st["count"][s] - 1
-        return {"picked_from": s, "note": "rim pinch; use check_grasp to confirm"}
+        return {"picked_from": s}
 
     async def tool_drop_on(spot: str) -> dict:
         s = _spot(spot)
         if not st["holding"]:
             raise SkillError("not holding a cup (pick_spot first)")
+        narrate(f"Carrying it over to {s}.")
         await pose(f"above_{s}")
         await grip(OPEN, f"release over {s}")
         await asyncio.sleep(0.5)

@@ -149,16 +149,22 @@ class SkillAPI:
         live = self.c.frame
         if live is None:
             raise web.HTTPServiceUnavailable(text="no frame yet")
-        if request.query.get("overlay") != "labels" or self.survey_jpeg is None:
+        side = getattr(self.c, "side_frame", None)
+        if request.query.get("overlay") != "labels" or (self.survey_jpeg is None and side is None):
             return web.Response(body=live, content_type="image/jpeg",
                                 headers={"Cache-Control": "no-store"})
-        jpeg = await asyncio.to_thread(self._compose, live)
+        jpeg = await asyncio.to_thread(self._compose, live, side if self.survey_jpeg is None else None)
         return web.Response(body=jpeg, content_type="image/jpeg", headers={"Cache-Control": "no-store"})
 
-    def _compose(self, live: bytes) -> bytes:
+    def _compose(self, live: bytes, side: bytes | None = None) -> bytes:
         def dec(b):
             return cv2.resize(cv2.imdecode(np.frombuffer(b, np.uint8), cv2.IMREAD_COLOR), (480, 360))
-        a, b = dec(live), dec(self.survey_jpeg)
+        a, b = dec(live), dec(side or self.survey_jpeg)
+        if side is not None:
+            for img, title in ((a, "WRIST CAMERA"), (b, "SIDE VIEW")):
+                cv2.rectangle(img, (0, 0), (480, 30), (0, 0, 0), -1)
+                cv2.putText(img, title, (8, 22), cv2.FONT_HERSHEY_SIMPLEX, 0.7, (255, 255, 255), 2)
+            return cv2.imencode(".jpg", np.vstack([b, a]), [cv2.IMWRITE_JPEG_QUALITY, 80])[1].tobytes()
         for o in self.objects:
             p = (int(o["px"] * 1.5), int(o["py"] * 1.5))
             cv2.circle(b, p, 6, (255, 255, 255), -1)
