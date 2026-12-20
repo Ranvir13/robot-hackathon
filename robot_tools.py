@@ -22,7 +22,7 @@ import say
 import vision
 from robot_skills import Robot, SkillError
 
-VISION_MODEL = os.environ.get("OPENAI_VISION_MODEL", "gpt-6.3-astra")
+VISION_MODEL = os.environ.get("OPENAI_VISION_MODEL", "gpt-6.1-terra")
 MAX_RELATIVE_MM = 40.0  # biggest single Cartesian nudge
 MOTION = {"enable", "move_to_pose", "move_relative", "gripper"}
 

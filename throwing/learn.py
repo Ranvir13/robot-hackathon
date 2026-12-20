@@ -90,7 +90,7 @@ def rule(params: dict, result: str, cfg: dict) -> tuple[dict, dict | None]:
 async def llm_choice(params: dict, result: dict, log: list[dict], cfg: dict) -> dict:
     from openai import AsyncOpenAI
 
-    model = os.environ.get("OPENAI_AGENT_MODEL", "gpt-6.3-astra")
+    model = os.environ.get("OPENAI_AGENT_MODEL", "gpt-6.1-terra")
     brief = (
         "A robot arm lobs a cube at a cup. After each throw you choose ONE knob to nudge "
         "by a fixed small step: swing_speed (rad/s, faster = farther), release_lead "

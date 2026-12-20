@@ -14,7 +14,7 @@ import json
 import math
 import os
 
-MODEL = os.environ.get("OPENAI_AGENT_MODEL", "gpt-6.3-astra")
+MODEL = os.environ.get("OPENAI_AGENT_MODEL", "gpt-6.1-terra")
 IMAGE_CENTRE = (160, 120)
 
 PLAN_SCHEMA = {

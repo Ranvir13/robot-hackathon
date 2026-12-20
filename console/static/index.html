@@ -80,6 +80,12 @@ input[type=range]{flex:1;min-height:auto;padding:0}
     <div class="row"><button id="enable">Enable (hold pose)</button><span class="muted">Disable / hand-guide from the RUA viewer.</span></div>
   </section>
   <section>
+    <h2>Skydive / voice motion lease</h2>
+    <div class="row"><span class="pill" id="lease">LOCKED</span><span class="muted" id="ckurl"></span></div>
+    <div class="row"><button id="l2" class="go">Allow motion 2 min</button><button id="l5" class="go">Allow 5 min</button><button id="l0">Revoke</button></div>
+    <div id="audit" class="muted" style="white-space:pre-wrap;font:12px ui-monospace,monospace;max-height:120px;overflow:auto"></div>
+  </section>
+  <section>
     <h2>Arm state</h2>
     <table id="joints"></table>
   </section>
@@ -156,6 +162,8 @@ async function state(){
     $('mode').className='pill '+s.mode;
     busy=!!s.busy;$('busy').textContent=s.busy||'idle';
     $('token').textContent='token '+s.token_min_left+' min';
+    const L=s.lease_s_left;$('lease').textContent=L>0?`MOTION ALLOWED ${Math.floor(L/60)}:${String(L%60).padStart(2,'0')}`:'LOCKED';$('lease').className='pill '+(L>0?'holding':'');
+    $('ckurl').textContent=(s.fake?'[FAKE] ':'')+'cockpit: '+s.cockpit_url;
     $('fage').textContent=s.frame_age_s!=null?`frame ${s.frame_age_s}s old`:'';
     const rows=s.joint_names.map((n,i)=>`<tr><td>${esc(n)}</td><td>${s.joints_deg[i]??'–'}°</td></tr>`);
     rows.push(`<tr><td>gripper</td><td>${s.gripper??'–'}</td></tr>`);
@@ -201,7 +209,10 @@ $('sayb').onclick=e=>act(e.target,()=>api('/api/say',{text:$('say').value,voice:
 $('ask').onclick=e=>act(e.target,async()=>{$('answer').textContent='thinking…';const j=await api('/api/ask',{question:$('q').value});$('answer').textContent=`${j.answer}\n\n(${j.model}, ${j.seconds}s)`});
 $('q').addEventListener('keydown',e=>{if(e.key==='Enter')$('ask').click()});
 
-frame();dets();state();logs();
+const lease=sec=>api('/api/lease',{seconds:sec}).catch(e=>note(e.message));
+$('l2').onclick=()=>lease(120);$('l5').onclick=()=>lease(300);$('l0').onclick=()=>lease(0);
+async function audit(){try{const j=await api('/api/audit');$('audit').textContent=j.lines.slice(-8).reverse().map(l=>`${l.t} ${l.source||''} ${l.skill||l.motion||l.event} ${l.ok===false?'✗ '+(l.error||''):'✓'}`).join('\n')}catch(e){}setTimeout(audit,1500)}
+frame();dets();state();logs();audit();
 }
 </script>
 </body>

@@ -29,7 +29,7 @@ def register_tracks(iface: RobotInterface) -> None:
         except ModuleNotFoundError:
             pass
 
-MODEL = os.environ.get("OPENAI_AGENT_MODEL", "gpt-6.3-astra")
+MODEL = os.environ.get("OPENAI_AGENT_MODEL", "gpt-6.1-terra")
 INSTRUCTIONS = """You control a 5-joint SO-101 robot arm with a gripper through tools.
 The only camera is on the wrist, above the gripper, looking toward the fingers.
 Rules:

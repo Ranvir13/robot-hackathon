@@ -10,6 +10,14 @@ Safety model:
   preview is passed to the server, which refuses the move if the arm changed.
 - Speeds are clamped in robot_skills (SPEED_LIMIT). One motion at a time.
 - Stop is always accepted, even while another motion runs.
+
+Skydive / voice (docs/PLAN_skydive.md): `--lan` serves the cockpit to the venue
+network with a random key; remote clients reach ONLY the cockpit, scene, frame,
+skill and stop endpoints. Motion skills need a lease armed on this operator page.
+`--fake` runs everything against a simulated table (no robot, no network).
+
+    uv run console/server.py --lan            # prints the cockpit URL for Skydive
+    uv run console/server.py --fake --lan     # rehearse without the arm
 """
 
 import argparse
@@ -27,17 +35,22 @@ from aiohttp import web
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
+sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 import robot_skills  # noqa: E402
 import say  # noqa: E402
 import vision  # noqa: E402
+from agent import register_tracks  # noqa: E402
 from robot_skills import Robot, SkillError  # noqa: E402
+from robot_tools import RobotInterface  # noqa: E402
+from skills_api import SkillAPI, is_local  # noqa: E402
 
 STATIC = Path(__file__).resolve().parent / "static"
 SNAPSHOTS = ROOT / "snapshots"
 FRAME_PERIOD_S = 0.25
 PREVIEW_TTL_S = 60
-VISION_MODEL = os.environ.get("OPENAI_VISION_MODEL", "gpt-6.3-astra")
+VISION_MODEL = os.environ.get("OPENAI_VISION_MODEL", "gpt-6.1-terra")
+REMOTE_OK = ("/cockpit", "/api/scene", "/api/frame.jpg", "/api/stop", "/api/skill/")
 
 LOG: collections.deque = collections.deque(maxlen=300)
 _seq = 0
@@ -50,9 +63,25 @@ def log(msg: str) -> None:
     print(f"[console] {msg}", flush=True)
 
 
+def make_fake_robot():
+    """Simulated table with 5 cups (stacking test world). No network, no motion."""
+    from stacking import calibrate, skills as st_skills
+    from stacking.test_offline import WORLD, SimRobot, make_cal
+
+    cal = make_cal()
+    calibrate.load = lambda *a, **k: cal  # the sim camera's true homography
+    return SimRobot(WORLD, st_skills.load_cfg(path=Path("/nonexistent")))
+
+
 class Console:
-    def __init__(self, record: bool) -> None:
-        self.robot = Robot(record=record)
+    def __init__(self, record: bool, fake: bool = False, key: str | None = None) -> None:
+        self.fake = fake
+        self.robot = make_fake_robot() if fake else Robot(record=record)
+        self.log_fn = log
+        self.api = SkillAPI(self, key)
+        self.iface = RobotInterface(self.robot, approve=self.api.approve)
+        register_tracks(self.iface)
+        self.cockpit_url = ""
         self.frame: bytes | None = None
         self.frame_time = 0.0
         self.frame_error: str | None = None
@@ -62,7 +91,10 @@ class Console:
 
     async def start(self, app) -> None:
         await self.robot.__aenter__()
-        log(f"connected: arm={self.robot.arm_name} cameras={self.robot.cameras}")
+        if self.fake:
+            await self.robot.enable()
+        log(f"connected: arm={self.robot.arm_name} cameras={self.robot.cameras}"
+            + (" [FAKE simulated table]" if self.fake else ""))
         app["frames"] = asyncio.create_task(self.frame_loop())
 
     async def stop_app(self, app) -> None:
@@ -115,6 +147,8 @@ async def index(_):
 
 
 async def frame(request):
+    if request.query.get("overlay") == "labels" or not is_local(request):
+        return await C.api.frame(request)
     if C.frame is None:
         raise web.HTTPServiceUnavailable(text=C.frame_error or "no frame yet")
     jpeg, _ = await asyncio.to_thread(vision.detect, C.frame, request.query.get("mode", "none"))
@@ -140,7 +174,8 @@ async def state(_):
         busy=C.busy, poses=list(robot_skills.load_poses()),
         speed_limit=robot_skills.SPEED_LIMIT,
         frame_age_s=round(time.time() - C.frame_time, 1) if C.frame_time else None,
-        token_min_left=round((C.robot._expires - time.time()) / 60, 1),
+        token_min_left=round((getattr(C.robot, "_expires", time.time()) - time.time()) / 60, 1),
+        lease_s_left=C.api.lease_left(), cockpit_url=C.cockpit_url, fake=C.fake,
     )
 
 
@@ -278,6 +313,20 @@ async def ask(request):
 
 
 @web.middleware
+async def local_only(request, handler):
+    """Remote (LAN) clients may only use the cockpit endpoints."""
+    if not is_local(request) and not request.path.startswith(REMOTE_OK):
+        raise web.HTTPForbidden(text="operator-only (localhost)")
+    return await handler(request)
+
+
+async def audit_tail(_):
+    path = C.api.audit_path
+    lines = path.read_text().splitlines()[-20:] if path.exists() else []
+    return ok(lines=[__import__("json").loads(x) for x in lines])
+
+
+@web.middleware
 async def errors(request, handler):
     try:
         return await handler(request)
@@ -288,15 +337,10 @@ async def errors(request, handler):
         return web.json_response({"ok": False, "error": str(e)}, status=500)
 
 
-def main() -> None:
+def build_app(console: "Console") -> web.Application:
     global C
-    ap = argparse.ArgumentParser()
-    ap.add_argument("--port", type=int, default=8800)
-    ap.add_argument("--host", default="127.0.0.1")
-    ap.add_argument("--no-record", action="store_true")
-    args = ap.parse_args()
-    C = Console(record=not args.no_record)
-    app = web.Application(middlewares=[errors])
+    C = console
+    app = web.Application(middlewares=[local_only, errors])
     app.on_startup.append(C.start)
     app.on_cleanup.append(C.stop_app)
     app.add_routes([
@@ -307,9 +351,40 @@ def main() -> None:
         web.post("/api/gripper", gripper), web.post("/api/teach", teach),
         web.post("/api/delete_pose", delete_pose), web.post("/api/snapshot", snapshot),
         web.post("/api/say", speak), web.post("/api/ask", ask),
+        web.get("/operator", index), web.get("/api/audit", audit_tail),
+        *C.api.routes(),
     ])
-    web.run_app(app, host=args.host, port=args.port, print=lambda *_: log(
-        f"console on http://{args.host}:{args.port}"))
+    return app
+
+
+def main() -> None:
+    global C
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--port", type=int, default=8800)
+    ap.add_argument("--host", default="127.0.0.1")
+    ap.add_argument("--no-record", action="store_true")
+    ap.add_argument("--lan", action="store_true", help="serve the cockpit on 0.0.0.0 for Skydive")
+    ap.add_argument("--fake", action="store_true", help="simulated table, no robot")
+    ap.add_argument("--key", default=os.environ.get("RUA_COCKPIT_KEY"), help="cockpit key")
+    args = ap.parse_args()
+    C = Console(record=not args.no_record, fake=args.fake, key=args.key)
+    host = "0.0.0.0" if args.lan else args.host
+    if args.lan:
+        import socket
+        s = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)
+        try:
+            s.connect(("8.8.8.8", 80))
+            ip = s.getsockname()[0]
+        except OSError:
+            ip = "<this-laptop-ip>"
+        finally:
+            s.close()
+        C.cockpit_url = f"http://{ip}:{args.port}/cockpit?k={C.api.key}"
+    else:
+        C.cockpit_url = f"http://127.0.0.1:{args.port}/cockpit"
+    app = build_app(C)
+    web.run_app(app, host=host, port=args.port, print=lambda *_: log(
+        f"operator console on http://127.0.0.1:{args.port}  |  cockpit: {C.cockpit_url}"))
 
 
 if __name__ == "__main__":
