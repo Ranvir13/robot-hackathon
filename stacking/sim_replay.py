@@ -9,7 +9,7 @@ from stacking.sim_cups import CANDIDATE, simulate
 from stacking.sim_scene import ROOT
 
 
-def replay(path, *, pair=False):
+def replay(path, *, pair=False, nested=False):
     path.parent.mkdir(exist_ok=True, parents=True)
     width, height, fps = 960, 544, 15
     writer = imageio_ffmpeg.write_frames(
@@ -28,7 +28,8 @@ def replay(path, *, pair=False):
             renderer = mj.Renderer(m, height=height, width=width)
         if label in ("above_L", "above_R", "grip_L", "grip_R"):
             source = label[-1]
-        if label == "Open" and previous == ("L release" if pair else "R release"):
+        last_release = "M release" if nested else "L release" if pair else "R release"
+        if label == "Open" and previous == last_release:
             label = "Final stack"
         if label == "Open" and previous == "Final stack":
             label = previous
@@ -47,6 +48,19 @@ def replay(path, *, pair=False):
             text = f"Release {part.lower()} cup  /  slow motion"
         elif label.startswith("Pinch"):
             text = "Close on rim"
+        if nested:
+            if label == "grip_M":
+                source = "M"
+            text = {
+                "above_M": ("Lift both cups" if source == "M" else
+                            "Carry first cup to centre" if d.qpos[5] < .12 else "Approach nested pair"),
+                "L release": "Nest first cup into second  /  slow motion",
+                "Open": "Two nested cups",
+                "grip_M": "Lower to nested pair",
+                "Pinch M": "Pinch both cup walls",
+                "above_R": "Carry both cups to the third",
+                "M release": "Nest pair into third cup  /  slow motion",
+            }.get(label, text)
         renderer.update_scene(d, camera=cam)
         canvas = np.full((height+96, width, 3), [19, 27, 39], dtype=np.uint8)
         canvas[52:52+height] = renderer.render()
@@ -57,7 +71,7 @@ def replay(path, *, pair=False):
                 ((22, height+80), ("50 mm cups   /   70 mm rims   /   7 mm assumed sag" if pair else
                                    "Matched angles   /   45 deg spacing   /   7 mm assumed sag"),
                  (198, 215, 230), .52),
-                ((740, height+80), "Grip is assumed", (255, 197, 56), .55)):
+                ((740, height+80), "Pair grip assumed" if nested else "Grip is assumed", (255, 197, 56), .55)):
             cv2.putText(canvas, msg, pos, cv2.FONT_HERSHEY_SIMPLEX, scale, colour, 1, cv2.LINE_AA)
         n = 1
         if label != previous and label in ("Start", "Final stack"):
@@ -67,7 +81,10 @@ def replay(path, *, pair=False):
         previous = label
 
     try:
-        if pair:
+        if nested:
+            from stacking.sim_cups import simulate_nested_transfer
+            result = simulate_nested_transfer(draw)
+        elif pair:
             from stacking.sim_pair import simulate_pair
             result = simulate_pair(draw)
         else:
@@ -84,7 +101,9 @@ def replay(path, *, pair=False):
 if __name__ == "__main__":
     import argparse
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--pair", action="store_true", help="use the two taped squares")
-    pair = parser.parse_args().pair
-    name = "pair-simulation.mp4" if pair else "cup-stack-simulation.mp4"
-    replay(ROOT / "logs" / name, pair=pair)
+    modes = parser.add_mutually_exclusive_group()
+    modes.add_argument("--pair", action="store_true", help="use the two taped squares")
+    modes.add_argument("--nested", action="store_true", help="nest L into M, then carry both into R")
+    args = parser.parse_args()
+    name = "nested-transfer.mp4" if args.nested else "pair-simulation.mp4" if args.pair else "cup-stack-simulation.mp4"
+    replay(ROOT / "logs" / name, pair=args.pair, nested=args.nested)

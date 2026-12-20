@@ -109,6 +109,8 @@ class Trial:
                     self.poses[f'{kind}_{side}'][0] = self.poses[kind+'_M'][0] + sign*math.radians(cfg.spread)
         self.issues, self.drops, self.centres = set(), [], {}
         self.held = None
+        self.passenger = None  # nested inner cup travelling with its outer cup
+        self.destination = 'M'
         self.lowest = math.inf
         self.inner_margin = math.inf
         self.released = ['M']
@@ -175,7 +177,7 @@ class Trial:
                 radius = BASE + (TOP-BASE)*q[:, 2]/HEIGHT
                 thickness = np.where(q[:, 2] > HEIGHT-5, STEP*(TOP-BASE)/HEIGHT, .55)
                 diff = np.hypot(q[:, 0], q[:, 1]) - radius
-                if s == src:
+                if s == src or s == self.passenger:
                     if link == 'gripper_link':
                         margin = float((-diff-thickness).min())
                         self.inner_margin = min(self.inner_margin, margin)
@@ -194,11 +196,15 @@ class Trial:
         centre = p + delta @ (cup_pos-origin)
         centre[2] -= self.cfg.sag * np.clip((p[2]-origin[2])/78, 0, 1)
         self.cup(self.held).qpos[:] = np.r_[centre/1000, rot(delta)]
+        if self.passenger:
+            offset, axes = self.nested_transform
+            self.cup(self.passenger).qpos[:] = np.r_[(centre + delta @ offset)/1000,
+                                                    rot(delta @ axes)]
         # Conservative lowest edge vs highest stationary rim during transfer.
         tilt = math.sqrt(max(0, 1-delta[2, 2]**2))
         low = centre[2] - BASE*tilt
         for other in SPOTS:
-            if other == self.held:
+            if other == self.held or other == self.passenger:
                 continue
             base, axes = transform(self.d.body(other))
             top = base + axes[:, 2]*HEIGHT
@@ -224,7 +230,7 @@ class Trial:
 
     def release(self):
         src, self.held = self.held, None
-        delta = (self.cup(src).qpos[:2]-self.cup('M').qpos[:2])*1000
+        delta = (self.cup(src).qpos[:2]-self.cup(self.destination).qpos[:2])*1000
         if self.clearance <= 0:
             self.issues.add(f'{src} transfer: insufficient rim clearance')
         # Free fall and contact settling. Arm links are visual only, and do
@@ -239,16 +245,19 @@ class Trial:
                 self.draw(f'{src} release')
         mj.mj_kinematics(self.m, self.d)
         self.released.append(src)
+        if self.passenger:
+            self.released.append(self.passenger)
+            self.passenger = None
         for level, s in enumerate(self.released):
             c, axes = transform(self.d.body(s))
-            base = self.cup('M').qpos[:3]*1000
+            base = self.cup(self.destination).qpos[:3]*1000
             if (abs(c[2] - level*STEP) > 3 or np.linalg.norm(c[:2]-base[:2]) > 4
                     or axes[2, 2] < math.cos(math.radians(5))
                     or np.linalg.norm(self.cup(s).qvel[:3]) > .01):
                 self.issues.add(f'{src} release: {s} did not settle in stack')
         self.drops.append(dict(source=src, clearance_mm=round(float(self.clearance), 2),
                                offset_mm=round(float(np.linalg.norm(delta)), 2),
-                               height_mm=round(float(self.cup(src).qpos[2]*1000+HEIGHT), 2)))
+                               height_mm=round(float(self.cup(self.released[-1]).qpos[2]*1000+HEIGHT), 2)))
         self.jaw = min(self.cfg.opening, self.jaw + .24)
 
     def run(self, calls, *, sources=('L', 'R')):
@@ -266,6 +275,9 @@ class Trial:
                     if abs(np.linalg.norm(cup[:2]-p[:2])-TOP) > 5 or not 20 <= p[2] < HEIGHT-5:
                         self.issues.add(f'{src}: outside assumed grip window')
                     self.held, self.attachment, self.clearance = src, (p, r, cup), math.inf
+                    if self.passenger:
+                        inner, axes = transform(self.d.body(self.passenger))
+                        self.nested_transform = (inner - cup, axes)
                 else:
                     if self.held:
                         self.release()
@@ -284,6 +296,26 @@ class Trial:
 
 def simulate(cfg, frame=None):
     return Trial(cfg, frame).run(asyncio.run(trace(cfg)))
+
+
+def simulate_nested_transfer(frame=None, cfg=None):
+    """Offline only. Pinch both walls for transfer two, assuming no slip."""
+    t = Trial(cfg or CANDIDATE, frame)
+
+    def transfer(src, dst):
+        return [('move_to_pose', 'above_'+src, .25),
+                ('move_to_pose', 'grip_'+src, .20), ('gripper', spots.CLOSED),
+                ('move_to_pose', 'above_'+src, .20),
+                ('move_to_pose', 'above_'+dst, .25), ('gripper', t.cfg.opening)]
+
+    first = t.run(transfer('L', 'M'), sources=('L',))
+    if not first['ok']:
+        return first
+    t.destination, t.released, t.passenger = 'R', ['R'], 'L'
+    result = t.run(transfer('M', 'R'), sources=('L', 'M'))
+    result['order_bottom_to_top'] = t.released.copy()
+    result['assumptions'] = 'Rigid grip during transport, both walls held on second pick'
+    return result
 
 
 CANDIDATE = Setup(spread=45, opening=.30, carry=116, tilt=16, reach=210, match=True, inset=1.5)

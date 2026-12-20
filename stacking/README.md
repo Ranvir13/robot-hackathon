@@ -1,5 +1,18 @@
 # Cup stacking track: sort paper cups by colour and nest them
 
+## Move the nested pair into the third cup
+
+[Watch the simulated transfer](results/nested-transfer.mp4). The arm places L into M,
+then lifts both into R. The cups are 50 mm tall, with 70 mm rims and 58 mm bases.
+The measured two-cup height is 66 mm. The simulation assumes a secure grip on
+both walls during the second lift. MuJoCo models the drops and settling after
+release. This replay cannot verify gripper function, grip strength or slip.
+
+With the simulation dependencies below installed, run
+`MUJOCO_GL=egl python -m stacking.sim_replay --nested` on Linux to write
+`logs/nested-transfer.mp4`. This uses the simulated 45° layout only and leaves
+the robot's saved poses unchanged.
+
 ## Skydive on a second computer
 
 [Download the three-cup replay](results/cup-stack-simulation.mp4) · [Trial results](results/cup-results.csv) · [Full simulation data](results/cup-stress.json)

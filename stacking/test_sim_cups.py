@@ -33,6 +33,19 @@ class CupSimulation(unittest.TestCase):
             self.assertAlmostEqual(drop["height_mm"], height, delta=3)
             self.assertGreater(drop["clearance_mm"], 10)
 
+    def test_nested_pair_goes_into_third_cup(self):
+        path = Path(self.sim.ROOT, "poses.json")
+        before = path.read_bytes()
+        result = self.sim.simulate_nested_transfer()
+        self.assertEqual(path.read_bytes(), before)
+        self.assertTrue(result["ok"], result["issues"])
+        self.assertEqual(result["order_bottom_to_top"], ["R", "M", "L"])
+        self.assertEqual([d["source"] for d in result["drops"]], ["L", "M"])
+        self.assertGreater(result["inner_margin_mm"], 0)
+        for drop, height in zip(result["drops"], [66, 82]):
+            self.assertAlmostEqual(drop["height_mm"], height, delta=3)
+            self.assertGreater(drop["clearance_mm"], 10)
+
     def test_clipped_rim_fails_even_with_assumed_grip(self):
         cfg = replace(self.sim.CANDIDATE, error=2, seed=131, sag=7)
         result = self.sim.simulate(cfg)
