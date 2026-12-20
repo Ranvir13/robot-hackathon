@@ -1,11 +1,100 @@
 # Cup stacking track: sort paper cups by colour and nest them
 
+## Skydive on a second computer
+
+[Download the three-cup replay](results/cup-stack-simulation.mp4) · [Trial results](results/cup-results.csv) · [Full simulation data](results/cup-stress.json)
+
+For the **three yellow rims**, use the MuJoCo instructions below. For a **cockpit
+rehearsal**, the existing fake server has a separate five-cup colour scene.
+The saved 30° layout failed the three-cup clearance check. The matched-angle
+candidate runs only in MuJoCo. Keep the physical arm out of this rehearsal.
+
+Install Git and uv on the host. The locked RUA package has Linux x86-64,
+Linux ARM64 and Apple Silicon macOS wheels. A Windows laptop can use the
+browser as the Skydive client with a compatible host on the same private network.
+
+```sh
+git clone https://github.com/Ranvir13/robot-hackathon.git
+cd robot-hackathon
+uv sync --frozen --python 3.12
+```
+
+For an existing clone, run `git pull --ff-only origin main` on main and repeat
+the sync. The fake rehearsal needs no robot login or OpenAI key on the host.
+
+1. On the host, run `uv run --frozen console/server.py --fake --port 8801`.
+   Append `--lan` if the Skydive browser is on a different laptop.
+2. Open `http://127.0.0.1:8801` on the host. Verify the **[FAKE]** label
+   before clicking **Allow motion 2 min** for the simulated robot.
+3. In the Skydive browser, open the cockpit URL printed by that host. On the
+   same computer this is `http://127.0.0.1:8801/cockpit`. For LAN use the
+   full private URL including the key. Keep it out of recordings and Git.
+4. Give Skydive this instruction with the verified fake cockpit open.
+
+   > Click SURVEY TABLE once. Wait for success. If red1 and red2 appear, click
+   > PICK red1 once. Wait for success, then click NEST INTO red2 once. Report
+   > the result and stop. If a button is missing, a step fails, or the panel
+   > is locked, stop and tell me what you see.
+
+5. Revoke the simulated lease on the operator page and press Ctrl+C in the
+   host terminal when finished.
+
+## Colour sorting
+
 One SO-101 arm, one wrist camera. **MVP:** upright paper cups of a few colours stand on the
-table; the arm sorts them by colour and nests each colour into one cup (drop a cup into
-another: the cup funnels in, so ~10-15 mm of error is fine). **Stretch:** a 2+1 pyramid
+table. The arm sorts them by colour and nests each colour into one cup. Allowable
+placement error depends on the taper and rim thickness. **Stretch:** a 2+1 pyramid
 of upside-down cups (not built yet: it needs ~5 mm accuracy and a different grasp).
 
-## How it works
+## Offline test for three yellow-rim cups
+
+The spot routine runs on `FakeRobot` and sends its recorded steps to a local MuJoCo
+scene. The left cup goes into the middle cup, then the right cup goes into the pair.
+The model uses a 70 mm rim, 58 mm base and 50 mm height. The measured pair is 66 mm
+tall, giving a 16 mm nesting increment and an estimated 82 mm triple.
+
+Run from the repository root with the SO-101 soft-gripper URDF and meshes in
+`rua-docs/robots/so101/` or its `model/` subdirectory. The optional packages can run
+in a temporary uv environment. No credentials or server are needed.
+
+On a new clone, fetch the matching public RUA model files once. Skip this
+step if you already have the checkout.
+
+```sh
+git clone https://github.com/Hebbian-Robotics/rua.git rua-docs
+git -C rua-docs switch --detach e355e7e63ba29861c4d5cf6b7386dd0fd6083b11
+```
+
+To run the three-cup candidate, use the second command. The last command
+renders an updated video on Linux with EGL. On macOS omit `MUJOCO_GL=egl`.
+
+```sh
+uv run --frozen --with mujoco==3.5.0 python -m stacking.sim_cups
+uv run --frozen --with mujoco==3.5.0 python -m stacking.sim_cups --candidate
+uv run --frozen --with mujoco==3.5.0 python -m unittest stacking.test_sim_cups
+mkdir -p logs
+uv run --frozen --with mujoco==3.5.0 python -m stacking.sim_cups --stress > logs/cup-stress.json
+MUJOCO_GL=egl uv run --frozen --with mujoco==3.5.0 --with imageio-ffmpeg python -m stacking.sim_replay
+```
+
+The first command checks saved poses and exits with code 1 on a failed trial. The
+30° layout showed finger interference near the middle stack. The candidate uses
+45° spacing, opening 0.30 and equal 16° tool tilt at pickup and release, with a
+210 mm reach and tool heights of 25 and 116 mm. The cup centre is modelled 33.5 mm
+from the grip point. All changes stay in memory. The replay is written to
+`logs/cup-stack-simulation.mp4`. The stress study reports each trial separately
+and exits normally even when individual placements fail.
+
+The model checks sampled finger clearance and cup clearance during transport.
+It assumes the rim stays clamped, with a downward carry error that grows during
+the lift. After release the cups fall and collide under gravity. Mass (5 g), friction
+and the effective rim profile are estimates. A pass requires both cups to settle
+within 3 mm of their expected heights, within 4 mm of the base cup's centre,
+within 5° of upright and below 10 mm/s. The simulated grip, camera check and
+assumed spot positions cannot validate real grip force, slip, vision, cables or
+full arm collision clearance. The candidate has no hardware execution path.
+
+## How the colour-based runner works
 
 ```
 survey pose --(wrist JPEG)--> cups.py: colour blob + Hough rim circle -> pixel centres

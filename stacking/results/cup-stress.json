@@ -1,0 +1,7257 @@
+[
+  {
+    "config": {
+      "spread": 45,
+      "opening": 0.3,
+      "sag": 4,
+      "offset": 0,
+      "error": 0,
+      "seed": 0,
+      "carry": 116,
+      "tilt": 16,
+      "reach": 210,
+      "match": true,
+      "inset": 1.5
+    },
+    "ok": true,
+    "issues": [],
+    "drops": [
+      {
+        "source": "L",
+        "clearance_mm": 37.0,
+        "offset_mm": 0.0,
+        "height_mm": 65.34
+      },
+      {
+        "source": "R",
+        "clearance_mm": 21.66,
+        "offset_mm": 0.0,
+        "height_mm": 81.15
+      }
+    ],
+    "lowest_finger_mm": 20.4,
+    "inner_margin_mm": 2.44,
+    "centres_mm": {
+      "L": [
+        183.8,
+        -97.1
+      ],
+      "M": [
+        210.0,
+        33.8
+      ],
+      "R": [
+        136.0,
+        144.9
+      ]
+    }
+  },
+  {
+    "config": {
+      "spread": 45,
+      "opening": 0.3,
+      "sag": 7,
+      "offset": 0,
+      "error": 0,
+      "seed": 0,
+      "carry": 116,
+      "tilt": 16,
+      "reach": 210,
+      "match": true,
+      "inset": 1.5
+    },
+    "ok": true,
+    "issues": [],
+    "drops": [
+      {
+        "source": "L",
+        "clearance_mm": 34.0,
+        "offset_mm": 0.0,
+        "height_mm": 65.65
+      },
+      {
+        "source": "R",
+        "clearance_mm": 18.35,
+        "offset_mm": 0.0,
+        "height_mm": 81.22
+      }
+    ],
+    "lowest_finger_mm": 20.4,
+    "inner_margin_mm": 2.44,
+    "centres_mm": {
+      "L": [
+        183.8,
+        -97.1
+      ],
+      "M": [
+        210.0,
+        33.8
+      ],
+      "R": [
+        136.0,
+        144.9
+      ]
+    }
+  },
+  {
+    "config": {
+      "spread": 45,
+      "opening": 0.3,
+      "sag": 10,
+      "offset": 0,
+      "error": 0,
+      "seed": 0,
+      "carry": 116,
+      "tilt": 16,
+      "reach": 210,
+      "match": true,
+      "inset": 1.5
+    },
+    "ok": true,
+    "issues": [],
+    "drops": [
+      {
+        "source": "L",
+        "clearance_mm": 31.0,
+        "offset_mm": 0.0,
+        "height_mm": 65.57
+      },
+      {
+        "source": "R",
+        "clearance_mm": 15.43,
+        "offset_mm": 0.0,
+        "height_mm": 81.24
+      }
+    ],
+    "lowest_finger_mm": 20.4,
+    "inner_margin_mm": 2.44,
+    "centres_mm": {
+      "L": [
+        183.8,
+        -97.1
+      ],
+      "M": [
+        210.0,
+        33.8
+      ],
+      "R": [
+        136.0,
+        144.9
+      ]
+    }
+  },
+  {
+    "config": {
+      "spread": 45,
+      "opening": 0.3,
+      "sag": 4,
+      "offset": 0,
+      "error": 1,
+      "seed": 0,
+      "carry": 116,
+      "tilt": 16,
+      "reach": 210,
+      "match": true,
+      "inset": 1.5
+    },
+    "ok": true,
+    "issues": [],
+    "drops": [
+      {
+        "source": "L",
+        "clearance_mm": 37.0,
+        "offset_mm": 1.66,
+        "height_mm": 66.78
+      },
+      {
+        "source": "R",
+        "clearance_mm": 19.05,
+        "offset_mm": 1.12,
+        "height_mm": 82.67
+      }
+    ],
+    "lowest_finger_mm": 20.4,
+    "inner_margin_mm": 2.07,
+    "centres_mm": {
+      "L": [
+        184.0,
+        -97.6
+      ],
+      "M": [
+        209.1,
+        32.8
+      ],
+      "R": [
+        136.6,
+        145.8
+      ]
+    }
+  },
+  {
+    "config": {
+      "spread": 45,
+      "opening": 0.3,
+      "sag": 4,
+      "offset": 0,
+      "error": 1,
+      "seed": 1,
+      "carry": 116,
+      "tilt": 16,
+      "reach": 210,
+      "match": true,
+      "inset": 1.5
+    },
+    "ok": true,
+    "issues": [],
+    "drops": [
+      {
+        "source": "L",
+        "clearance_mm": 37.0,
+        "offset_mm": 0.26,
+        "height_mm": 65.65
+      },
+      {
+        "source": "R",
+        "clearance_mm": 21.3,
+        "offset_mm": 0.74,
+        "height_mm": 82.0
+      }
+    ],
+    "lowest_finger_mm": 20.4,
+    "inner_margin_mm": 1.68,
+    "centres_mm": {
+      "L": [
+        183.8,
+        -96.2
+      ],
+      "M": [
+        209.3,
+        34.7
+      ],
+      "R": [
+        135.6,
+        144.8
+      ]
+    }
+  },
+  {
+    "config": {
+      "spread": 45,
+      "opening": 0.3,
+      "sag": 4,
+      "offset": 0,
+      "error": 1,
+      "seed": 2,
+      "carry": 116,
+      "tilt": 16,
+      "reach": 210,
+      "match": true,
+      "inset": 1.5
+    },
+    "ok": true,
+    "issues": [],
+    "drops": [
+      {
+        "source": "L",
+        "clearance_mm": 37.0,
+        "offset_mm": 0.71,
+        "height_mm": 65.86
+      },
+      {
+        "source": "R",
+        "clearance_mm": 21.06,
+        "offset_mm": 0.9,
+        "height_mm": 81.79
+      }
+    ],
+    "lowest_finger_mm": 20.4,
+    "inner_margin_mm": 2.16,
+    "centres_mm": {
+      "L": [
+        183.3,
+        -97.5
+      ],
+      "M": [
+        210.6,
+        33.0
+      ],
+      "R": [
+        136.2,
+        145.4
+      ]
+    }
+  },
+  {
+    "config": {
+      "spread": 45,
+      "opening": 0.3,
+      "sag": 4,
+      "offset": 0,
+      "error": 1,
+      "seed": 3,
+      "carry": 116,
+      "tilt": 16,
+      "reach": 210,
+      "match": true,
+      "inset": 1.5
+    },
+    "ok": true,
+    "issues": [],
+    "drops": [
+      {
+        "source": "L",
+        "clearance_mm": 37.0,
+        "offset_mm": 1.39,
+        "height_mm": 65.97
+      },
+      {
+        "source": "R",
+        "clearance_mm": 20.43,
+        "offset_mm": 1.23,
+        "height_mm": 82.07
+      }
+    ],
+    "lowest_finger_mm": 20.4,
+    "inner_margin_mm": 1.83,
+    "centres_mm": {
+      "L": [
+        182.9,
+        -97.7
+      ],
+      "M": [
+        210.6,
+        34.0
+      ],
+      "R": [
+        135.2,
+        144.8
+      ]
+    }
+  },
+  {
+    "config": {
+      "spread": 45,
+      "opening": 0.3,
+      "sag": 4,
+      "offset": 0,
+      "error": 1,
+      "seed": 4,
+      "carry": 116,
+      "tilt": 16,
+      "reach": 210,
+      "match": true,
+      "inset": 1.5
+    },
+    "ok": true,
+    "issues": [],
+    "drops": [
+      {
+        "source": "L",
+        "clearance_mm": 37.0,
+        "offset_mm": 1.52,
+        "height_mm": 66.16
+      },
+      {
+        "source": "R",
+        "clearance_mm": 19.99,
+        "offset_mm": 0.8,
+        "height_mm": 82.33
+      }
+    ],
+    "lowest_finger_mm": 20.4,
+    "inner_margin_mm": 1.68,
+    "centres_mm": {
+      "L": [
+        184.7,
+        -97.1
+      ],
+      "M": [
+        211.0,
+        33.0
+      ],
+      "R": [
+        136.2,
+        144.7
+      ]
+    }
+  },
+  {
+    "config": {
+      "spread": 45,
+      "opening": 0.3,
+      "sag": 4,
+      "offset": 0,
+      "error": 1,
+      "seed": 5,
+      "carry": 116,
+      "tilt": 16,
+      "reach": 210,
+      "match": true,
+      "inset": 1.5
+    },
+    "ok": true,
+    "issues": [],
+    "drops": [
+      {
+        "source": "L",
+        "clearance_mm": 37.0,
+        "offset_mm": 1.3,
+        "height_mm": 65.73
+      },
+      {
+        "source": "R",
+        "clearance_mm": 21.09,
+        "offset_mm": 1.16,
+        "height_mm": 81.74
+      }
+    ],
+    "lowest_finger_mm": 20.4,
+    "inner_margin_mm": 1.59,
+    "centres_mm": {
+      "L": [
+        184.4,
+        -96.5
+      ],
+      "M": [
+        210.0,
+        33.4
+      ],
+      "R": [
+        135.1,
+        144.7
+      ]
+    }
+  },
+  {
+    "config": {
+      "spread": 45,
+      "opening": 0.3,
+      "sag": 4,
+      "offset": 0,
+      "error": 1,
+      "seed": 6,
+      "carry": 116,
+      "tilt": 16,
+      "reach": 210,
+      "match": true,
+      "inset": 1.5
+    },
+    "ok": true,
+    "issues": [],
+    "drops": [
+      {
+        "source": "L",
+        "clearance_mm": 37.0,
+        "offset_mm": 0.54,
+        "height_mm": 66.04
+      },
+      {
+        "source": "R",
+        "clearance_mm": 20.77,
+        "offset_mm": 0.87,
+        "height_mm": 81.91
+      }
+    ],
+    "lowest_finger_mm": 20.4,
+    "inner_margin_mm": 2.54,
+    "centres_mm": {
+      "L": [
+        183.8,
+        -97.4
+      ],
+      "M": [
+        209.7,
+        33.6
+      ],
+      "R": [
+        136.9,
+        145.2
+      ]
+    }
+  },
+  {
+    "config": {
+      "spread": 45,
+      "opening": 0.3,
+      "sag": 4,
+      "offset": 0,
+      "error": 1,
+      "seed": 7,
+      "carry": 116,
+      "tilt": 16,
+      "reach": 210,
+      "match": true,
+      "inset": 1.5
+    },
+    "ok": true,
+    "issues": [],
+    "drops": [
+      {
+        "source": "L",
+        "clearance_mm": 37.0,
+        "offset_mm": 1.59,
+        "height_mm": 66.21
+      },
+      {
+        "source": "R",
+        "clearance_mm": 19.83,
+        "offset_mm": 0.67,
+        "height_mm": 82.59
+      }
+    ],
+    "lowest_finger_mm": 20.4,
+    "inner_margin_mm": 1.59,
+    "centres_mm": {
+      "L": [
+        184.0,
+        -96.3
+      ],
+      "M": [
+        210.6,
+        33.3
+      ],
+      "R": [
+        135.6,
+        145.7
+      ]
+    }
+  },
+  {
+    "config": {
+      "spread": 45,
+      "opening": 0.3,
+      "sag": 4,
+      "offset": 0,
+      "error": 1,
+      "seed": 8,
+      "carry": 116,
+      "tilt": 16,
+      "reach": 210,
+      "match": true,
+      "inset": 1.5
+    },
+    "ok": true,
+    "issues": [],
+    "drops": [
+      {
+        "source": "L",
+        "clearance_mm": 37.0,
+        "offset_mm": 0.59,
+        "height_mm": 65.83
+      },
+      {
+        "source": "R",
+        "clearance_mm": 21.07,
+        "offset_mm": 1.49,
+        "height_mm": 81.98
+      }
+    ],
+    "lowest_finger_mm": 20.4,
+    "inner_margin_mm": 1.77,
+    "centres_mm": {
+      "L": [
+        183.4,
+        -96.2
+      ],
+      "M": [
+        209.6,
+        34.4
+      ],
+      "R": [
+        136.7,
+        144.7
+      ]
+    }
+  },
+  {
+    "config": {
+      "spread": 45,
+      "opening": 0.3,
+      "sag": 4,
+      "offset": 0,
+      "error": 1,
+      "seed": 9,
+      "carry": 116,
+      "tilt": 16,
+      "reach": 210,
+      "match": true,
+      "inset": 1.5
+    },
+    "ok": true,
+    "issues": [],
+    "drops": [
+      {
+        "source": "L",
+        "clearance_mm": 37.0,
+        "offset_mm": 0.7,
+        "height_mm": 65.94
+      },
+      {
+        "source": "R",
+        "clearance_mm": 20.91,
+        "offset_mm": 0.46,
+        "height_mm": 81.82
+      }
+    ],
+    "lowest_finger_mm": 20.4,
+    "inner_margin_mm": 1.97,
+    "centres_mm": {
+      "L": [
+        184.5,
+        -97.6
+      ],
+      "M": [
+        210.2,
+        34.4
+      ],
+      "R": [
+        136.4,
+        145.8
+      ]
+    }
+  },
+  {
+    "config": {
+      "spread": 45,
+      "opening": 0.3,
+      "sag": 7,
+      "offset": 0,
+      "error": 1,
+      "seed": 0,
+      "carry": 116,
+      "tilt": 16,
+      "reach": 210,
+      "match": true,
+      "inset": 1.5
+    },
+    "ok": true,
+    "issues": [],
+    "drops": [
+      {
+        "source": "L",
+        "clearance_mm": 34.0,
+        "offset_mm": 1.66,
+        "height_mm": 66.04
+      },
+      {
+        "source": "R",
+        "clearance_mm": 17.45,
+        "offset_mm": 2.24,
+        "height_mm": 82.11
+      }
+    ],
+    "lowest_finger_mm": 20.4,
+    "inner_margin_mm": 2.07,
+    "centres_mm": {
+      "L": [
+        184.0,
+        -97.6
+      ],
+      "M": [
+        209.1,
+        32.8
+      ],
+      "R": [
+        136.6,
+        145.8
+      ]
+    }
+  },
+  {
+    "config": {
+      "spread": 45,
+      "opening": 0.3,
+      "sag": 7,
+      "offset": 0,
+      "error": 1,
+      "seed": 1,
+      "carry": 116,
+      "tilt": 16,
+      "reach": 210,
+      "match": true,
+      "inset": 1.5
+    },
+    "ok": true,
+    "issues": [],
+    "drops": [
+      {
+        "source": "L",
+        "clearance_mm": 34.0,
+        "offset_mm": 0.26,
+        "height_mm": 65.73
+      },
+      {
+        "source": "R",
+        "clearance_mm": 18.26,
+        "offset_mm": 0.71,
+        "height_mm": 82.06
+      }
+    ],
+    "lowest_finger_mm": 20.4,
+    "inner_margin_mm": 1.68,
+    "centres_mm": {
+      "L": [
+        183.8,
+        -96.2
+      ],
+      "M": [
+        209.3,
+        34.7
+      ],
+      "R": [
+        135.6,
+        144.8
+      ]
+    }
+  },
+  {
+    "config": {
+      "spread": 45,
+      "opening": 0.3,
+      "sag": 7,
+      "offset": 0,
+      "error": 1,
+      "seed": 2,
+      "carry": 116,
+      "tilt": 16,
+      "reach": 210,
+      "match": true,
+      "inset": 1.5
+    },
+    "ok": true,
+    "issues": [],
+    "drops": [
+      {
+        "source": "L",
+        "clearance_mm": 34.0,
+        "offset_mm": 0.71,
+        "height_mm": 65.91
+      },
+      {
+        "source": "R",
+        "clearance_mm": 18.06,
+        "offset_mm": 0.91,
+        "height_mm": 82.8
+      }
+    ],
+    "lowest_finger_mm": 20.4,
+    "inner_margin_mm": 2.16,
+    "centres_mm": {
+      "L": [
+        183.3,
+        -97.5
+      ],
+      "M": [
+        210.6,
+        33.0
+      ],
+      "R": [
+        136.2,
+        145.4
+      ]
+    }
+  },
+  {
+    "config": {
+      "spread": 45,
+      "opening": 0.3,
+      "sag": 7,
+      "offset": 0,
+      "error": 1,
+      "seed": 3,
+      "carry": 116,
+      "tilt": 16,
+      "reach": 210,
+      "match": true,
+      "inset": 1.5
+    },
+    "ok": true,
+    "issues": [],
+    "drops": [
+      {
+        "source": "L",
+        "clearance_mm": 34.0,
+        "offset_mm": 1.39,
+        "height_mm": 65.92
+      },
+      {
+        "source": "R",
+        "clearance_mm": 17.93,
+        "offset_mm": 1.35,
+        "height_mm": 81.71
+      }
+    ],
+    "lowest_finger_mm": 20.4,
+    "inner_margin_mm": 1.83,
+    "centres_mm": {
+      "L": [
+        182.9,
+        -97.7
+      ],
+      "M": [
+        210.6,
+        34.0
+      ],
+      "R": [
+        135.2,
+        144.8
+      ]
+    }
+  },
+  {
+    "config": {
+      "spread": 45,
+      "opening": 0.3,
+      "sag": 7,
+      "offset": 0,
+      "error": 1,
+      "seed": 4,
+      "carry": 116,
+      "tilt": 16,
+      "reach": 210,
+      "match": true,
+      "inset": 1.5
+    },
+    "ok": true,
+    "issues": [],
+    "drops": [
+      {
+        "source": "L",
+        "clearance_mm": 34.0,
+        "offset_mm": 1.52,
+        "height_mm": 66.08
+      },
+      {
+        "source": "R",
+        "clearance_mm": 17.13,
+        "offset_mm": 0.8,
+        "height_mm": 82.32
+      }
+    ],
+    "lowest_finger_mm": 20.4,
+    "inner_margin_mm": 1.68,
+    "centres_mm": {
+      "L": [
+        184.7,
+        -97.1
+      ],
+      "M": [
+        211.0,
+        33.0
+      ],
+      "R": [
+        136.2,
+        144.7
+      ]
+    }
+  },
+  {
+    "config": {
+      "spread": 45,
+      "opening": 0.3,
+      "sag": 7,
+      "offset": 0,
+      "error": 1,
+      "seed": 5,
+      "carry": 116,
+      "tilt": 16,
+      "reach": 210,
+      "match": true,
+      "inset": 1.5
+    },
+    "ok": true,
+    "issues": [],
+    "drops": [
+      {
+        "source": "L",
+        "clearance_mm": 34.0,
+        "offset_mm": 1.3,
+        "height_mm": 65.72
+      },
+      {
+        "source": "R",
+        "clearance_mm": 18.11,
+        "offset_mm": 1.14,
+        "height_mm": 81.66
+      }
+    ],
+    "lowest_finger_mm": 20.4,
+    "inner_margin_mm": 1.59,
+    "centres_mm": {
+      "L": [
+        184.4,
+        -96.5
+      ],
+      "M": [
+        210.0,
+        33.4
+      ],
+      "R": [
+        135.1,
+        144.7
+      ]
+    }
+  },
+  {
+    "config": {
+      "spread": 45,
+      "opening": 0.3,
+      "sag": 7,
+      "offset": 0,
+      "error": 1,
+      "seed": 6,
+      "carry": 116,
+      "tilt": 16,
+      "reach": 210,
+      "match": true,
+      "inset": 1.5
+    },
+    "ok": true,
+    "issues": [],
+    "drops": [
+      {
+        "source": "L",
+        "clearance_mm": 34.0,
+        "offset_mm": 0.54,
+        "height_mm": 65.89
+      },
+      {
+        "source": "R",
+        "clearance_mm": 17.91,
+        "offset_mm": 0.86,
+        "height_mm": 81.85
+      }
+    ],
+    "lowest_finger_mm": 20.4,
+    "inner_margin_mm": 2.54,
+    "centres_mm": {
+      "L": [
+        183.8,
+        -97.4
+      ],
+      "M": [
+        209.7,
+        33.6
+      ],
+      "R": [
+        136.9,
+        145.2
+      ]
+    }
+  },
+  {
+    "config": {
+      "spread": 45,
+      "opening": 0.3,
+      "sag": 7,
+      "offset": 0,
+      "error": 1,
+      "seed": 7,
+      "carry": 116,
+      "tilt": 16,
+      "reach": 210,
+      "match": true,
+      "inset": 1.5
+    },
+    "ok": true,
+    "issues": [],
+    "drops": [
+      {
+        "source": "L",
+        "clearance_mm": 34.0,
+        "offset_mm": 1.59,
+        "height_mm": 66.19
+      },
+      {
+        "source": "R",
+        "clearance_mm": 17.32,
+        "offset_mm": 1.36,
+        "height_mm": 82.43
+      }
+    ],
+    "lowest_finger_mm": 20.4,
+    "inner_margin_mm": 1.59,
+    "centres_mm": {
+      "L": [
+        184.0,
+        -96.3
+      ],
+      "M": [
+        210.6,
+        33.3
+      ],
+      "R": [
+        135.6,
+        145.7
+      ]
+    }
+  },
+  {
+    "config": {
+      "spread": 45,
+      "opening": 0.3,
+      "sag": 7,
+      "offset": 0,
+      "error": 1,
+      "seed": 8,
+      "carry": 116,
+      "tilt": 16,
+      "reach": 210,
+      "match": true,
+      "inset": 1.5
+    },
+    "ok": true,
+    "issues": [],
+    "drops": [
+      {
+        "source": "L",
+        "clearance_mm": 34.0,
+        "offset_mm": 0.59,
+        "height_mm": 66.05
+      },
+      {
+        "source": "R",
+        "clearance_mm": 17.61,
+        "offset_mm": 1.58,
+        "height_mm": 81.99
+      }
+    ],
+    "lowest_finger_mm": 20.4,
+    "inner_margin_mm": 1.77,
+    "centres_mm": {
+      "L": [
+        183.4,
+        -96.2
+      ],
+      "M": [
+        209.6,
+        34.4
+      ],
+      "R": [
+        136.7,
+        144.7
+      ]
+    }
+  },
+  {
+    "config": {
+      "spread": 45,
+      "opening": 0.3,
+      "sag": 7,
+      "offset": 0,
+      "error": 1,
+      "seed": 9,
+      "carry": 116,
+      "tilt": 16,
+      "reach": 210,
+      "match": true,
+      "inset": 1.5
+    },
+    "ok": true,
+    "issues": [],
+    "drops": [
+      {
+        "source": "L",
+        "clearance_mm": 34.0,
+        "offset_mm": 0.7,
+        "height_mm": 66.01
+      },
+      {
+        "source": "R",
+        "clearance_mm": 17.96,
+        "offset_mm": 0.57,
+        "height_mm": 81.7
+      }
+    ],
+    "lowest_finger_mm": 20.4,
+    "inner_margin_mm": 1.97,
+    "centres_mm": {
+      "L": [
+        184.5,
+        -97.6
+      ],
+      "M": [
+        210.2,
+        34.4
+      ],
+      "R": [
+        136.4,
+        145.8
+      ]
+    }
+  },
+  {
+    "config": {
+      "spread": 45,
+      "opening": 0.3,
+      "sag": 10,
+      "offset": 0,
+      "error": 1,
+      "seed": 0,
+      "carry": 116,
+      "tilt": 16,
+      "reach": 210,
+      "match": true,
+      "inset": 1.5
+    },
+    "ok": true,
+    "issues": [],
+    "drops": [
+      {
+        "source": "L",
+        "clearance_mm": 31.0,
+        "offset_mm": 1.66,
+        "height_mm": 65.9
+      },
+      {
+        "source": "R",
+        "clearance_mm": 15.07,
+        "offset_mm": 1.8,
+        "height_mm": 82.03
+      }
+    ],
+    "lowest_finger_mm": 20.4,
+    "inner_margin_mm": 2.07,
+    "centres_mm": {
+      "L": [
+        184.0,
+        -97.6
+      ],
+      "M": [
+        209.1,
+        32.8
+      ],
+      "R": [
+        136.6,
+        145.8
+      ]
+    }
+  },
+  {
+    "config": {
+      "spread": 45,
+      "opening": 0.3,
+      "sag": 10,
+      "offset": 0,
+      "error": 1,
+      "seed": 1,
+      "carry": 116,
+      "tilt": 16,
+      "reach": 210,
+      "match": true,
+      "inset": 1.5
+    },
+    "ok": true,
+    "issues": [],
+    "drops": [
+      {
+        "source": "L",
+        "clearance_mm": 31.0,
+        "offset_mm": 0.26,
+        "height_mm": 65.79
+      },
+      {
+        "source": "R",
+        "clearance_mm": 15.21,
+        "offset_mm": 0.7,
+        "height_mm": 81.69
+      }
+    ],
+    "lowest_finger_mm": 20.4,
+    "inner_margin_mm": 1.68,
+    "centres_mm": {
+      "L": [
+        183.8,
+        -96.2
+      ],
+      "M": [
+        209.3,
+        34.7
+      ],
+      "R": [
+        135.6,
+        144.8
+      ]
+    }
+  },
+  {
+    "config": {
+      "spread": 45,
+      "opening": 0.3,
+      "sag": 10,
+      "offset": 0,
+      "error": 1,
+      "seed": 2,
+      "carry": 116,
+      "tilt": 16,
+      "reach": 210,
+      "match": true,
+      "inset": 1.5
+    },
+    "ok": true,
+    "issues": [],
+    "drops": [
+      {
+        "source": "L",
+        "clearance_mm": 31.0,
+        "offset_mm": 0.71,
+        "height_mm": 65.89
+      },
+      {
+        "source": "R",
+        "clearance_mm": 15.1,
+        "offset_mm": 0.93,
+        "height_mm": 82.44
+      }
+    ],
+    "lowest_finger_mm": 20.4,
+    "inner_margin_mm": 2.16,
+    "centres_mm": {
+      "L": [
+        183.3,
+        -97.5
+      ],
+      "M": [
+        210.6,
+        33.0
+      ],
+      "R": [
+        136.2,
+        145.4
+      ]
+    }
+  },
+  {
+    "config": {
+      "spread": 45,
+      "opening": 0.3,
+      "sag": 10,
+      "offset": 0,
+      "error": 1,
+      "seed": 3,
+      "carry": 116,
+      "tilt": 16,
+      "reach": 210,
+      "match": true,
+      "inset": 1.5
+    },
+    "ok": true,
+    "issues": [],
+    "drops": [
+      {
+        "source": "L",
+        "clearance_mm": 31.0,
+        "offset_mm": 1.39,
+        "height_mm": 66.35
+      },
+      {
+        "source": "R",
+        "clearance_mm": 14.18,
+        "offset_mm": 1.07,
+        "height_mm": 83.29
+      }
+    ],
+    "lowest_finger_mm": 20.4,
+    "inner_margin_mm": 1.83,
+    "centres_mm": {
+      "L": [
+        182.9,
+        -97.7
+      ],
+      "M": [
+        210.6,
+        34.0
+      ],
+      "R": [
+        135.2,
+        144.8
+      ]
+    }
+  },
+  {
+    "config": {
+      "spread": 45,
+      "opening": 0.3,
+      "sag": 10,
+      "offset": 0,
+      "error": 1,
+      "seed": 4,
+      "carry": 116,
+      "tilt": 16,
+      "reach": 210,
+      "match": true,
+      "inset": 1.5
+    },
+    "ok": true,
+    "issues": [],
+    "drops": [
+      {
+        "source": "L",
+        "clearance_mm": 31.0,
+        "offset_mm": 1.52,
+        "height_mm": 66.1
+      },
+      {
+        "source": "R",
+        "clearance_mm": 14.49,
+        "offset_mm": 1.12,
+        "height_mm": 82.05
+      }
+    ],
+    "lowest_finger_mm": 20.4,
+    "inner_margin_mm": 1.68,
+    "centres_mm": {
+      "L": [
+        184.7,
+        -97.1
+      ],
+      "M": [
+        211.0,
+        33.0
+      ],
+      "R": [
+        136.2,
+        144.7
+      ]
+    }
+  },
+  {
+    "config": {
+      "spread": 45,
+      "opening": 0.3,
+      "sag": 10,
+      "offset": 0,
+      "error": 1,
+      "seed": 5,
+      "carry": 116,
+      "tilt": 16,
+      "reach": 210,
+      "match": true,
+      "inset": 1.5
+    },
+    "ok": true,
+    "issues": [],
+    "drops": [
+      {
+        "source": "L",
+        "clearance_mm": 31.0,
+        "offset_mm": 1.3,
+        "height_mm": 66.03
+      },
+      {
+        "source": "R",
+        "clearance_mm": 14.25,
+        "offset_mm": 0.8,
+        "height_mm": 82.13
+      }
+    ],
+    "lowest_finger_mm": 20.4,
+    "inner_margin_mm": 1.59,
+    "centres_mm": {
+      "L": [
+        184.4,
+        -96.5
+      ],
+      "M": [
+        210.0,
+        33.4
+      ],
+      "R": [
+        135.1,
+        144.7
+      ]
+    }
+  },
+  {
+    "config": {
+      "spread": 45,
+      "opening": 0.3,
+      "sag": 10,
+      "offset": 0,
+      "error": 1,
+      "seed": 6,
+      "carry": 116,
+      "tilt": 16,
+      "reach": 210,
+      "match": true,
+      "inset": 1.5
+    },
+    "ok": true,
+    "issues": [],
+    "drops": [
+      {
+        "source": "L",
+        "clearance_mm": 31.0,
+        "offset_mm": 0.54,
+        "height_mm": 65.93
+      },
+      {
+        "source": "R",
+        "clearance_mm": 15.02,
+        "offset_mm": 0.88,
+        "height_mm": 81.9
+      }
+    ],
+    "lowest_finger_mm": 20.4,
+    "inner_margin_mm": 2.54,
+    "centres_mm": {
+      "L": [
+        183.8,
+        -97.4
+      ],
+      "M": [
+        209.7,
+        33.6
+      ],
+      "R": [
+        136.9,
+        145.2
+      ]
+    }
+  },
+  {
+    "config": {
+      "spread": 45,
+      "opening": 0.3,
+      "sag": 10,
+      "offset": 0,
+      "error": 1,
+      "seed": 7,
+      "carry": 116,
+      "tilt": 16,
+      "reach": 210,
+      "match": true,
+      "inset": 1.5
+    },
+    "ok": true,
+    "issues": [],
+    "drops": [
+      {
+        "source": "L",
+        "clearance_mm": 31.0,
+        "offset_mm": 1.59,
+        "height_mm": 65.92
+      },
+      {
+        "source": "R",
+        "clearance_mm": 14.63,
+        "offset_mm": 0.77,
+        "height_mm": 82.14
+      }
+    ],
+    "lowest_finger_mm": 20.4,
+    "inner_margin_mm": 1.59,
+    "centres_mm": {
+      "L": [
+        184.0,
+        -96.3
+      ],
+      "M": [
+        210.6,
+        33.3
+      ],
+      "R": [
+        135.6,
+        145.7
+      ]
+    }
+  },
+  {
+    "config": {
+      "spread": 45,
+      "opening": 0.3,
+      "sag": 10,
+      "offset": 0,
+      "error": 1,
+      "seed": 8,
+      "carry": 116,
+      "tilt": 16,
+      "reach": 210,
+      "match": true,
+      "inset": 1.5
+    },
+    "ok": true,
+    "issues": [],
+    "drops": [
+      {
+        "source": "L",
+        "clearance_mm": 31.0,
+        "offset_mm": 0.59,
+        "height_mm": 65.82
+      },
+      {
+        "source": "R",
+        "clearance_mm": 15.17,
+        "offset_mm": 1.57,
+        "height_mm": 81.93
+      }
+    ],
+    "lowest_finger_mm": 20.4,
+    "inner_margin_mm": 1.77,
+    "centres_mm": {
+      "L": [
+        183.4,
+        -96.2
+      ],
+      "M": [
+        209.6,
+        34.4
+      ],
+      "R": [
+        136.7,
+        144.7
+      ]
+    }
+  },
+  {
+    "config": {
+      "spread": 45,
+      "opening": 0.3,
+      "sag": 10,
+      "offset": 0,
+      "error": 1,
+      "seed": 9,
+      "carry": 116,
+      "tilt": 16,
+      "reach": 210,
+      "match": true,
+      "inset": 1.5
+    },
+    "ok": true,
+    "issues": [],
+    "drops": [
+      {
+        "source": "L",
+        "clearance_mm": 31.0,
+        "offset_mm": 0.7,
+        "height_mm": 66.14
+      },
+      {
+        "source": "R",
+        "clearance_mm": 14.29,
+        "offset_mm": 0.36,
+        "height_mm": 82.11
+      }
+    ],
+    "lowest_finger_mm": 20.4,
+    "inner_margin_mm": 1.97,
+    "centres_mm": {
+      "L": [
+        184.5,
+        -97.6
+      ],
+      "M": [
+        210.2,
+        34.4
+      ],
+      "R": [
+        136.4,
+        145.8
+      ]
+    }
+  },
+  {
+    "config": {
+      "spread": 45,
+      "opening": 0.3,
+      "sag": 4,
+      "offset": 0,
+      "error": 2,
+      "seed": 0,
+      "carry": 116,
+      "tilt": 16,
+      "reach": 210,
+      "match": true,
+      "inset": 1.5
+    },
+    "ok": true,
+    "issues": [],
+    "drops": [
+      {
+        "source": "L",
+        "clearance_mm": 37.0,
+        "offset_mm": 3.32,
+        "height_mm": 66.06
+      },
+      {
+        "source": "R",
+        "clearance_mm": 20.53,
+        "offset_mm": 4.36,
+        "height_mm": 82.55
+      }
+    ],
+    "lowest_finger_mm": 20.4,
+    "inner_margin_mm": 1.58,
+    "centres_mm": {
+      "L": [
+        184.3,
+        -98.1
+      ],
+      "M": [
+        208.2,
+        31.9
+      ],
+      "R": [
+        137.2,
+        146.6
+      ]
+    }
+  },
+  {
+    "config": {
+      "spread": 45,
+      "opening": 0.3,
+      "sag": 4,
+      "offset": 0,
+      "error": 2,
+      "seed": 1,
+      "carry": 116,
+      "tilt": 16,
+      "reach": 210,
+      "match": true,
+      "inset": 1.5
+    },
+    "ok": true,
+    "issues": [],
+    "drops": [
+      {
+        "source": "L",
+        "clearance_mm": 37.0,
+        "offset_mm": 0.52,
+        "height_mm": 65.98
+      },
+      {
+        "source": "R",
+        "clearance_mm": 20.81,
+        "offset_mm": 1.25,
+        "height_mm": 82.15
+      }
+    ],
+    "lowest_finger_mm": 20.4,
+    "inner_margin_mm": 0.85,
+    "centres_mm": {
+      "L": [
+        183.8,
+        -95.3
+      ],
+      "M": [
+        208.6,
+        35.6
+      ],
+      "R": [
+        135.2,
+        144.6
+      ]
+    }
+  },
+  {
+    "config": {
+      "spread": 45,
+      "opening": 0.3,
+      "sag": 4,
+      "offset": 0,
+      "error": 2,
+      "seed": 2,
+      "carry": 116,
+      "tilt": 16,
+      "reach": 210,
+      "match": true,
+      "inset": 1.5
+    },
+    "ok": true,
+    "issues": [],
+    "drops": [
+      {
+        "source": "L",
+        "clearance_mm": 37.0,
+        "offset_mm": 1.42,
+        "height_mm": 66.73
+      },
+      {
+        "source": "R",
+        "clearance_mm": 18.87,
+        "offset_mm": 1.84,
+        "height_mm": 83.16
+      }
+    ],
+    "lowest_finger_mm": 20.4,
+    "inner_margin_mm": 1.88,
+    "centres_mm": {
+      "L": [
+        182.8,
+        -97.9
+      ],
+      "M": [
+        211.3,
+        32.2
+      ],
+      "R": [
+        136.4,
+        145.9
+      ]
+    }
+  },
+  {
+    "config": {
+      "spread": 45,
+      "opening": 0.3,
+      "sag": 4,
+      "offset": 0,
+      "error": 2,
+      "seed": 3,
+      "carry": 116,
+      "tilt": 16,
+      "reach": 210,
+      "match": true,
+      "inset": 1.5
+    },
+    "ok": true,
+    "issues": [],
+    "drops": [
+      {
+        "source": "L",
+        "clearance_mm": 37.0,
+        "offset_mm": 2.78,
+        "height_mm": 65.85
+      },
+      {
+        "source": "R",
+        "clearance_mm": 20.86,
+        "offset_mm": 2.76,
+        "height_mm": 81.89
+      }
+    ],
+    "lowest_finger_mm": 20.4,
+    "inner_margin_mm": 1.15,
+    "centres_mm": {
+      "L": [
+        182.1,
+        -98.2
+      ],
+      "M": [
+        211.2,
+        34.1
+      ],
+      "R": [
+        134.3,
+        144.7
+      ]
+    }
+  },
+  {
+    "config": {
+      "spread": 45,
+      "opening": 0.3,
+      "sag": 4,
+      "offset": 0,
+      "error": 2,
+      "seed": 4,
+      "carry": 116,
+      "tilt": 16,
+      "reach": 210,
+      "match": true,
+      "inset": 1.5
+    },
+    "ok": true,
+    "issues": [],
+    "drops": [
+      {
+        "source": "L",
+        "clearance_mm": 37.0,
+        "offset_mm": 3.04,
+        "height_mm": 65.54
+      },
+      {
+        "source": "R",
+        "clearance_mm": 21.35,
+        "offset_mm": 2.21,
+        "height_mm": 81.5
+      }
+    ],
+    "lowest_finger_mm": 20.4,
+    "inner_margin_mm": 0.92,
+    "centres_mm": {
+      "L": [
+        185.5,
+        -97.1
+      ],
+      "M": [
+        211.9,
+        32.1
+      ],
+      "R": [
+        136.4,
+        144.4
+      ]
+    }
+  },
+  {
+    "config": {
+      "spread": 45,
+      "opening": 0.3,
+      "sag": 4,
+      "offset": 0,
+      "error": 2,
+      "seed": 5,
+      "carry": 116,
+      "tilt": 16,
+      "reach": 210,
+      "match": true,
+      "inset": 1.5
+    },
+    "ok": true,
+    "issues": [],
+    "drops": [
+      {
+        "source": "L",
+        "clearance_mm": 37.0,
+        "offset_mm": 2.59,
+        "height_mm": 65.8
+      },
+      {
+        "source": "R",
+        "clearance_mm": 21.2,
+        "offset_mm": 2.58,
+        "height_mm": 81.72
+      }
+    ],
+    "lowest_finger_mm": 20.4,
+    "inner_margin_mm": 0.74,
+    "centres_mm": {
+      "L": [
+        185.0,
+        -95.9
+      ],
+      "M": [
+        210.1,
+        32.9
+      ],
+      "R": [
+        134.2,
+        144.5
+      ]
+    }
+  },
+  {
+    "config": {
+      "spread": 45,
+      "opening": 0.3,
+      "sag": 4,
+      "offset": 0,
+      "error": 2,
+      "seed": 6,
+      "carry": 116,
+      "tilt": 16,
+      "reach": 210,
+      "match": true,
+      "inset": 1.5
+    },
+    "ok": true,
+    "issues": [],
+    "drops": [
+      {
+        "source": "L",
+        "clearance_mm": 37.0,
+        "offset_mm": 1.09,
+        "height_mm": 66.24
+      },
+      {
+        "source": "R",
+        "clearance_mm": 20.49,
+        "offset_mm": 1.91,
+        "height_mm": 82.12
+      }
+    ],
+    "lowest_finger_mm": 20.4,
+    "inner_margin_mm": 2.65,
+    "centres_mm": {
+      "L": [
+        183.9,
+        -97.8
+      ],
+      "M": [
+        209.5,
+        33.3
+      ],
+      "R": [
+        137.9,
+        145.5
+      ]
+    }
+  },
+  {
+    "config": {
+      "spread": 45,
+      "opening": 0.3,
+      "sag": 4,
+      "offset": 0,
+      "error": 2,
+      "seed": 7,
+      "carry": 116,
+      "tilt": 16,
+      "reach": 210,
+      "match": true,
+      "inset": 1.5
+    },
+    "ok": true,
+    "issues": [],
+    "drops": [
+      {
+        "source": "L",
+        "clearance_mm": 37.0,
+        "offset_mm": 3.18,
+        "height_mm": 66.11
+      },
+      {
+        "source": "R",
+        "clearance_mm": 20.62,
+        "offset_mm": 2.78,
+        "height_mm": 82.73
+      }
+    ],
+    "lowest_finger_mm": 20.4,
+    "inner_margin_mm": 0.75,
+    "centres_mm": {
+      "L": [
+        184.3,
+        -95.5
+      ],
+      "M": [
+        211.1,
+        32.7
+      ],
+      "R": [
+        135.2,
+        146.4
+      ]
+    }
+  },
+  {
+    "config": {
+      "spread": 45,
+      "opening": 0.3,
+      "sag": 4,
+      "offset": 0,
+      "error": 2,
+      "seed": 8,
+      "carry": 116,
+      "tilt": 16,
+      "reach": 210,
+      "match": true,
+      "inset": 1.5
+    },
+    "ok": true,
+    "issues": [],
+    "drops": [
+      {
+        "source": "L",
+        "clearance_mm": 37.0,
+        "offset_mm": 1.17,
+        "height_mm": 65.8
+      },
+      {
+        "source": "R",
+        "clearance_mm": 20.99,
+        "offset_mm": 3.13,
+        "height_mm": 82.42
+      }
+    ],
+    "lowest_finger_mm": 20.4,
+    "inner_margin_mm": 1.02,
+    "centres_mm": {
+      "L": [
+        183.1,
+        -95.2
+      ],
+      "M": [
+        209.3,
+        35.0
+      ],
+      "R": [
+        137.4,
+        144.5
+      ]
+    }
+  },
+  {
+    "config": {
+      "spread": 45,
+      "opening": 0.3,
+      "sag": 4,
+      "offset": 0,
+      "error": 2,
+      "seed": 9,
+      "carry": 116,
+      "tilt": 16,
+      "reach": 210,
+      "match": true,
+      "inset": 1.5
+    },
+    "ok": true,
+    "issues": [],
+    "drops": [
+      {
+        "source": "L",
+        "clearance_mm": 37.0,
+        "offset_mm": 1.41,
+        "height_mm": 66.1
+      },
+      {
+        "source": "R",
+        "clearance_mm": 19.99,
+        "offset_mm": 0.72,
+        "height_mm": 82.25
+      }
+    ],
+    "lowest_finger_mm": 20.4,
+    "inner_margin_mm": 1.43,
+    "centres_mm": {
+      "L": [
+        185.3,
+        -98.0
+      ],
+      "M": [
+        210.4,
+        34.9
+      ],
+      "R": [
+        136.8,
+        146.6
+      ]
+    }
+  },
+  {
+    "config": {
+      "spread": 45,
+      "opening": 0.3,
+      "sag": 7,
+      "offset": 0,
+      "error": 2,
+      "seed": 0,
+      "carry": 116,
+      "tilt": 16,
+      "reach": 210,
+      "match": true,
+      "inset": 1.5
+    },
+    "ok": true,
+    "issues": [],
+    "drops": [
+      {
+        "source": "L",
+        "clearance_mm": 34.0,
+        "offset_mm": 3.32,
+        "height_mm": 66.01
+      },
+      {
+        "source": "R",
+        "clearance_mm": 17.49,
+        "offset_mm": 4.27,
+        "height_mm": 82.8
+      }
+    ],
+    "lowest_finger_mm": 20.4,
+    "inner_margin_mm": 1.58,
+    "centres_mm": {
+      "L": [
+        184.3,
+        -98.1
+      ],
+      "M": [
+        208.2,
+        31.9
+      ],
+      "R": [
+        137.2,
+        146.6
+      ]
+    }
+  },
+  {
+    "config": {
+      "spread": 45,
+      "opening": 0.3,
+      "sag": 7,
+      "offset": 0,
+      "error": 2,
+      "seed": 1,
+      "carry": 116,
+      "tilt": 16,
+      "reach": 210,
+      "match": true,
+      "inset": 1.5
+    },
+    "ok": true,
+    "issues": [],
+    "drops": [
+      {
+        "source": "L",
+        "clearance_mm": 34.0,
+        "offset_mm": 0.52,
+        "height_mm": 66.0
+      },
+      {
+        "source": "R",
+        "clearance_mm": 17.85,
+        "offset_mm": 1.52,
+        "height_mm": 82.12
+      }
+    ],
+    "lowest_finger_mm": 20.4,
+    "inner_margin_mm": 0.85,
+    "centres_mm": {
+      "L": [
+        183.8,
+        -95.3
+      ],
+      "M": [
+        208.6,
+        35.6
+      ],
+      "R": [
+        135.2,
+        144.6
+      ]
+    }
+  },
+  {
+    "config": {
+      "spread": 45,
+      "opening": 0.3,
+      "sag": 7,
+      "offset": 0,
+      "error": 2,
+      "seed": 2,
+      "carry": 116,
+      "tilt": 16,
+      "reach": 210,
+      "match": true,
+      "inset": 1.5
+    },
+    "ok": true,
+    "issues": [],
+    "drops": [
+      {
+        "source": "L",
+        "clearance_mm": 34.0,
+        "offset_mm": 1.42,
+        "height_mm": 65.89
+      },
+      {
+        "source": "R",
+        "clearance_mm": 18.06,
+        "offset_mm": 2.09,
+        "height_mm": 81.71
+      }
+    ],
+    "lowest_finger_mm": 20.4,
+    "inner_margin_mm": 1.88,
+    "centres_mm": {
+      "L": [
+        182.8,
+        -97.9
+      ],
+      "M": [
+        211.3,
+        32.2
+      ],
+      "R": [
+        136.4,
+        145.9
+      ]
+    }
+  },
+  {
+    "config": {
+      "spread": 45,
+      "opening": 0.3,
+      "sag": 7,
+      "offset": 0,
+      "error": 2,
+      "seed": 3,
+      "carry": 116,
+      "tilt": 16,
+      "reach": 210,
+      "match": true,
+      "inset": 1.5
+    },
+    "ok": true,
+    "issues": [],
+    "drops": [
+      {
+        "source": "L",
+        "clearance_mm": 34.0,
+        "offset_mm": 2.78,
+        "height_mm": 65.83
+      },
+      {
+        "source": "R",
+        "clearance_mm": 18.12,
+        "offset_mm": 2.47,
+        "height_mm": 81.75
+      }
+    ],
+    "lowest_finger_mm": 20.4,
+    "inner_margin_mm": 1.15,
+    "centres_mm": {
+      "L": [
+        182.1,
+        -98.2
+      ],
+      "M": [
+        211.2,
+        34.1
+      ],
+      "R": [
+        134.3,
+        144.7
+      ]
+    }
+  },
+  {
+    "config": {
+      "spread": 45,
+      "opening": 0.3,
+      "sag": 7,
+      "offset": 0,
+      "error": 2,
+      "seed": 4,
+      "carry": 116,
+      "tilt": 16,
+      "reach": 210,
+      "match": true,
+      "inset": 1.5
+    },
+    "ok": true,
+    "issues": [],
+    "drops": [
+      {
+        "source": "L",
+        "clearance_mm": 34.0,
+        "offset_mm": 3.04,
+        "height_mm": 65.83
+      },
+      {
+        "source": "R",
+        "clearance_mm": 18.17,
+        "offset_mm": 2.26,
+        "height_mm": 81.87
+      }
+    ],
+    "lowest_finger_mm": 20.4,
+    "inner_margin_mm": 0.92,
+    "centres_mm": {
+      "L": [
+        185.5,
+        -97.1
+      ],
+      "M": [
+        211.9,
+        32.1
+      ],
+      "R": [
+        136.4,
+        144.4
+      ]
+    }
+  },
+  {
+    "config": {
+      "spread": 45,
+      "opening": 0.3,
+      "sag": 7,
+      "offset": 0,
+      "error": 2,
+      "seed": 5,
+      "carry": 116,
+      "tilt": 16,
+      "reach": 210,
+      "match": true,
+      "inset": 1.5
+    },
+    "ok": true,
+    "issues": [],
+    "drops": [
+      {
+        "source": "L",
+        "clearance_mm": 34.0,
+        "offset_mm": 2.59,
+        "height_mm": 65.95
+      },
+      {
+        "source": "R",
+        "clearance_mm": 17.86,
+        "offset_mm": 2.49,
+        "height_mm": 81.99
+      }
+    ],
+    "lowest_finger_mm": 20.4,
+    "inner_margin_mm": 0.74,
+    "centres_mm": {
+      "L": [
+        185.0,
+        -95.9
+      ],
+      "M": [
+        210.1,
+        32.9
+      ],
+      "R": [
+        134.2,
+        144.5
+      ]
+    }
+  },
+  {
+    "config": {
+      "spread": 45,
+      "opening": 0.3,
+      "sag": 7,
+      "offset": 0,
+      "error": 2,
+      "seed": 6,
+      "carry": 116,
+      "tilt": 16,
+      "reach": 210,
+      "match": true,
+      "inset": 1.5
+    },
+    "ok": true,
+    "issues": [],
+    "drops": [
+      {
+        "source": "L",
+        "clearance_mm": 34.0,
+        "offset_mm": 1.09,
+        "height_mm": 65.97
+      },
+      {
+        "source": "R",
+        "clearance_mm": 17.4,
+        "offset_mm": 1.7,
+        "height_mm": 82.39
+      }
+    ],
+    "lowest_finger_mm": 20.4,
+    "inner_margin_mm": 2.65,
+    "centres_mm": {
+      "L": [
+        183.9,
+        -97.8
+      ],
+      "M": [
+        209.5,
+        33.3
+      ],
+      "R": [
+        137.9,
+        145.5
+      ]
+    }
+  },
+  {
+    "config": {
+      "spread": 45,
+      "opening": 0.3,
+      "sag": 7,
+      "offset": 0,
+      "error": 2,
+      "seed": 7,
+      "carry": 116,
+      "tilt": 16,
+      "reach": 210,
+      "match": true,
+      "inset": 1.5
+    },
+    "ok": true,
+    "issues": [],
+    "drops": [
+      {
+        "source": "L",
+        "clearance_mm": 34.0,
+        "offset_mm": 3.18,
+        "height_mm": 65.97
+      },
+      {
+        "source": "R",
+        "clearance_mm": 17.81,
+        "offset_mm": 2.77,
+        "height_mm": 81.81
+      }
+    ],
+    "lowest_finger_mm": 20.4,
+    "inner_margin_mm": 0.75,
+    "centres_mm": {
+      "L": [
+        184.3,
+        -95.5
+      ],
+      "M": [
+        211.1,
+        32.7
+      ],
+      "R": [
+        135.2,
+        146.4
+      ]
+    }
+  },
+  {
+    "config": {
+      "spread": 45,
+      "opening": 0.3,
+      "sag": 7,
+      "offset": 0,
+      "error": 2,
+      "seed": 8,
+      "carry": 116,
+      "tilt": 16,
+      "reach": 210,
+      "match": true,
+      "inset": 1.5
+    },
+    "ok": true,
+    "issues": [],
+    "drops": [
+      {
+        "source": "L",
+        "clearance_mm": 34.0,
+        "offset_mm": 1.17,
+        "height_mm": 66.51
+      },
+      {
+        "source": "R",
+        "clearance_mm": 16.3,
+        "offset_mm": 3.19,
+        "height_mm": 83.12
+      }
+    ],
+    "lowest_finger_mm": 20.4,
+    "inner_margin_mm": 1.02,
+    "centres_mm": {
+      "L": [
+        183.1,
+        -95.2
+      ],
+      "M": [
+        209.3,
+        35.0
+      ],
+      "R": [
+        137.4,
+        144.5
+      ]
+    }
+  },
+  {
+    "config": {
+      "spread": 45,
+      "opening": 0.3,
+      "sag": 7,
+      "offset": 0,
+      "error": 2,
+      "seed": 9,
+      "carry": 116,
+      "tilt": 16,
+      "reach": 210,
+      "match": true,
+      "inset": 1.5
+    },
+    "ok": true,
+    "issues": [],
+    "drops": [
+      {
+        "source": "L",
+        "clearance_mm": 34.0,
+        "offset_mm": 1.41,
+        "height_mm": 66.08
+      },
+      {
+        "source": "R",
+        "clearance_mm": 17.09,
+        "offset_mm": 0.76,
+        "height_mm": 82.12
+      }
+    ],
+    "lowest_finger_mm": 20.4,
+    "inner_margin_mm": 1.43,
+    "centres_mm": {
+      "L": [
+        185.3,
+        -98.0
+      ],
+      "M": [
+        210.4,
+        34.9
+      ],
+      "R": [
+        136.8,
+        146.6
+      ]
+    }
+  },
+  {
+    "config": {
+      "spread": 45,
+      "opening": 0.3,
+      "sag": 10,
+      "offset": 0,
+      "error": 2,
+      "seed": 0,
+      "carry": 116,
+      "tilt": 16,
+      "reach": 210,
+      "match": true,
+      "inset": 1.5
+    },
+    "ok": true,
+    "issues": [],
+    "drops": [
+      {
+        "source": "L",
+        "clearance_mm": 31.0,
+        "offset_mm": 3.32,
+        "height_mm": 66.07
+      },
+      {
+        "source": "R",
+        "clearance_mm": 14.26,
+        "offset_mm": 4.25,
+        "height_mm": 82.22
+      }
+    ],
+    "lowest_finger_mm": 20.4,
+    "inner_margin_mm": 1.58,
+    "centres_mm": {
+      "L": [
+        184.3,
+        -98.1
+      ],
+      "M": [
+        208.2,
+        31.9
+      ],
+      "R": [
+        137.2,
+        146.6
+      ]
+    }
+  },
+  {
+    "config": {
+      "spread": 45,
+      "opening": 0.3,
+      "sag": 10,
+      "offset": 0,
+      "error": 2,
+      "seed": 1,
+      "carry": 116,
+      "tilt": 16,
+      "reach": 210,
+      "match": true,
+      "inset": 1.5
+    },
+    "ok": true,
+    "issues": [],
+    "drops": [
+      {
+        "source": "L",
+        "clearance_mm": 31.0,
+        "offset_mm": 0.52,
+        "height_mm": 65.83
+      },
+      {
+        "source": "R",
+        "clearance_mm": 15.09,
+        "offset_mm": 1.38,
+        "height_mm": 82.72
+      }
+    ],
+    "lowest_finger_mm": 20.4,
+    "inner_margin_mm": 0.85,
+    "centres_mm": {
+      "L": [
+        183.8,
+        -95.3
+      ],
+      "M": [
+        208.6,
+        35.6
+      ],
+      "R": [
+        135.2,
+        144.6
+      ]
+    }
+  },
+  {
+    "config": {
+      "spread": 45,
+      "opening": 0.3,
+      "sag": 10,
+      "offset": 0,
+      "error": 2,
+      "seed": 2,
+      "carry": 116,
+      "tilt": 16,
+      "reach": 210,
+      "match": true,
+      "inset": 1.5
+    },
+    "ok": true,
+    "issues": [],
+    "drops": [
+      {
+        "source": "L",
+        "clearance_mm": 31.0,
+        "offset_mm": 1.42,
+        "height_mm": 65.83
+      },
+      {
+        "source": "R",
+        "clearance_mm": 14.87,
+        "offset_mm": 1.83,
+        "height_mm": 82.05
+      }
+    ],
+    "lowest_finger_mm": 20.4,
+    "inner_margin_mm": 1.88,
+    "centres_mm": {
+      "L": [
+        182.8,
+        -97.9
+      ],
+      "M": [
+        211.3,
+        32.2
+      ],
+      "R": [
+        136.4,
+        145.9
+      ]
+    }
+  },
+  {
+    "config": {
+      "spread": 45,
+      "opening": 0.3,
+      "sag": 10,
+      "offset": 0,
+      "error": 2,
+      "seed": 3,
+      "carry": 116,
+      "tilt": 16,
+      "reach": 210,
+      "match": true,
+      "inset": 1.5
+    },
+    "ok": true,
+    "issues": [],
+    "drops": [
+      {
+        "source": "L",
+        "clearance_mm": 31.0,
+        "offset_mm": 2.78,
+        "height_mm": 66.24
+      },
+      {
+        "source": "R",
+        "clearance_mm": 14.14,
+        "offset_mm": 2.51,
+        "height_mm": 82.6
+      }
+    ],
+    "lowest_finger_mm": 20.4,
+    "inner_margin_mm": 1.15,
+    "centres_mm": {
+      "L": [
+        182.1,
+        -98.2
+      ],
+      "M": [
+        211.2,
+        34.1
+      ],
+      "R": [
+        134.3,
+        144.7
+      ]
+    }
+  },
+  {
+    "config": {
+      "spread": 45,
+      "opening": 0.3,
+      "sag": 10,
+      "offset": 0,
+      "error": 2,
+      "seed": 4,
+      "carry": 116,
+      "tilt": 16,
+      "reach": 210,
+      "match": true,
+      "inset": 1.5
+    },
+    "ok": true,
+    "issues": [],
+    "drops": [
+      {
+        "source": "L",
+        "clearance_mm": 31.0,
+        "offset_mm": 3.04,
+        "height_mm": 65.88
+      },
+      {
+        "source": "R",
+        "clearance_mm": 14.97,
+        "offset_mm": 2.24,
+        "height_mm": 82.88
+      }
+    ],
+    "lowest_finger_mm": 20.4,
+    "inner_margin_mm": 0.92,
+    "centres_mm": {
+      "L": [
+        185.5,
+        -97.1
+      ],
+      "M": [
+        211.9,
+        32.1
+      ],
+      "R": [
+        136.4,
+        144.4
+      ]
+    }
+  },
+  {
+    "config": {
+      "spread": 45,
+      "opening": 0.3,
+      "sag": 10,
+      "offset": 0,
+      "error": 2,
+      "seed": 5,
+      "carry": 116,
+      "tilt": 16,
+      "reach": 210,
+      "match": true,
+      "inset": 1.5
+    },
+    "ok": true,
+    "issues": [],
+    "drops": [
+      {
+        "source": "L",
+        "clearance_mm": 31.0,
+        "offset_mm": 2.59,
+        "height_mm": 66.12
+      },
+      {
+        "source": "R",
+        "clearance_mm": 14.09,
+        "offset_mm": 1.96,
+        "height_mm": 82.45
+      }
+    ],
+    "lowest_finger_mm": 20.4,
+    "inner_margin_mm": 0.74,
+    "centres_mm": {
+      "L": [
+        185.0,
+        -95.9
+      ],
+      "M": [
+        210.1,
+        32.9
+      ],
+      "R": [
+        134.2,
+        144.5
+      ]
+    }
+  },
+  {
+    "config": {
+      "spread": 45,
+      "opening": 0.3,
+      "sag": 10,
+      "offset": 0,
+      "error": 2,
+      "seed": 6,
+      "carry": 116,
+      "tilt": 16,
+      "reach": 210,
+      "match": true,
+      "inset": 1.5
+    },
+    "ok": true,
+    "issues": [],
+    "drops": [
+      {
+        "source": "L",
+        "clearance_mm": 31.0,
+        "offset_mm": 1.09,
+        "height_mm": 66.21
+      },
+      {
+        "source": "R",
+        "clearance_mm": 14.5,
+        "offset_mm": 1.99,
+        "height_mm": 82.1
+      }
+    ],
+    "lowest_finger_mm": 20.4,
+    "inner_margin_mm": 2.65,
+    "centres_mm": {
+      "L": [
+        183.9,
+        -97.8
+      ],
+      "M": [
+        209.5,
+        33.3
+      ],
+      "R": [
+        137.9,
+        145.5
+      ]
+    }
+  },
+  {
+    "config": {
+      "spread": 45,
+      "opening": 0.3,
+      "sag": 10,
+      "offset": 0,
+      "error": 2,
+      "seed": 7,
+      "carry": 116,
+      "tilt": 16,
+      "reach": 210,
+      "match": true,
+      "inset": 1.5
+    },
+    "ok": true,
+    "issues": [],
+    "drops": [
+      {
+        "source": "L",
+        "clearance_mm": 31.0,
+        "offset_mm": 3.18,
+        "height_mm": 66.0
+      },
+      {
+        "source": "R",
+        "clearance_mm": 14.63,
+        "offset_mm": 2.81,
+        "height_mm": 82.36
+      }
+    ],
+    "lowest_finger_mm": 20.4,
+    "inner_margin_mm": 0.75,
+    "centres_mm": {
+      "L": [
+        184.3,
+        -95.5
+      ],
+      "M": [
+        211.1,
+        32.7
+      ],
+      "R": [
+        135.2,
+        146.4
+      ]
+    }
+  },
+  {
+    "config": {
+      "spread": 45,
+      "opening": 0.3,
+      "sag": 10,
+      "offset": 0,
+      "error": 2,
+      "seed": 8,
+      "carry": 116,
+      "tilt": 16,
+      "reach": 210,
+      "match": true,
+      "inset": 1.5
+    },
+    "ok": true,
+    "issues": [],
+    "drops": [
+      {
+        "source": "L",
+        "clearance_mm": 31.0,
+        "offset_mm": 1.17,
+        "height_mm": 65.8
+      },
+      {
+        "source": "R",
+        "clearance_mm": 14.8,
+        "offset_mm": 3.13,
+        "height_mm": 81.81
+      }
+    ],
+    "lowest_finger_mm": 20.4,
+    "inner_margin_mm": 1.02,
+    "centres_mm": {
+      "L": [
+        183.1,
+        -95.2
+      ],
+      "M": [
+        209.3,
+        35.0
+      ],
+      "R": [
+        137.4,
+        144.5
+      ]
+    }
+  },
+  {
+    "config": {
+      "spread": 45,
+      "opening": 0.3,
+      "sag": 10,
+      "offset": 0,
+      "error": 2,
+      "seed": 9,
+      "carry": 116,
+      "tilt": 16,
+      "reach": 210,
+      "match": true,
+      "inset": 1.5
+    },
+    "ok": true,
+    "issues": [],
+    "drops": [
+      {
+        "source": "L",
+        "clearance_mm": 31.0,
+        "offset_mm": 1.41,
+        "height_mm": 66.05
+      },
+      {
+        "source": "R",
+        "clearance_mm": 14.25,
+        "offset_mm": 0.82,
+        "height_mm": 82.09
+      }
+    ],
+    "lowest_finger_mm": 20.4,
+    "inner_margin_mm": 1.43,
+    "centres_mm": {
+      "L": [
+        185.3,
+        -98.0
+      ],
+      "M": [
+        210.4,
+        34.9
+      ],
+      "R": [
+        136.8,
+        146.6
+      ]
+    }
+  },
+  {
+    "config": {
+      "spread": 45,
+      "opening": 0.3,
+      "sag": 4,
+      "offset": 0,
+      "error": 3,
+      "seed": 0,
+      "carry": 116,
+      "tilt": 16,
+      "reach": 210,
+      "match": true,
+      "inset": 1.5
+    },
+    "ok": false,
+    "issues": [
+      "L release: L did not settle in stack",
+      "R release: R did not settle in stack",
+      "R transfer: insufficient rim clearance"
+    ],
+    "drops": [
+      {
+        "source": "L",
+        "clearance_mm": 37.0,
+        "offset_mm": 4.99,
+        "height_mm": 88.64
+      },
+      {
+        "source": "R",
+        "clearance_mm": -11.08,
+        "offset_mm": 4.26,
+        "height_mm": 111.56
+      }
+    ],
+    "lowest_finger_mm": 20.4,
+    "inner_margin_mm": 1.01,
+    "centres_mm": {
+      "L": [
+        184.6,
+        -98.5
+      ],
+      "M": [
+        207.2,
+        30.9
+      ],
+      "R": [
+        137.8,
+        147.4
+      ]
+    }
+  },
+  {
+    "config": {
+      "spread": 45,
+      "opening": 0.3,
+      "sag": 4,
+      "offset": 0,
+      "error": 3,
+      "seed": 1,
+      "carry": 116,
+      "tilt": 16,
+      "reach": 210,
+      "match": true,
+      "inset": 1.5
+    },
+    "ok": true,
+    "issues": [],
+    "drops": [
+      {
+        "source": "L",
+        "clearance_mm": 37.0,
+        "offset_mm": 0.78,
+        "height_mm": 65.67
+      },
+      {
+        "source": "R",
+        "clearance_mm": 21.3,
+        "offset_mm": 2.09,
+        "height_mm": 81.72
+      }
+    ],
+    "lowest_finger_mm": 20.4,
+    "inner_margin_mm": 0.02,
+    "centres_mm": {
+      "L": [
+        183.8,
+        -94.4
+      ],
+      "M": [
+        207.9,
+        36.5
+      ],
+      "R": [
+        134.8,
+        144.5
+      ]
+    }
+  },
+  {
+    "config": {
+      "spread": 45,
+      "opening": 0.3,
+      "sag": 4,
+      "offset": 0,
+      "error": 3,
+      "seed": 2,
+      "carry": 116,
+      "tilt": 16,
+      "reach": 210,
+      "match": true,
+      "inset": 1.5
+    },
+    "ok": true,
+    "issues": [],
+    "drops": [
+      {
+        "source": "L",
+        "clearance_mm": 37.0,
+        "offset_mm": 2.12,
+        "height_mm": 66.03
+      },
+      {
+        "source": "R",
+        "clearance_mm": 20.09,
+        "offset_mm": 2.84,
+        "height_mm": 82.24
+      }
+    ],
+    "lowest_finger_mm": 20.4,
+    "inner_margin_mm": 1.59,
+    "centres_mm": {
+      "L": [
+        182.3,
+        -98.3
+      ],
+      "M": [
+        211.9,
+        31.4
+      ],
+      "R": [
+        136.6,
+        146.3
+      ]
+    }
+  },
+  {
+    "config": {
+      "spread": 45,
+      "opening": 0.3,
+      "sag": 4,
+      "offset": 0,
+      "error": 3,
+      "seed": 3,
+      "carry": 116,
+      "tilt": 16,
+      "reach": 210,
+      "match": true,
+      "inset": 1.5
+    },
+    "ok": false,
+    "issues": [
+      "L release: L did not settle in stack",
+      "R release: L did not settle in stack",
+      "R release: R did not settle in stack"
+    ],
+    "drops": [
+      {
+        "source": "L",
+        "clearance_mm": 37.0,
+        "offset_mm": 4.16,
+        "height_mm": 69.26
+      },
+      {
+        "source": "R",
+        "clearance_mm": 16.06,
+        "offset_mm": 2.98,
+        "height_mm": 86.51
+      }
+    ],
+    "lowest_finger_mm": 20.4,
+    "inner_margin_mm": 0.46,
+    "centres_mm": {
+      "L": [
+        181.3,
+        -98.7
+      ],
+      "M": [
+        211.8,
+        34.3
+      ],
+      "R": [
+        133.5,
+        144.5
+      ]
+    }
+  },
+  {
+    "config": {
+      "spread": 45,
+      "opening": 0.3,
+      "sag": 4,
+      "offset": 0,
+      "error": 3,
+      "seed": 4,
+      "carry": 116,
+      "tilt": 16,
+      "reach": 210,
+      "match": true,
+      "inset": 1.5
+    },
+    "ok": false,
+    "issues": [
+      "R release: R did not settle in stack"
+    ],
+    "drops": [
+      {
+        "source": "L",
+        "clearance_mm": 37.0,
+        "offset_mm": 4.56,
+        "height_mm": 67.92
+      },
+      {
+        "source": "R",
+        "clearance_mm": 17.66,
+        "offset_mm": 4.04,
+        "height_mm": 86.23
+      }
+    ],
+    "lowest_finger_mm": 20.4,
+    "inner_margin_mm": 0.15,
+    "centres_mm": {
+      "L": [
+        186.4,
+        -97.1
+      ],
+      "M": [
+        212.9,
+        31.3
+      ],
+      "R": [
+        136.6,
+        144.2
+      ]
+    }
+  },
+  {
+    "config": {
+      "spread": 45,
+      "opening": 0.3,
+      "sag": 4,
+      "offset": 0,
+      "error": 3,
+      "seed": 5,
+      "carry": 116,
+      "tilt": 16,
+      "reach": 210,
+      "match": true,
+      "inset": 1.5
+    },
+    "ok": false,
+    "issues": [
+      "L pickup: fixed finger clips the source rim"
+    ],
+    "drops": [
+      {
+        "source": "L",
+        "clearance_mm": 37.0,
+        "offset_mm": 3.89,
+        "height_mm": 66.31
+      },
+      {
+        "source": "R",
+        "clearance_mm": 19.64,
+        "offset_mm": 3.22,
+        "height_mm": 82.57
+      }
+    ],
+    "lowest_finger_mm": 20.4,
+    "inner_margin_mm": -0.11,
+    "centres_mm": {
+      "L": [
+        185.6,
+        -95.3
+      ],
+      "M": [
+        210.1,
+        32.5
+      ],
+      "R": [
+        133.3,
+        144.2
+      ]
+    }
+  },
+  {
+    "config": {
+      "spread": 45,
+      "opening": 0.3,
+      "sag": 4,
+      "offset": 0,
+      "error": 3,
+      "seed": 6,
+      "carry": 116,
+      "tilt": 16,
+      "reach": 210,
+      "match": true,
+      "inset": 1.5
+    },
+    "ok": true,
+    "issues": [],
+    "drops": [
+      {
+        "source": "L",
+        "clearance_mm": 37.0,
+        "offset_mm": 1.63,
+        "height_mm": 66.17
+      },
+      {
+        "source": "R",
+        "clearance_mm": 19.94,
+        "offset_mm": 2.77,
+        "height_mm": 82.28
+      }
+    ],
+    "lowest_finger_mm": 20.4,
+    "inner_margin_mm": 2.75,
+    "centres_mm": {
+      "L": [
+        184.0,
+        -98.1
+      ],
+      "M": [
+        209.2,
+        33.0
+      ],
+      "R": [
+        138.9,
+        145.7
+      ]
+    }
+  },
+  {
+    "config": {
+      "spread": 45,
+      "opening": 0.3,
+      "sag": 4,
+      "offset": 0,
+      "error": 3,
+      "seed": 7,
+      "carry": 116,
+      "tilt": 16,
+      "reach": 210,
+      "match": true,
+      "inset": 1.5
+    },
+    "ok": false,
+    "issues": [
+      "L release: L did not settle in stack",
+      "R pickup: fixed finger clips the source rim",
+      "R release: L did not settle in stack",
+      "R release: R did not settle in stack",
+      "R transfer: insufficient rim clearance"
+    ],
+    "drops": [
+      {
+        "source": "L",
+        "clearance_mm": 37.0,
+        "offset_mm": 4.78,
+        "height_mm": 89.02
+      },
+      {
+        "source": "R",
+        "clearance_mm": -11.57,
+        "offset_mm": 2.63,
+        "height_mm": 113.67
+      }
+    ],
+    "lowest_finger_mm": 20.4,
+    "inner_margin_mm": -0.1,
+    "centres_mm": {
+      "L": [
+        184.5,
+        -94.7
+      ],
+      "M": [
+        211.7,
+        32.2
+      ],
+      "R": [
+        134.8,
+        147.2
+      ]
+    }
+  },
+  {
+    "config": {
+      "spread": 45,
+      "opening": 0.3,
+      "sag": 4,
+      "offset": 0,
+      "error": 3,
+      "seed": 8,
+      "carry": 116,
+      "tilt": 16,
+      "reach": 210,
+      "match": true,
+      "inset": 1.5
+    },
+    "ok": false,
+    "issues": [
+      "R release: R did not settle in stack"
+    ],
+    "drops": [
+      {
+        "source": "L",
+        "clearance_mm": 37.0,
+        "offset_mm": 1.76,
+        "height_mm": 66.04
+      },
+      {
+        "source": "R",
+        "clearance_mm": 20.29,
+        "offset_mm": 4.56,
+        "height_mm": 85.91
+      }
+    ],
+    "lowest_finger_mm": 20.4,
+    "inner_margin_mm": 0.26,
+    "centres_mm": {
+      "L": [
+        182.7,
+        -94.2
+      ],
+      "M": [
+        208.9,
+        35.5
+      ],
+      "R": [
+        138.2,
+        144.3
+      ]
+    }
+  },
+  {
+    "config": {
+      "spread": 45,
+      "opening": 0.3,
+      "sag": 4,
+      "offset": 0,
+      "error": 3,
+      "seed": 9,
+      "carry": 116,
+      "tilt": 16,
+      "reach": 210,
+      "match": true,
+      "inset": 1.5
+    },
+    "ok": true,
+    "issues": [],
+    "drops": [
+      {
+        "source": "L",
+        "clearance_mm": 37.0,
+        "offset_mm": 2.11,
+        "height_mm": 65.73
+      },
+      {
+        "source": "R",
+        "clearance_mm": 21.01,
+        "offset_mm": 2.27,
+        "height_mm": 82.83
+      }
+    ],
+    "lowest_finger_mm": 20.4,
+    "inner_margin_mm": 0.8,
+    "centres_mm": {
+      "L": [
+        186.0,
+        -98.4
+      ],
+      "M": [
+        210.6,
+        35.5
+      ],
+      "R": [
+        137.3,
+        147.4
+      ]
+    }
+  },
+  {
+    "config": {
+      "spread": 45,
+      "opening": 0.3,
+      "sag": 7,
+      "offset": 0,
+      "error": 3,
+      "seed": 0,
+      "carry": 116,
+      "tilt": 16,
+      "reach": 210,
+      "match": true,
+      "inset": 1.5
+    },
+    "ok": false,
+    "issues": [
+      "L release: L did not settle in stack",
+      "R release: R did not settle in stack",
+      "R transfer: insufficient rim clearance"
+    ],
+    "drops": [
+      {
+        "source": "L",
+        "clearance_mm": 34.0,
+        "offset_mm": 4.99,
+        "height_mm": 87.7
+      },
+      {
+        "source": "R",
+        "clearance_mm": -12.67,
+        "offset_mm": 4.07,
+        "height_mm": 111.03
+      }
+    ],
+    "lowest_finger_mm": 20.4,
+    "inner_margin_mm": 1.01,
+    "centres_mm": {
+      "L": [
+        184.6,
+        -98.5
+      ],
+      "M": [
+        207.2,
+        30.9
+      ],
+      "R": [
+        137.8,
+        147.4
+      ]
+    }
+  },
+  {
+    "config": {
+      "spread": 45,
+      "opening": 0.3,
+      "sag": 7,
+      "offset": 0,
+      "error": 3,
+      "seed": 1,
+      "carry": 116,
+      "tilt": 16,
+      "reach": 210,
+      "match": true,
+      "inset": 1.5
+    },
+    "ok": true,
+    "issues": [],
+    "drops": [
+      {
+        "source": "L",
+        "clearance_mm": 34.0,
+        "offset_mm": 0.78,
+        "height_mm": 66.03
+      },
+      {
+        "source": "R",
+        "clearance_mm": 17.69,
+        "offset_mm": 2.28,
+        "height_mm": 82.58
+      }
+    ],
+    "lowest_finger_mm": 20.4,
+    "inner_margin_mm": 0.02,
+    "centres_mm": {
+      "L": [
+        183.8,
+        -94.4
+      ],
+      "M": [
+        207.9,
+        36.5
+      ],
+      "R": [
+        134.8,
+        144.5
+      ]
+    }
+  },
+  {
+    "config": {
+      "spread": 45,
+      "opening": 0.3,
+      "sag": 7,
+      "offset": 0,
+      "error": 3,
+      "seed": 2,
+      "carry": 116,
+      "tilt": 16,
+      "reach": 210,
+      "match": true,
+      "inset": 1.5
+    },
+    "ok": true,
+    "issues": [],
+    "drops": [
+      {
+        "source": "L",
+        "clearance_mm": 34.0,
+        "offset_mm": 2.12,
+        "height_mm": 66.0
+      },
+      {
+        "source": "R",
+        "clearance_mm": 17.17,
+        "offset_mm": 2.84,
+        "height_mm": 82.39
+      }
+    ],
+    "lowest_finger_mm": 20.4,
+    "inner_margin_mm": 1.59,
+    "centres_mm": {
+      "L": [
+        182.3,
+        -98.3
+      ],
+      "M": [
+        211.9,
+        31.4
+      ],
+      "R": [
+        136.6,
+        146.3
+      ]
+    }
+  },
+  {
+    "config": {
+      "spread": 45,
+      "opening": 0.3,
+      "sag": 7,
+      "offset": 0,
+      "error": 3,
+      "seed": 3,
+      "carry": 116,
+      "tilt": 16,
+      "reach": 210,
+      "match": true,
+      "inset": 1.5
+    },
+    "ok": false,
+    "issues": [
+      "L release: L did not settle in stack",
+      "R release: L did not settle in stack",
+      "R release: R did not settle in stack"
+    ],
+    "drops": [
+      {
+        "source": "L",
+        "clearance_mm": 34.0,
+        "offset_mm": 4.16,
+        "height_mm": 69.46
+      },
+      {
+        "source": "R",
+        "clearance_mm": 12.79,
+        "offset_mm": 2.99,
+        "height_mm": 86.59
+      }
+    ],
+    "lowest_finger_mm": 20.4,
+    "inner_margin_mm": 0.46,
+    "centres_mm": {
+      "L": [
+        181.3,
+        -98.7
+      ],
+      "M": [
+        211.8,
+        34.3
+      ],
+      "R": [
+        133.5,
+        144.5
+      ]
+    }
+  },
+  {
+    "config": {
+      "spread": 45,
+      "opening": 0.3,
+      "sag": 7,
+      "offset": 0,
+      "error": 3,
+      "seed": 4,
+      "carry": 116,
+      "tilt": 16,
+      "reach": 210,
+      "match": true,
+      "inset": 1.5
+    },
+    "ok": true,
+    "issues": [],
+    "drops": [
+      {
+        "source": "L",
+        "clearance_mm": 34.0,
+        "offset_mm": 4.56,
+        "height_mm": 67.68
+      },
+      {
+        "source": "R",
+        "clearance_mm": 15.79,
+        "offset_mm": 2.68,
+        "height_mm": 84.76
+      }
+    ],
+    "lowest_finger_mm": 20.4,
+    "inner_margin_mm": 0.15,
+    "centres_mm": {
+      "L": [
+        186.4,
+        -97.1
+      ],
+      "M": [
+        212.9,
+        31.3
+      ],
+      "R": [
+        136.6,
+        144.2
+      ]
+    }
+  },
+  {
+    "config": {
+      "spread": 45,
+      "opening": 0.3,
+      "sag": 7,
+      "offset": 0,
+      "error": 3,
+      "seed": 5,
+      "carry": 116,
+      "tilt": 16,
+      "reach": 210,
+      "match": true,
+      "inset": 1.5
+    },
+    "ok": false,
+    "issues": [
+      "L pickup: fixed finger clips the source rim"
+    ],
+    "drops": [
+      {
+        "source": "L",
+        "clearance_mm": 34.0,
+        "offset_mm": 3.89,
+        "height_mm": 66.31
+      },
+      {
+        "source": "R",
+        "clearance_mm": 16.81,
+        "offset_mm": 3.3,
+        "height_mm": 82.27
+      }
+    ],
+    "lowest_finger_mm": 20.4,
+    "inner_margin_mm": -0.11,
+    "centres_mm": {
+      "L": [
+        185.6,
+        -95.3
+      ],
+      "M": [
+        210.1,
+        32.5
+      ],
+      "R": [
+        133.3,
+        144.2
+      ]
+    }
+  },
+  {
+    "config": {
+      "spread": 45,
+      "opening": 0.3,
+      "sag": 7,
+      "offset": 0,
+      "error": 3,
+      "seed": 6,
+      "carry": 116,
+      "tilt": 16,
+      "reach": 210,
+      "match": true,
+      "inset": 1.5
+    },
+    "ok": true,
+    "issues": [],
+    "drops": [
+      {
+        "source": "L",
+        "clearance_mm": 34.0,
+        "offset_mm": 1.63,
+        "height_mm": 66.2
+      },
+      {
+        "source": "R",
+        "clearance_mm": 17.47,
+        "offset_mm": 2.97,
+        "height_mm": 82.3
+      }
+    ],
+    "lowest_finger_mm": 20.4,
+    "inner_margin_mm": 2.75,
+    "centres_mm": {
+      "L": [
+        184.0,
+        -98.1
+      ],
+      "M": [
+        209.2,
+        33.0
+      ],
+      "R": [
+        138.9,
+        145.7
+      ]
+    }
+  },
+  {
+    "config": {
+      "spread": 45,
+      "opening": 0.3,
+      "sag": 7,
+      "offset": 0,
+      "error": 3,
+      "seed": 7,
+      "carry": 116,
+      "tilt": 16,
+      "reach": 210,
+      "match": true,
+      "inset": 1.5
+    },
+    "ok": false,
+    "issues": [
+      "R pickup: fixed finger clips the source rim"
+    ],
+    "drops": [
+      {
+        "source": "L",
+        "clearance_mm": 34.0,
+        "offset_mm": 4.78,
+        "height_mm": 66.34
+      },
+      {
+        "source": "R",
+        "clearance_mm": 17.11,
+        "offset_mm": 2.28,
+        "height_mm": 82.19
+      }
+    ],
+    "lowest_finger_mm": 20.4,
+    "inner_margin_mm": -0.1,
+    "centres_mm": {
+      "L": [
+        184.5,
+        -94.7
+      ],
+      "M": [
+        211.7,
+        32.2
+      ],
+      "R": [
+        134.8,
+        147.2
+      ]
+    }
+  },
+  {
+    "config": {
+      "spread": 45,
+      "opening": 0.3,
+      "sag": 7,
+      "offset": 0,
+      "error": 3,
+      "seed": 8,
+      "carry": 116,
+      "tilt": 16,
+      "reach": 210,
+      "match": true,
+      "inset": 1.5
+    },
+    "ok": false,
+    "issues": [
+      "R release: R did not settle in stack"
+    ],
+    "drops": [
+      {
+        "source": "L",
+        "clearance_mm": 34.0,
+        "offset_mm": 1.76,
+        "height_mm": 66.09
+      },
+      {
+        "source": "R",
+        "clearance_mm": 17.22,
+        "offset_mm": 4.56,
+        "height_mm": 103.11
+      }
+    ],
+    "lowest_finger_mm": 20.4,
+    "inner_margin_mm": 0.26,
+    "centres_mm": {
+      "L": [
+        182.7,
+        -94.2
+      ],
+      "M": [
+        208.9,
+        35.5
+      ],
+      "R": [
+        138.2,
+        144.3
+      ]
+    }
+  },
+  {
+    "config": {
+      "spread": 45,
+      "opening": 0.3,
+      "sag": 7,
+      "offset": 0,
+      "error": 3,
+      "seed": 9,
+      "carry": 116,
+      "tilt": 16,
+      "reach": 210,
+      "match": true,
+      "inset": 1.5
+    },
+    "ok": true,
+    "issues": [],
+    "drops": [
+      {
+        "source": "L",
+        "clearance_mm": 34.0,
+        "offset_mm": 2.11,
+        "height_mm": 66.73
+      },
+      {
+        "source": "R",
+        "clearance_mm": 16.2,
+        "offset_mm": 1.02,
+        "height_mm": 83.43
+      }
+    ],
+    "lowest_finger_mm": 20.4,
+    "inner_margin_mm": 0.8,
+    "centres_mm": {
+      "L": [
+        186.0,
+        -98.4
+      ],
+      "M": [
+        210.6,
+        35.5
+      ],
+      "R": [
+        137.3,
+        147.4
+      ]
+    }
+  },
+  {
+    "config": {
+      "spread": 45,
+      "opening": 0.3,
+      "sag": 10,
+      "offset": 0,
+      "error": 3,
+      "seed": 0,
+      "carry": 116,
+      "tilt": 16,
+      "reach": 210,
+      "match": true,
+      "inset": 1.5
+    },
+    "ok": false,
+    "issues": [
+      "L release: L did not settle in stack",
+      "R release: L did not settle in stack",
+      "R release: M did not settle in stack",
+      "R release: R did not settle in stack",
+      "R transfer: insufficient rim clearance"
+    ],
+    "drops": [
+      {
+        "source": "L",
+        "clearance_mm": 31.0,
+        "offset_mm": 4.99,
+        "height_mm": 88.32
+      },
+      {
+        "source": "R",
+        "clearance_mm": -16.61,
+        "offset_mm": 5.15,
+        "height_mm": 105.96
+      }
+    ],
+    "lowest_finger_mm": 20.4,
+    "inner_margin_mm": 1.01,
+    "centres_mm": {
+      "L": [
+        184.6,
+        -98.5
+      ],
+      "M": [
+        207.2,
+        30.9
+      ],
+      "R": [
+        137.8,
+        147.4
+      ]
+    }
+  },
+  {
+    "config": {
+      "spread": 45,
+      "opening": 0.3,
+      "sag": 10,
+      "offset": 0,
+      "error": 3,
+      "seed": 1,
+      "carry": 116,
+      "tilt": 16,
+      "reach": 210,
+      "match": true,
+      "inset": 1.5
+    },
+    "ok": true,
+    "issues": [],
+    "drops": [
+      {
+        "source": "L",
+        "clearance_mm": 31.0,
+        "offset_mm": 0.78,
+        "height_mm": 65.95
+      },
+      {
+        "source": "R",
+        "clearance_mm": 14.68,
+        "offset_mm": 1.98,
+        "height_mm": 82.05
+      }
+    ],
+    "lowest_finger_mm": 20.4,
+    "inner_margin_mm": 0.02,
+    "centres_mm": {
+      "L": [
+        183.8,
+        -94.4
+      ],
+      "M": [
+        207.9,
+        36.5
+      ],
+      "R": [
+        134.8,
+        144.5
+      ]
+    }
+  },
+  {
+    "config": {
+      "spread": 45,
+      "opening": 0.3,
+      "sag": 10,
+      "offset": 0,
+      "error": 3,
+      "seed": 2,
+      "carry": 116,
+      "tilt": 16,
+      "reach": 210,
+      "match": true,
+      "inset": 1.5
+    },
+    "ok": true,
+    "issues": [],
+    "drops": [
+      {
+        "source": "L",
+        "clearance_mm": 31.0,
+        "offset_mm": 2.12,
+        "height_mm": 66.08
+      },
+      {
+        "source": "R",
+        "clearance_mm": 14.26,
+        "offset_mm": 2.87,
+        "height_mm": 82.16
+      }
+    ],
+    "lowest_finger_mm": 20.4,
+    "inner_margin_mm": 1.59,
+    "centres_mm": {
+      "L": [
+        182.3,
+        -98.3
+      ],
+      "M": [
+        211.9,
+        31.4
+      ],
+      "R": [
+        136.6,
+        146.3
+      ]
+    }
+  },
+  {
+    "config": {
+      "spread": 45,
+      "opening": 0.3,
+      "sag": 10,
+      "offset": 0,
+      "error": 3,
+      "seed": 3,
+      "carry": 116,
+      "tilt": 16,
+      "reach": 210,
+      "match": true,
+      "inset": 1.5
+    },
+    "ok": false,
+    "issues": [
+      "L release: L did not settle in stack",
+      "R release: L did not settle in stack",
+      "R release: R did not settle in stack"
+    ],
+    "drops": [
+      {
+        "source": "L",
+        "clearance_mm": 31.0,
+        "offset_mm": 4.16,
+        "height_mm": 69.14
+      },
+      {
+        "source": "R",
+        "clearance_mm": 10.24,
+        "offset_mm": 2.93,
+        "height_mm": 86.34
+      }
+    ],
+    "lowest_finger_mm": 20.4,
+    "inner_margin_mm": 0.46,
+    "centres_mm": {
+      "L": [
+        181.3,
+        -98.7
+      ],
+      "M": [
+        211.8,
+        34.3
+      ],
+      "R": [
+        133.5,
+        144.5
+      ]
+    }
+  },
+  {
+    "config": {
+      "spread": 45,
+      "opening": 0.3,
+      "sag": 10,
+      "offset": 0,
+      "error": 3,
+      "seed": 4,
+      "carry": 116,
+      "tilt": 16,
+      "reach": 210,
+      "match": true,
+      "inset": 1.5
+    },
+    "ok": false,
+    "issues": [
+      "L release: L did not settle in stack",
+      "R release: L did not settle in stack",
+      "R release: M did not settle in stack",
+      "R release: R did not settle in stack",
+      "R transfer: insufficient rim clearance"
+    ],
+    "drops": [
+      {
+        "source": "L",
+        "clearance_mm": 31.0,
+        "offset_mm": 4.56,
+        "height_mm": 88.4
+      },
+      {
+        "source": "R",
+        "clearance_mm": -16.72,
+        "offset_mm": 2.33,
+        "height_mm": 119.1
+      }
+    ],
+    "lowest_finger_mm": 20.4,
+    "inner_margin_mm": 0.15,
+    "centres_mm": {
+      "L": [
+        186.4,
+        -97.1
+      ],
+      "M": [
+        212.9,
+        31.3
+      ],
+      "R": [
+        136.6,
+        144.2
+      ]
+    }
+  },
+  {
+    "config": {
+      "spread": 45,
+      "opening": 0.3,
+      "sag": 10,
+      "offset": 0,
+      "error": 3,
+      "seed": 5,
+      "carry": 116,
+      "tilt": 16,
+      "reach": 210,
+      "match": true,
+      "inset": 1.5
+    },
+    "ok": false,
+    "issues": [
+      "L pickup: fixed finger clips the source rim"
+    ],
+    "drops": [
+      {
+        "source": "L",
+        "clearance_mm": 31.0,
+        "offset_mm": 3.89,
+        "height_mm": 65.99
+      },
+      {
+        "source": "R",
+        "clearance_mm": 14.66,
+        "offset_mm": 3.68,
+        "height_mm": 82.88
+      }
+    ],
+    "lowest_finger_mm": 20.4,
+    "inner_margin_mm": -0.11,
+    "centres_mm": {
+      "L": [
+        185.6,
+        -95.3
+      ],
+      "M": [
+        210.1,
+        32.5
+      ],
+      "R": [
+        133.3,
+        144.2
+      ]
+    }
+  },
+  {
+    "config": {
+      "spread": 45,
+      "opening": 0.3,
+      "sag": 10,
+      "offset": 0,
+      "error": 3,
+      "seed": 6,
+      "carry": 116,
+      "tilt": 16,
+      "reach": 210,
+      "match": true,
+      "inset": 1.5
+    },
+    "ok": true,
+    "issues": [],
+    "drops": [
+      {
+        "source": "L",
+        "clearance_mm": 31.0,
+        "offset_mm": 1.63,
+        "height_mm": 66.16
+      },
+      {
+        "source": "R",
+        "clearance_mm": 14.55,
+        "offset_mm": 3.03,
+        "height_mm": 82.73
+      }
+    ],
+    "lowest_finger_mm": 20.4,
+    "inner_margin_mm": 2.75,
+    "centres_mm": {
+      "L": [
+        184.0,
+        -98.1
+      ],
+      "M": [
+        209.2,
+        33.0
+      ],
+      "R": [
+        138.9,
+        145.7
+      ]
+    }
+  },
+  {
+    "config": {
+      "spread": 45,
+      "opening": 0.3,
+      "sag": 10,
+      "offset": 0,
+      "error": 3,
+      "seed": 7,
+      "carry": 116,
+      "tilt": 16,
+      "reach": 210,
+      "match": true,
+      "inset": 1.5
+    },
+    "ok": false,
+    "issues": [
+      "L release: L did not settle in stack",
+      "R pickup: fixed finger clips the source rim",
+      "R release: L did not settle in stack",
+      "R release: R did not settle in stack",
+      "R transfer: insufficient rim clearance"
+    ],
+    "drops": [
+      {
+        "source": "L",
+        "clearance_mm": 31.0,
+        "offset_mm": 4.78,
+        "height_mm": 88.82
+      },
+      {
+        "source": "R",
+        "clearance_mm": -17.22,
+        "offset_mm": 2.96,
+        "height_mm": 117.75
+      }
+    ],
+    "lowest_finger_mm": 20.4,
+    "inner_margin_mm": -0.1,
+    "centres_mm": {
+      "L": [
+        184.5,
+        -94.7
+      ],
+      "M": [
+        211.7,
+        32.2
+      ],
+      "R": [
+        134.8,
+        147.2
+      ]
+    }
+  },
+  {
+    "config": {
+      "spread": 45,
+      "opening": 0.3,
+      "sag": 10,
+      "offset": 0,
+      "error": 3,
+      "seed": 8,
+      "carry": 116,
+      "tilt": 16,
+      "reach": 210,
+      "match": true,
+      "inset": 1.5
+    },
+    "ok": false,
+    "issues": [
+      "R release: R did not settle in stack"
+    ],
+    "drops": [
+      {
+        "source": "L",
+        "clearance_mm": 31.0,
+        "offset_mm": 1.76,
+        "height_mm": 66.02
+      },
+      {
+        "source": "R",
+        "clearance_mm": 14.31,
+        "offset_mm": 4.6,
+        "height_mm": 103.75
+      }
+    ],
+    "lowest_finger_mm": 20.4,
+    "inner_margin_mm": 0.26,
+    "centres_mm": {
+      "L": [
+        182.7,
+        -94.2
+      ],
+      "M": [
+        208.9,
+        35.5
+      ],
+      "R": [
+        138.2,
+        144.3
+      ]
+    }
+  },
+  {
+    "config": {
+      "spread": 45,
+      "opening": 0.3,
+      "sag": 10,
+      "offset": 0,
+      "error": 3,
+      "seed": 9,
+      "carry": 116,
+      "tilt": 16,
+      "reach": 210,
+      "match": true,
+      "inset": 1.5
+    },
+    "ok": true,
+    "issues": [],
+    "drops": [
+      {
+        "source": "L",
+        "clearance_mm": 31.0,
+        "offset_mm": 2.11,
+        "height_mm": 66.11
+      },
+      {
+        "source": "R",
+        "clearance_mm": 14.43,
+        "offset_mm": 2.22,
+        "height_mm": 81.98
+      }
+    ],
+    "lowest_finger_mm": 20.4,
+    "inner_margin_mm": 0.8,
+    "centres_mm": {
+      "L": [
+        186.0,
+        -98.4
+      ],
+      "M": [
+        210.6,
+        35.5
+      ],
+      "R": [
+        137.3,
+        147.4
+      ]
+    }
+  },
+  {
+    "config": {
+      "spread": 45,
+      "opening": 0.3,
+      "sag": 4,
+      "offset": 0,
+      "error": 2,
+      "seed": 100,
+      "carry": 116,
+      "tilt": 16,
+      "reach": 210,
+      "match": true,
+      "inset": 1.5
+    },
+    "ok": true,
+    "issues": [],
+    "drops": [
+      {
+        "source": "L",
+        "clearance_mm": 37.0,
+        "offset_mm": 3.41,
+        "height_mm": 66.25
+      },
+      {
+        "source": "R",
+        "clearance_mm": 19.96,
+        "offset_mm": 2.56,
+        "height_mm": 82.4
+      }
+    ],
+    "lowest_finger_mm": 20.4,
+    "inner_margin_mm": 1.1,
+    "centres_mm": {
+      "L": [
+        185.1,
+        -96.7
+      ],
+      "M": [
+        209.2,
+        32.0
+      ],
+      "R": [
+        137.9,
+        145.3
+      ]
+    }
+  },
+  {
+    "config": {
+      "spread": 45,
+      "opening": 0.3,
+      "sag": 7,
+      "offset": 0,
+      "error": 2,
+      "seed": 101,
+      "carry": 116,
+      "tilt": 16,
+      "reach": 210,
+      "match": true,
+      "inset": 1.5
+    },
+    "ok": true,
+    "issues": [],
+    "drops": [
+      {
+        "source": "L",
+        "clearance_mm": 34.0,
+        "offset_mm": 0.71,
+        "height_mm": 66.0
+      },
+      {
+        "source": "R",
+        "clearance_mm": 17.95,
+        "offset_mm": 1.43,
+        "height_mm": 82.04
+      }
+    ],
+    "lowest_finger_mm": 20.4,
+    "inner_margin_mm": 0.57,
+    "centres_mm": {
+      "L": [
+        185.5,
+        -97.7
+      ],
+      "M": [
+        211.1,
+        34.2
+      ],
+      "R": [
+        135.1,
+        146.6
+      ]
+    }
+  },
+  {
+    "config": {
+      "spread": 45,
+      "opening": 0.3,
+      "sag": 10,
+      "offset": 0,
+      "error": 2,
+      "seed": 102,
+      "carry": 116,
+      "tilt": 16,
+      "reach": 210,
+      "match": true,
+      "inset": 1.5
+    },
+    "ok": true,
+    "issues": [],
+    "drops": [
+      {
+        "source": "L",
+        "clearance_mm": 31.0,
+        "offset_mm": 2.5,
+        "height_mm": 66.05
+      },
+      {
+        "source": "R",
+        "clearance_mm": 14.57,
+        "offset_mm": 1.02,
+        "height_mm": 81.91
+      }
+    ],
+    "lowest_finger_mm": 20.4,
+    "inner_margin_mm": 2.76,
+    "centres_mm": {
+      "L": [
+        182.4,
+        -96.8
+      ],
+      "M": [
+        211.3,
+        33.0
+      ],
+      "R": [
+        136.7,
+        144.8
+      ]
+    }
+  },
+  {
+    "config": {
+      "spread": 45,
+      "opening": 0.3,
+      "sag": 4,
+      "offset": 0,
+      "error": 2,
+      "seed": 103,
+      "carry": 116,
+      "tilt": 16,
+      "reach": 210,
+      "match": true,
+      "inset": 1.5
+    },
+    "ok": true,
+    "issues": [],
+    "drops": [
+      {
+        "source": "L",
+        "clearance_mm": 37.0,
+        "offset_mm": 3.14,
+        "height_mm": 65.71
+      },
+      {
+        "source": "R",
+        "clearance_mm": 21.29,
+        "offset_mm": 3.68,
+        "height_mm": 82.77
+      }
+    ],
+    "lowest_finger_mm": 20.4,
+    "inner_margin_mm": 3.66,
+    "centres_mm": {
+      "L": [
+        183.0,
+        -98.2
+      ],
+      "M": [
+        208.7,
+        35.2
+      ],
+      "R": [
+        137.4,
+        143.4
+      ]
+    }
+  },
+  {
+    "config": {
+      "spread": 45,
+      "opening": 0.3,
+      "sag": 7,
+      "offset": 0,
+      "error": 2,
+      "seed": 104,
+      "carry": 116,
+      "tilt": 16,
+      "reach": 210,
+      "match": true,
+      "inset": 1.5
+    },
+    "ok": true,
+    "issues": [],
+    "drops": [
+      {
+        "source": "L",
+        "clearance_mm": 34.0,
+        "offset_mm": 3.38,
+        "height_mm": 66.16
+      },
+      {
+        "source": "R",
+        "clearance_mm": 17.12,
+        "offset_mm": 2.7,
+        "height_mm": 82.17
+      }
+    ],
+    "lowest_finger_mm": 20.4,
+    "inner_margin_mm": 0.88,
+    "centres_mm": {
+      "L": [
+        185.1,
+        -96.4
+      ],
+      "M": [
+        208.9,
+        32.3
+      ],
+      "R": [
+        135.5,
+        146.0
+      ]
+    }
+  },
+  {
+    "config": {
+      "spread": 45,
+      "opening": 0.3,
+      "sag": 10,
+      "offset": 0,
+      "error": 2,
+      "seed": 105,
+      "carry": 116,
+      "tilt": 16,
+      "reach": 210,
+      "match": true,
+      "inset": 1.5
+    },
+    "ok": true,
+    "issues": [],
+    "drops": [
+      {
+        "source": "L",
+        "clearance_mm": 31.0,
+        "offset_mm": 1.86,
+        "height_mm": 66.11
+      },
+      {
+        "source": "R",
+        "clearance_mm": 14.21,
+        "offset_mm": 1.29,
+        "height_mm": 82.4
+      }
+    ],
+    "lowest_finger_mm": 20.4,
+    "inner_margin_mm": 0.49,
+    "centres_mm": {
+      "L": [
+        184.3,
+        -95.2
+      ],
+      "M": [
+        208.4,
+        33.8
+      ],
+      "R": [
+        135.6,
+        143.8
+      ]
+    }
+  },
+  {
+    "config": {
+      "spread": 45,
+      "opening": 0.3,
+      "sag": 4,
+      "offset": 0,
+      "error": 2,
+      "seed": 106,
+      "carry": 116,
+      "tilt": 16,
+      "reach": 210,
+      "match": true,
+      "inset": 1.5
+    },
+    "ok": true,
+    "issues": [],
+    "drops": [
+      {
+        "source": "L",
+        "clearance_mm": 37.0,
+        "offset_mm": 4.18,
+        "height_mm": 66.21
+      },
+      {
+        "source": "R",
+        "clearance_mm": 20.03,
+        "offset_mm": 2.66,
+        "height_mm": 82.27
+      }
+    ],
+    "lowest_finger_mm": 20.4,
+    "inner_margin_mm": 1.51,
+    "centres_mm": {
+      "L": [
+        185.7,
+        -99.0
+      ],
+      "M": [
+        208.5,
+        33.7
+      ],
+      "R": [
+        137.8,
+        143.5
+      ]
+    }
+  },
+  {
+    "config": {
+      "spread": 45,
+      "opening": 0.3,
+      "sag": 7,
+      "offset": 0,
+      "error": 2,
+      "seed": 107,
+      "carry": 116,
+      "tilt": 16,
+      "reach": 210,
+      "match": true,
+      "inset": 1.5
+    },
+    "ok": true,
+    "issues": [],
+    "drops": [
+      {
+        "source": "L",
+        "clearance_mm": 34.0,
+        "offset_mm": 0.75,
+        "height_mm": 65.78
+      },
+      {
+        "source": "R",
+        "clearance_mm": 17.88,
+        "offset_mm": 2.31,
+        "height_mm": 82.37
+      }
+    ],
+    "lowest_finger_mm": 20.4,
+    "inner_margin_mm": 1.99,
+    "centres_mm": {
+      "L": [
+        184.4,
+        -97.2
+      ],
+      "M": [
+        210.0,
+        34.7
+      ],
+      "R": [
+        135.9,
+        143.2
+      ]
+    }
+  },
+  {
+    "config": {
+      "spread": 45,
+      "opening": 0.3,
+      "sag": 10,
+      "offset": 0,
+      "error": 2,
+      "seed": 108,
+      "carry": 116,
+      "tilt": 16,
+      "reach": 210,
+      "match": true,
+      "inset": 1.5
+    },
+    "ok": true,
+    "issues": [],
+    "drops": [
+      {
+        "source": "L",
+        "clearance_mm": 31.0,
+        "offset_mm": 2.93,
+        "height_mm": 66.63
+      },
+      {
+        "source": "R",
+        "clearance_mm": 13.03,
+        "offset_mm": 0.82,
+        "height_mm": 83.31
+      }
+    ],
+    "lowest_finger_mm": 20.4,
+    "inner_margin_mm": 0.95,
+    "centres_mm": {
+      "L": [
+        185.2,
+        -96.6
+      ],
+      "M": [
+        208.5,
+        33.2
+      ],
+      "R": [
+        134.9,
+        143.2
+      ]
+    }
+  },
+  {
+    "config": {
+      "spread": 45,
+      "opening": 0.3,
+      "sag": 4,
+      "offset": 0,
+      "error": 2,
+      "seed": 109,
+      "carry": 116,
+      "tilt": 16,
+      "reach": 210,
+      "match": true,
+      "inset": 1.5
+    },
+    "ok": true,
+    "issues": [],
+    "drops": [
+      {
+        "source": "L",
+        "clearance_mm": 37.0,
+        "offset_mm": 2.55,
+        "height_mm": 65.95
+      },
+      {
+        "source": "R",
+        "clearance_mm": 20.32,
+        "offset_mm": 1.43,
+        "height_mm": 82.28
+      }
+    ],
+    "lowest_finger_mm": 20.4,
+    "inner_margin_mm": 1.19,
+    "centres_mm": {
+      "L": [
+        183.9,
+        -95.8
+      ],
+      "M": [
+        211.0,
+        33.1
+      ],
+      "R": [
+        136.4,
+        143.7
+      ]
+    }
+  },
+  {
+    "config": {
+      "spread": 45,
+      "opening": 0.3,
+      "sag": 7,
+      "offset": 0,
+      "error": 2,
+      "seed": 110,
+      "carry": 116,
+      "tilt": 16,
+      "reach": 210,
+      "match": true,
+      "inset": 1.5
+    },
+    "ok": true,
+    "issues": [],
+    "drops": [
+      {
+        "source": "L",
+        "clearance_mm": 34.0,
+        "offset_mm": 1.29,
+        "height_mm": 65.82
+      },
+      {
+        "source": "R",
+        "clearance_mm": 17.95,
+        "offset_mm": 1.68,
+        "height_mm": 81.79
+      }
+    ],
+    "lowest_finger_mm": 20.4,
+    "inner_margin_mm": 0.61,
+    "centres_mm": {
+      "L": [
+        185.5,
+        -97.1
+      ],
+      "M": [
+        210.9,
+        33.8
+      ],
+      "R": [
+        134.9,
+        146.4
+      ]
+    }
+  },
+  {
+    "config": {
+      "spread": 45,
+      "opening": 0.3,
+      "sag": 10,
+      "offset": 0,
+      "error": 2,
+      "seed": 111,
+      "carry": 116,
+      "tilt": 16,
+      "reach": 210,
+      "match": true,
+      "inset": 1.5
+    },
+    "ok": true,
+    "issues": [],
+    "drops": [
+      {
+        "source": "L",
+        "clearance_mm": 31.0,
+        "offset_mm": 2.55,
+        "height_mm": 66.5
+      },
+      {
+        "source": "R",
+        "clearance_mm": 13.78,
+        "offset_mm": 2.1,
+        "height_mm": 82.56
+      }
+    ],
+    "lowest_finger_mm": 20.4,
+    "inner_margin_mm": 4.13,
+    "centres_mm": {
+      "L": [
+        182.4,
+        -98.5
+      ],
+      "M": [
+        210.0,
+        34.4
+      ],
+      "R": [
+        137.0,
+        143.4
+      ]
+    }
+  },
+  {
+    "config": {
+      "spread": 45,
+      "opening": 0.3,
+      "sag": 4,
+      "offset": 0,
+      "error": 2,
+      "seed": 112,
+      "carry": 116,
+      "tilt": 16,
+      "reach": 210,
+      "match": true,
+      "inset": 1.5
+    },
+    "ok": true,
+    "issues": [],
+    "drops": [
+      {
+        "source": "L",
+        "clearance_mm": 37.0,
+        "offset_mm": 3.73,
+        "height_mm": 66.17
+      },
+      {
+        "source": "R",
+        "clearance_mm": 20.1,
+        "offset_mm": 3.43,
+        "height_mm": 83.06
+      }
+    ],
+    "lowest_finger_mm": 20.4,
+    "inner_margin_mm": 0.98,
+    "centres_mm": {
+      "L": [
+        182.2,
+        -95.8
+      ],
+      "M": [
+        211.2,
+        31.9
+      ],
+      "R": [
+        134.3,
+        144.9
+      ]
+    }
+  },
+  {
+    "config": {
+      "spread": 45,
+      "opening": 0.3,
+      "sag": 7,
+      "offset": 0,
+      "error": 2,
+      "seed": 113,
+      "carry": 116,
+      "tilt": 16,
+      "reach": 210,
+      "match": true,
+      "inset": 1.5
+    },
+    "ok": true,
+    "issues": [],
+    "drops": [
+      {
+        "source": "L",
+        "clearance_mm": 34.0,
+        "offset_mm": 2.9,
+        "height_mm": 65.49
+      },
+      {
+        "source": "R",
+        "clearance_mm": 18.51,
+        "offset_mm": 2.72,
+        "height_mm": 81.62
+      }
+    ],
+    "lowest_finger_mm": 20.4,
+    "inner_margin_mm": 0.66,
+    "centres_mm": {
+      "L": [
+        182.1,
+        -98.5
+      ],
+      "M": [
+        208.6,
+        34.2
+      ],
+      "R": [
+        135.8,
+        146.9
+      ]
+    }
+  },
+  {
+    "config": {
+      "spread": 45,
+      "opening": 0.3,
+      "sag": 10,
+      "offset": 0,
+      "error": 2,
+      "seed": 114,
+      "carry": 116,
+      "tilt": 16,
+      "reach": 210,
+      "match": true,
+      "inset": 1.5
+    },
+    "ok": true,
+    "issues": [],
+    "drops": [
+      {
+        "source": "L",
+        "clearance_mm": 31.0,
+        "offset_mm": 2.26,
+        "height_mm": 66.11
+      },
+      {
+        "source": "R",
+        "clearance_mm": 14.4,
+        "offset_mm": 1.29,
+        "height_mm": 82.11
+      }
+    ],
+    "lowest_finger_mm": 20.4,
+    "inner_margin_mm": 2.18,
+    "centres_mm": {
+      "L": [
+        184.7,
+        -98.6
+      ],
+      "M": [
+        209.7,
+        34.6
+      ],
+      "R": [
+        136.4,
+        145.5
+      ]
+    }
+  },
+  {
+    "config": {
+      "spread": 45,
+      "opening": 0.3,
+      "sag": 4,
+      "offset": 0,
+      "error": 2,
+      "seed": 115,
+      "carry": 116,
+      "tilt": 16,
+      "reach": 210,
+      "match": true,
+      "inset": 1.5
+    },
+    "ok": true,
+    "issues": [],
+    "drops": [
+      {
+        "source": "L",
+        "clearance_mm": 37.0,
+        "offset_mm": 0.43,
+        "height_mm": 65.82
+      },
+      {
+        "source": "R",
+        "clearance_mm": 21.18,
+        "offset_mm": 2.82,
+        "height_mm": 81.59
+      }
+    ],
+    "lowest_finger_mm": 20.4,
+    "inner_margin_mm": 1.3,
+    "centres_mm": {
+      "L": [
+        184.6,
+        -96.7
+      ],
+      "M": [
+        210.2,
+        35.1
+      ],
+      "R": [
+        134.0,
+        143.4
+      ]
+    }
+  },
+  {
+    "config": {
+      "spread": 45,
+      "opening": 0.3,
+      "sag": 7,
+      "offset": 0,
+      "error": 2,
+      "seed": 116,
+      "carry": 116,
+      "tilt": 16,
+      "reach": 210,
+      "match": true,
+      "inset": 1.5
+    },
+    "ok": true,
+    "issues": [],
+    "drops": [
+      {
+        "source": "L",
+        "clearance_mm": 34.0,
+        "offset_mm": 4.17,
+        "height_mm": 66.32
+      },
+      {
+        "source": "R",
+        "clearance_mm": 17.05,
+        "offset_mm": 2.31,
+        "height_mm": 82.49
+      }
+    ],
+    "lowest_finger_mm": 20.4,
+    "inner_margin_mm": 1.67,
+    "centres_mm": {
+      "L": [
+        182.5,
+        -95.6
+      ],
+      "M": [
+        211.8,
+        35.6
+      ],
+      "R": [
+        136.0,
+        145.3
+      ]
+    }
+  },
+  {
+    "config": {
+      "spread": 45,
+      "opening": 0.3,
+      "sag": 10,
+      "offset": 0,
+      "error": 2,
+      "seed": 117,
+      "carry": 116,
+      "tilt": 16,
+      "reach": 210,
+      "match": true,
+      "inset": 1.5
+    },
+    "ok": true,
+    "issues": [],
+    "drops": [
+      {
+        "source": "L",
+        "clearance_mm": 31.0,
+        "offset_mm": 1.74,
+        "height_mm": 67.28
+      },
+      {
+        "source": "R",
+        "clearance_mm": 12.98,
+        "offset_mm": 1.1,
+        "height_mm": 83.41
+      }
+    ],
+    "lowest_finger_mm": 20.4,
+    "inner_margin_mm": 1.76,
+    "centres_mm": {
+      "L": [
+        185.3,
+        -98.5
+      ],
+      "M": [
+        210.4,
+        33.2
+      ],
+      "R": [
+        136.0,
+        144.1
+      ]
+    }
+  },
+  {
+    "config": {
+      "spread": 45,
+      "opening": 0.3,
+      "sag": 4,
+      "offset": 0,
+      "error": 2,
+      "seed": 118,
+      "carry": 116,
+      "tilt": 16,
+      "reach": 210,
+      "match": true,
+      "inset": 1.5
+    },
+    "ok": true,
+    "issues": [],
+    "drops": [
+      {
+        "source": "L",
+        "clearance_mm": 37.0,
+        "offset_mm": 3.7,
+        "height_mm": 66.31
+      },
+      {
+        "source": "R",
+        "clearance_mm": 20.46,
+        "offset_mm": 0.42,
+        "height_mm": 82.15
+      }
+    ],
+    "lowest_finger_mm": 20.4,
+    "inner_margin_mm": 0.03,
+    "centres_mm": {
+      "L": [
+        185.5,
+        -95.4
+      ],
+      "M": [
+        209.1,
+        32.7
+      ],
+      "R": [
+        136.1,
+        143.1
+      ]
+    }
+  },
+  {
+    "config": {
+      "spread": 45,
+      "opening": 0.3,
+      "sag": 7,
+      "offset": 0,
+      "error": 2,
+      "seed": 119,
+      "carry": 116,
+      "tilt": 16,
+      "reach": 210,
+      "match": true,
+      "inset": 1.5
+    },
+    "ok": true,
+    "issues": [],
+    "drops": [
+      {
+        "source": "L",
+        "clearance_mm": 34.0,
+        "offset_mm": 3.43,
+        "height_mm": 66.07
+      },
+      {
+        "source": "R",
+        "clearance_mm": 17.28,
+        "offset_mm": 2.31,
+        "height_mm": 81.97
+      }
+    ],
+    "lowest_finger_mm": 20.4,
+    "inner_margin_mm": 0.4,
+    "centres_mm": {
+      "L": [
+        185.6,
+        -96.2
+      ],
+      "M": [
+        211.3,
+        32.4
+      ],
+      "R": [
+        137.0,
+        143.0
+      ]
+    }
+  },
+  {
+    "config": {
+      "spread": 45,
+      "opening": 0.3,
+      "sag": 10,
+      "offset": 0,
+      "error": 2,
+      "seed": 120,
+      "carry": 116,
+      "tilt": 16,
+      "reach": 210,
+      "match": true,
+      "inset": 1.5
+    },
+    "ok": true,
+    "issues": [],
+    "drops": [
+      {
+        "source": "L",
+        "clearance_mm": 31.0,
+        "offset_mm": 3.36,
+        "height_mm": 65.82
+      },
+      {
+        "source": "R",
+        "clearance_mm": 14.89,
+        "offset_mm": 1.49,
+        "height_mm": 81.92
+      }
+    ],
+    "lowest_finger_mm": 20.4,
+    "inner_margin_mm": 1.98,
+    "centres_mm": {
+      "L": [
+        185.2,
+        -98.9
+      ],
+      "M": [
+        209.0,
+        34.4
+      ],
+      "R": [
+        136.3,
+        145.2
+      ]
+    }
+  },
+  {
+    "config": {
+      "spread": 45,
+      "opening": 0.3,
+      "sag": 4,
+      "offset": 0,
+      "error": 2,
+      "seed": 121,
+      "carry": 116,
+      "tilt": 16,
+      "reach": 210,
+      "match": true,
+      "inset": 1.5
+    },
+    "ok": true,
+    "issues": [],
+    "drops": [
+      {
+        "source": "L",
+        "clearance_mm": 37.0,
+        "offset_mm": 0.63,
+        "height_mm": 66.08
+      },
+      {
+        "source": "R",
+        "clearance_mm": 20.66,
+        "offset_mm": 0.27,
+        "height_mm": 81.86
+      }
+    ],
+    "lowest_finger_mm": 20.4,
+    "inner_margin_mm": 1.65,
+    "centres_mm": {
+      "L": [
+        184.3,
+        -97.9
+      ],
+      "M": [
+        211.3,
+        34.1
+      ],
+      "R": [
+        136.3,
+        146.1
+      ]
+    }
+  },
+  {
+    "config": {
+      "spread": 45,
+      "opening": 0.3,
+      "sag": 7,
+      "offset": 0,
+      "error": 2,
+      "seed": 122,
+      "carry": 116,
+      "tilt": 16,
+      "reach": 210,
+      "match": true,
+      "inset": 1.5
+    },
+    "ok": true,
+    "issues": [],
+    "drops": [
+      {
+        "source": "L",
+        "clearance_mm": 34.0,
+        "offset_mm": 2.6,
+        "height_mm": 65.96
+      },
+      {
+        "source": "R",
+        "clearance_mm": 17.93,
+        "offset_mm": 1.46,
+        "height_mm": 82.01
+      }
+    ],
+    "lowest_finger_mm": 20.4,
+    "inner_margin_mm": 1.92,
+    "centres_mm": {
+      "L": [
+        185.1,
+        -98.4
+      ],
+      "M": [
+        209.5,
+        32.6
+      ],
+      "R": [
+        137.3,
+        145.0
+      ]
+    }
+  },
+  {
+    "config": {
+      "spread": 45,
+      "opening": 0.3,
+      "sag": 10,
+      "offset": 0,
+      "error": 2,
+      "seed": 123,
+      "carry": 116,
+      "tilt": 16,
+      "reach": 210,
+      "match": true,
+      "inset": 1.5
+    },
+    "ok": true,
+    "issues": [],
+    "drops": [
+      {
+        "source": "L",
+        "clearance_mm": 31.0,
+        "offset_mm": 2.94,
+        "height_mm": 65.97
+      },
+      {
+        "source": "R",
+        "clearance_mm": 14.91,
+        "offset_mm": 3.33,
+        "height_mm": 82.13
+      }
+    ],
+    "lowest_finger_mm": 20.4,
+    "inner_margin_mm": 0.68,
+    "centres_mm": {
+      "L": [
+        184.5,
+        -98.9
+      ],
+      "M": [
+        208.9,
+        32.5
+      ],
+      "R": [
+        134.7,
+        146.2
+      ]
+    }
+  },
+  {
+    "config": {
+      "spread": 45,
+      "opening": 0.3,
+      "sag": 4,
+      "offset": 0,
+      "error": 2,
+      "seed": 124,
+      "carry": 116,
+      "tilt": 16,
+      "reach": 210,
+      "match": true,
+      "inset": 1.5
+    },
+    "ok": true,
+    "issues": [],
+    "drops": [
+      {
+        "source": "L",
+        "clearance_mm": 37.0,
+        "offset_mm": 1.98,
+        "height_mm": 66.49
+      },
+      {
+        "source": "R",
+        "clearance_mm": 19.33,
+        "offset_mm": 0.8,
+        "height_mm": 82.96
+      }
+    ],
+    "lowest_finger_mm": 20.4,
+    "inner_margin_mm": 0.85,
+    "centres_mm": {
+      "L": [
+        184.9,
+        -96.0
+      ],
+      "M": [
+        211.9,
+        34.8
+      ],
+      "R": [
+        136.6,
+        146.7
+      ]
+    }
+  },
+  {
+    "config": {
+      "spread": 45,
+      "opening": 0.3,
+      "sag": 7,
+      "offset": 0,
+      "error": 2,
+      "seed": 125,
+      "carry": 116,
+      "tilt": 16,
+      "reach": 210,
+      "match": true,
+      "inset": 1.5
+    },
+    "ok": true,
+    "issues": [],
+    "drops": [
+      {
+        "source": "L",
+        "clearance_mm": 34.0,
+        "offset_mm": 2.68,
+        "height_mm": 66.62
+      },
+      {
+        "source": "R",
+        "clearance_mm": 16.21,
+        "offset_mm": 3.09,
+        "height_mm": 82.66
+      }
+    ],
+    "lowest_finger_mm": 20.4,
+    "inner_margin_mm": 0.57,
+    "centres_mm": {
+      "L": [
+        185.2,
+        -97.2
+      ],
+      "M": [
+        209.6,
+        32.5
+      ],
+      "R": [
+        134.4,
+        146.1
+      ]
+    }
+  },
+  {
+    "config": {
+      "spread": 45,
+      "opening": 0.3,
+      "sag": 10,
+      "offset": 0,
+      "error": 2,
+      "seed": 126,
+      "carry": 116,
+      "tilt": 16,
+      "reach": 210,
+      "match": true,
+      "inset": 1.5
+    },
+    "ok": true,
+    "issues": [],
+    "drops": [
+      {
+        "source": "L",
+        "clearance_mm": 31.0,
+        "offset_mm": 2.26,
+        "height_mm": 66.21
+      },
+      {
+        "source": "R",
+        "clearance_mm": 14.2,
+        "offset_mm": 1.93,
+        "height_mm": 82.12
+      }
+    ],
+    "lowest_finger_mm": 20.4,
+    "inner_margin_mm": 1.68,
+    "centres_mm": {
+      "L": [
+        181.8,
+        -95.4
+      ],
+      "M": [
+        208.3,
+        35.7
+      ],
+      "R": [
+        134.5,
+        143.3
+      ]
+    }
+  },
+  {
+    "config": {
+      "spread": 45,
+      "opening": 0.3,
+      "sag": 4,
+      "offset": 0,
+      "error": 2,
+      "seed": 127,
+      "carry": 116,
+      "tilt": 16,
+      "reach": 210,
+      "match": true,
+      "inset": 1.5
+    },
+    "ok": true,
+    "issues": [],
+    "drops": [
+      {
+        "source": "L",
+        "clearance_mm": 37.0,
+        "offset_mm": 3.72,
+        "height_mm": 65.76
+      },
+      {
+        "source": "R",
+        "clearance_mm": 21.16,
+        "offset_mm": 0.96,
+        "height_mm": 82.33
+      }
+    ],
+    "lowest_finger_mm": 20.4,
+    "inner_margin_mm": 1.69,
+    "centres_mm": {
+      "L": [
+        182.0,
+        -98.3
+      ],
+      "M": [
+        209.2,
+        35.4
+      ],
+      "R": [
+        135.2,
+        145.3
+      ]
+    }
+  },
+  {
+    "config": {
+      "spread": 45,
+      "opening": 0.3,
+      "sag": 7,
+      "offset": 0,
+      "error": 2,
+      "seed": 128,
+      "carry": 116,
+      "tilt": 16,
+      "reach": 210,
+      "match": true,
+      "inset": 1.5
+    },
+    "ok": true,
+    "issues": [],
+    "drops": [
+      {
+        "source": "L",
+        "clearance_mm": 34.0,
+        "offset_mm": 1.1,
+        "height_mm": 65.95
+      },
+      {
+        "source": "R",
+        "clearance_mm": 17.39,
+        "offset_mm": 1.79,
+        "height_mm": 82.27
+      }
+    ],
+    "lowest_finger_mm": 20.4,
+    "inner_margin_mm": 0.84,
+    "centres_mm": {
+      "L": [
+        184.4,
+        -97.2
+      ],
+      "M": [
+        209.7,
+        33.4
+      ],
+      "R": [
+        134.3,
+        145.3
+      ]
+    }
+  },
+  {
+    "config": {
+      "spread": 45,
+      "opening": 0.3,
+      "sag": 10,
+      "offset": 0,
+      "error": 2,
+      "seed": 129,
+      "carry": 116,
+      "tilt": 16,
+      "reach": 210,
+      "match": true,
+      "inset": 1.5
+    },
+    "ok": true,
+    "issues": [],
+    "drops": [
+      {
+        "source": "L",
+        "clearance_mm": 31.0,
+        "offset_mm": 2.9,
+        "height_mm": 65.97
+      },
+      {
+        "source": "R",
+        "clearance_mm": 14.93,
+        "offset_mm": 1.46,
+        "height_mm": 81.72
+      }
+    ],
+    "lowest_finger_mm": 20.4,
+    "inner_margin_mm": 1.97,
+    "centres_mm": {
+      "L": [
+        183.3,
+        -98.2
+      ],
+      "M": [
+        211.6,
+        35.4
+      ],
+      "R": [
+        137.1,
+        146.1
+      ]
+    }
+  },
+  {
+    "config": {
+      "spread": 45,
+      "opening": 0.3,
+      "sag": 4,
+      "offset": 0,
+      "error": 2,
+      "seed": 130,
+      "carry": 116,
+      "tilt": 16,
+      "reach": 210,
+      "match": true,
+      "inset": 1.5
+    },
+    "ok": true,
+    "issues": [],
+    "drops": [
+      {
+        "source": "L",
+        "clearance_mm": 37.0,
+        "offset_mm": 2.07,
+        "height_mm": 66.33
+      },
+      {
+        "source": "R",
+        "clearance_mm": 19.48,
+        "offset_mm": 0.67,
+        "height_mm": 82.67
+      }
+    ],
+    "lowest_finger_mm": 20.4,
+    "inner_margin_mm": 3.13,
+    "centres_mm": {
+      "L": [
+        183.6,
+        -98.8
+      ],
+      "M": [
+        209.2,
+        33.4
+      ],
+      "R": [
+        137.0,
+        144.8
+      ]
+    }
+  },
+  {
+    "config": {
+      "spread": 45,
+      "opening": 0.3,
+      "sag": 7,
+      "offset": 0,
+      "error": 2,
+      "seed": 131,
+      "carry": 116,
+      "tilt": 16,
+      "reach": 210,
+      "match": true,
+      "inset": 1.5
+    },
+    "ok": false,
+    "issues": [
+      "R pickup: fixed finger clips the source rim"
+    ],
+    "drops": [
+      {
+        "source": "L",
+        "clearance_mm": 34.0,
+        "offset_mm": 2.1,
+        "height_mm": 65.97
+      },
+      {
+        "source": "R",
+        "clearance_mm": 17.82,
+        "offset_mm": 2.27,
+        "height_mm": 81.78
+      }
+    ],
+    "lowest_finger_mm": 20.4,
+    "inner_margin_mm": -0.11,
+    "centres_mm": {
+      "L": [
+        184.4,
+        -96.7
+      ],
+      "M": [
+        210.1,
+        32.4
+      ],
+      "R": [
+        134.3,
+        146.9
+      ]
+    }
+  },
+  {
+    "config": {
+      "spread": 45,
+      "opening": 0.3,
+      "sag": 10,
+      "offset": 0,
+      "error": 2,
+      "seed": 132,
+      "carry": 116,
+      "tilt": 16,
+      "reach": 210,
+      "match": true,
+      "inset": 1.5
+    },
+    "ok": true,
+    "issues": [],
+    "drops": [
+      {
+        "source": "L",
+        "clearance_mm": 31.0,
+        "offset_mm": 3.31,
+        "height_mm": 65.96
+      },
+      {
+        "source": "R",
+        "clearance_mm": 14.74,
+        "offset_mm": 2.06,
+        "height_mm": 81.82
+      }
+    ],
+    "lowest_finger_mm": 20.4,
+    "inner_margin_mm": 1.98,
+    "centres_mm": {
+      "L": [
+        182.3,
+        -95.9
+      ],
+      "M": [
+        211.0,
+        35.3
+      ],
+      "R": [
+        137.3,
+        145.4
+      ]
+    }
+  },
+  {
+    "config": {
+      "spread": 45,
+      "opening": 0.3,
+      "sag": 4,
+      "offset": 0,
+      "error": 2,
+      "seed": 133,
+      "carry": 116,
+      "tilt": 16,
+      "reach": 210,
+      "match": true,
+      "inset": 1.5
+    },
+    "ok": true,
+    "issues": [],
+    "drops": [
+      {
+        "source": "L",
+        "clearance_mm": 37.0,
+        "offset_mm": 2.15,
+        "height_mm": 66.18
+      },
+      {
+        "source": "R",
+        "clearance_mm": 20.31,
+        "offset_mm": 1.68,
+        "height_mm": 82.51
+      }
+    ],
+    "lowest_finger_mm": 20.4,
+    "inner_margin_mm": 0.8,
+    "centres_mm": {
+      "L": [
+        185.7,
+        -97.1
+      ],
+      "M": [
+        209.4,
+        34.1
+      ],
+      "R": [
+        136.4,
+        143.9
+      ]
+    }
+  },
+  {
+    "config": {
+      "spread": 45,
+      "opening": 0.3,
+      "sag": 7,
+      "offset": 0,
+      "error": 2,
+      "seed": 134,
+      "carry": 116,
+      "tilt": 16,
+      "reach": 210,
+      "match": true,
+      "inset": 1.5
+    },
+    "ok": true,
+    "issues": [],
+    "drops": [
+      {
+        "source": "L",
+        "clearance_mm": 34.0,
+        "offset_mm": 1.16,
+        "height_mm": 66.0
+      },
+      {
+        "source": "R",
+        "clearance_mm": 17.39,
+        "offset_mm": 0.58,
+        "height_mm": 81.94
+      }
+    ],
+    "lowest_finger_mm": 20.4,
+    "inner_margin_mm": 0.84,
+    "centres_mm": {
+      "L": [
+        185.6,
+        -97.1
+      ],
+      "M": [
+        210.2,
+        34.9
+      ],
+      "R": [
+        135.2,
+        146.1
+      ]
+    }
+  },
+  {
+    "config": {
+      "spread": 45,
+      "opening": 0.3,
+      "sag": 10,
+      "offset": 0,
+      "error": 2,
+      "seed": 135,
+      "carry": 116,
+      "tilt": 16,
+      "reach": 210,
+      "match": true,
+      "inset": 1.5
+    },
+    "ok": true,
+    "issues": [],
+    "drops": [
+      {
+        "source": "L",
+        "clearance_mm": 31.0,
+        "offset_mm": 2.58,
+        "height_mm": 66.14
+      },
+      {
+        "source": "R",
+        "clearance_mm": 14.41,
+        "offset_mm": 3.98,
+        "height_mm": 82.39
+      }
+    ],
+    "lowest_finger_mm": 20.4,
+    "inner_margin_mm": 2.02,
+    "centres_mm": {
+      "L": [
+        184.0,
+        -98.0
+      ],
+      "M": [
+        211.6,
+        35.8
+      ],
+      "R": [
+        134.9,
+        143.7
+      ]
+    }
+  },
+  {
+    "config": {
+      "spread": 45,
+      "opening": 0.3,
+      "sag": 4,
+      "offset": 0,
+      "error": 2,
+      "seed": 136,
+      "carry": 116,
+      "tilt": 16,
+      "reach": 210,
+      "match": true,
+      "inset": 1.5
+    },
+    "ok": true,
+    "issues": [],
+    "drops": [
+      {
+        "source": "L",
+        "clearance_mm": 37.0,
+        "offset_mm": 2.44,
+        "height_mm": 66.43
+      },
+      {
+        "source": "R",
+        "clearance_mm": 19.38,
+        "offset_mm": 1.94,
+        "height_mm": 82.71
+      }
+    ],
+    "lowest_finger_mm": 20.4,
+    "inner_margin_mm": 3.13,
+    "centres_mm": {
+      "L": [
+        182.3,
+        -98.9
+      ],
+      "M": [
+        208.5,
+        33.3
+      ],
+      "R": [
+        137.3,
+        145.0
+      ]
+    }
+  },
+  {
+    "config": {
+      "spread": 45,
+      "opening": 0.3,
+      "sag": 7,
+      "offset": 0,
+      "error": 2,
+      "seed": 137,
+      "carry": 116,
+      "tilt": 16,
+      "reach": 210,
+      "match": true,
+      "inset": 1.5
+    },
+    "ok": true,
+    "issues": [],
+    "drops": [
+      {
+        "source": "L",
+        "clearance_mm": 34.0,
+        "offset_mm": 1.95,
+        "height_mm": 66.17
+      },
+      {
+        "source": "R",
+        "clearance_mm": 17.29,
+        "offset_mm": 0.49,
+        "height_mm": 82.28
+      }
+    ],
+    "lowest_finger_mm": 20.4,
+    "inner_margin_mm": 1.66,
+    "centres_mm": {
+      "L": [
+        185.2,
+        -98.0
+      ],
+      "M": [
+        209.7,
+        34.3
+      ],
+      "R": [
+        135.8,
+        144.8
+      ]
+    }
+  },
+  {
+    "config": {
+      "spread": 45,
+      "opening": 0.3,
+      "sag": 10,
+      "offset": 0,
+      "error": 2,
+      "seed": 138,
+      "carry": 116,
+      "tilt": 16,
+      "reach": 210,
+      "match": true,
+      "inset": 1.5
+    },
+    "ok": true,
+    "issues": [],
+    "drops": [
+      {
+        "source": "L",
+        "clearance_mm": 31.0,
+        "offset_mm": 1.12,
+        "height_mm": 66.39
+      },
+      {
+        "source": "R",
+        "clearance_mm": 13.48,
+        "offset_mm": 2.59,
+        "height_mm": 82.61
+      }
+    ],
+    "lowest_finger_mm": 20.4,
+    "inner_margin_mm": 1.35,
+    "centres_mm": {
+      "L": [
+        184.1,
+        -96.0
+      ],
+      "M": [
+        210.2,
+        35.6
+      ],
+      "R": [
+        137.4,
+        145.3
+      ]
+    }
+  },
+  {
+    "config": {
+      "spread": 45,
+      "opening": 0.3,
+      "sag": 4,
+      "offset": 0,
+      "error": 2,
+      "seed": 139,
+      "carry": 116,
+      "tilt": 16,
+      "reach": 210,
+      "match": true,
+      "inset": 1.5
+    },
+    "ok": true,
+    "issues": [],
+    "drops": [
+      {
+        "source": "L",
+        "clearance_mm": 37.0,
+        "offset_mm": 1.95,
+        "height_mm": 66.38
+      },
+      {
+        "source": "R",
+        "clearance_mm": 19.58,
+        "offset_mm": 1.9,
+        "height_mm": 82.5
+      }
+    ],
+    "lowest_finger_mm": 20.4,
+    "inner_margin_mm": 2.36,
+    "centres_mm": {
+      "L": [
+        183.4,
+        -96.8
+      ],
+      "M": [
+        208.6,
+        32.1
+      ],
+      "R": [
+        137.8,
+        143.3
+      ]
+    }
+  },
+  {
+    "config": {
+      "spread": 45,
+      "opening": 0.3,
+      "sag": 7,
+      "offset": 0,
+      "error": 2,
+      "seed": 140,
+      "carry": 116,
+      "tilt": 16,
+      "reach": 210,
+      "match": true,
+      "inset": 1.5
+    },
+    "ok": true,
+    "issues": [],
+    "drops": [
+      {
+        "source": "L",
+        "clearance_mm": 34.0,
+        "offset_mm": 2.05,
+        "height_mm": 66.07
+      },
+      {
+        "source": "R",
+        "clearance_mm": 17.47,
+        "offset_mm": 0.97,
+        "height_mm": 81.9
+      }
+    ],
+    "lowest_finger_mm": 20.4,
+    "inner_margin_mm": 1.61,
+    "centres_mm": {
+      "L": [
+        184.4,
+        -96.6
+      ],
+      "M": [
+        210.8,
+        32.7
+      ],
+      "R": [
+        136.4,
+        145.2
+      ]
+    }
+  },
+  {
+    "config": {
+      "spread": 45,
+      "opening": 0.3,
+      "sag": 10,
+      "offset": 0,
+      "error": 2,
+      "seed": 141,
+      "carry": 116,
+      "tilt": 16,
+      "reach": 210,
+      "match": true,
+      "inset": 1.5
+    },
+    "ok": true,
+    "issues": [],
+    "drops": [
+      {
+        "source": "L",
+        "clearance_mm": 31.0,
+        "offset_mm": 3.58,
+        "height_mm": 66.16
+      },
+      {
+        "source": "R",
+        "clearance_mm": 14.17,
+        "offset_mm": 2.41,
+        "height_mm": 82.18
+      }
+    ],
+    "lowest_finger_mm": 20.4,
+    "inner_margin_mm": 0.3,
+    "centres_mm": {
+      "L": [
+        184.7,
+        -95.1
+      ],
+      "M": [
+        208.0,
+        32.5
+      ],
+      "R": [
+        136.1,
+        145.3
+      ]
+    }
+  },
+  {
+    "config": {
+      "spread": 45,
+      "opening": 0.3,
+      "sag": 4,
+      "offset": 0,
+      "error": 2,
+      "seed": 142,
+      "carry": 116,
+      "tilt": 16,
+      "reach": 210,
+      "match": true,
+      "inset": 1.5
+    },
+    "ok": false,
+    "issues": [
+      "R release: R did not settle in stack"
+    ],
+    "drops": [
+      {
+        "source": "L",
+        "clearance_mm": 37.0,
+        "offset_mm": 4.38,
+        "height_mm": 67.96
+      },
+      {
+        "source": "R",
+        "clearance_mm": 18.71,
+        "offset_mm": 2.13,
+        "height_mm": 86.38
+      }
+    ],
+    "lowest_finger_mm": 20.4,
+    "inner_margin_mm": 1.53,
+    "centres_mm": {
+      "L": [
+        181.9,
+        -98.7
+      ],
+      "M": [
+        210.6,
+        35.6
+      ],
+      "R": [
+        137.0,
+        146.6
+      ]
+    }
+  },
+  {
+    "config": {
+      "spread": 45,
+      "opening": 0.3,
+      "sag": 7,
+      "offset": 0,
+      "error": 2,
+      "seed": 143,
+      "carry": 116,
+      "tilt": 16,
+      "reach": 210,
+      "match": true,
+      "inset": 1.5
+    },
+    "ok": true,
+    "issues": [],
+    "drops": [
+      {
+        "source": "L",
+        "clearance_mm": 34.0,
+        "offset_mm": 1.69,
+        "height_mm": 66.83
+      },
+      {
+        "source": "R",
+        "clearance_mm": 15.82,
+        "offset_mm": 2.67,
+        "height_mm": 82.82
+      }
+    ],
+    "lowest_finger_mm": 20.4,
+    "inner_margin_mm": 0.92,
+    "centres_mm": {
+      "L": [
+        183.4,
+        -95.2
+      ],
+      "M": [
+        210.0,
+        34.4
+      ],
+      "R": [
+        136.8,
+        146.5
+      ]
+    }
+  },
+  {
+    "config": {
+      "spread": 45,
+      "opening": 0.3,
+      "sag": 10,
+      "offset": 0,
+      "error": 2,
+      "seed": 144,
+      "carry": 116,
+      "tilt": 16,
+      "reach": 210,
+      "match": true,
+      "inset": 1.5
+    },
+    "ok": true,
+    "issues": [],
+    "drops": [
+      {
+        "source": "L",
+        "clearance_mm": 31.0,
+        "offset_mm": 3.12,
+        "height_mm": 65.93
+      },
+      {
+        "source": "R",
+        "clearance_mm": 14.82,
+        "offset_mm": 1.53,
+        "height_mm": 81.98
+      }
+    ],
+    "lowest_finger_mm": 20.4,
+    "inner_margin_mm": 2.2,
+    "centres_mm": {
+      "L": [
+        184.9,
+        -98.9
+      ],
+      "M": [
+        209.2,
+        32.2
+      ],
+      "R": [
+        135.2,
+        143.2
+      ]
+    }
+  },
+  {
+    "config": {
+      "spread": 45,
+      "opening": 0.3,
+      "sag": 4,
+      "offset": 0,
+      "error": 2,
+      "seed": 145,
+      "carry": 116,
+      "tilt": 16,
+      "reach": 210,
+      "match": true,
+      "inset": 1.5
+    },
+    "ok": true,
+    "issues": [],
+    "drops": [
+      {
+        "source": "L",
+        "clearance_mm": 37.0,
+        "offset_mm": 0.96,
+        "height_mm": 66.06
+      },
+      {
+        "source": "R",
+        "clearance_mm": 20.25,
+        "offset_mm": 0.62,
+        "height_mm": 82.21
+      }
+    ],
+    "lowest_finger_mm": 20.4,
+    "inner_margin_mm": 2.54,
+    "centres_mm": {
+      "L": [
+        184.2,
+        -98.1
+      ],
+      "M": [
+        211.5,
+        32.6
+      ],
+      "R": [
+        137.5,
+        145.7
+      ]
+    }
+  },
+  {
+    "config": {
+      "spread": 45,
+      "opening": 0.3,
+      "sag": 7,
+      "offset": 0,
+      "error": 2,
+      "seed": 146,
+      "carry": 116,
+      "tilt": 16,
+      "reach": 210,
+      "match": true,
+      "inset": 1.5
+    },
+    "ok": true,
+    "issues": [],
+    "drops": [
+      {
+        "source": "L",
+        "clearance_mm": 34.0,
+        "offset_mm": 1.88,
+        "height_mm": 66.75
+      },
+      {
+        "source": "R",
+        "clearance_mm": 16.54,
+        "offset_mm": 1.99,
+        "height_mm": 82.59
+      }
+    ],
+    "lowest_finger_mm": 20.4,
+    "inner_margin_mm": 1.68,
+    "centres_mm": {
+      "L": [
+        185.0,
+        -97.6
+      ],
+      "M": [
+        209.7,
+        33.2
+      ],
+      "R": [
+        137.6,
+        143.6
+      ]
+    }
+  },
+  {
+    "config": {
+      "spread": 45,
+      "opening": 0.3,
+      "sag": 10,
+      "offset": 0,
+      "error": 2,
+      "seed": 147,
+      "carry": 116,
+      "tilt": 16,
+      "reach": 210,
+      "match": true,
+      "inset": 1.5
+    },
+    "ok": true,
+    "issues": [],
+    "drops": [
+      {
+        "source": "L",
+        "clearance_mm": 31.0,
+        "offset_mm": 1.98,
+        "height_mm": 66.23
+      },
+      {
+        "source": "R",
+        "clearance_mm": 14.37,
+        "offset_mm": 1.98,
+        "height_mm": 82.57
+      }
+    ],
+    "lowest_finger_mm": 20.4,
+    "inner_margin_mm": 0.18,
+    "centres_mm": {
+      "L": [
+        185.7,
+        -96.0
+      ],
+      "M": [
+        210.5,
+        34.0
+      ],
+      "R": [
+        137.1,
+        144.1
+      ]
+    }
+  },
+  {
+    "config": {
+      "spread": 45,
+      "opening": 0.3,
+      "sag": 4,
+      "offset": 0,
+      "error": 2,
+      "seed": 148,
+      "carry": 116,
+      "tilt": 16,
+      "reach": 210,
+      "match": true,
+      "inset": 1.5
+    },
+    "ok": true,
+    "issues": [],
+    "drops": [
+      {
+        "source": "L",
+        "clearance_mm": 37.0,
+        "offset_mm": 0.72,
+        "height_mm": 65.85
+      },
+      {
+        "source": "R",
+        "clearance_mm": 20.99,
+        "offset_mm": 1.04,
+        "height_mm": 82.44
+      }
+    ],
+    "lowest_finger_mm": 20.4,
+    "inner_margin_mm": 0.7,
+    "centres_mm": {
+      "L": [
+        184.3,
+        -96.9
+      ],
+      "M": [
+        211.0,
+        34.5
+      ],
+      "R": [
+        135.5,
+        146.7
+      ]
+    }
+  },
+  {
+    "config": {
+      "spread": 45,
+      "opening": 0.3,
+      "sag": 7,
+      "offset": 0,
+      "error": 2,
+      "seed": 149,
+      "carry": 116,
+      "tilt": 16,
+      "reach": 210,
+      "match": true,
+      "inset": 1.5
+    },
+    "ok": true,
+    "issues": [],
+    "drops": [
+      {
+        "source": "L",
+        "clearance_mm": 34.0,
+        "offset_mm": 2.88,
+        "height_mm": 65.82
+      },
+      {
+        "source": "R",
+        "clearance_mm": 17.99,
+        "offset_mm": 1.65,
+        "height_mm": 81.75
+      }
+    ],
+    "lowest_finger_mm": 20.4,
+    "inner_margin_mm": 2.86,
+    "centres_mm": {
+      "L": [
+        182.1,
+        -98.1
+      ],
+      "M": [
+        208.9,
+        34.8
+      ],
+      "R": [
+        135.8,
+        143.7
+      ]
+    }
+  },
+  {
+    "config": {
+      "spread": 45,
+      "opening": 0.3,
+      "sag": 10,
+      "offset": 0,
+      "error": 2,
+      "seed": 150,
+      "carry": 116,
+      "tilt": 16,
+      "reach": 210,
+      "match": true,
+      "inset": 1.5
+    },
+    "ok": true,
+    "issues": [],
+    "drops": [
+      {
+        "source": "L",
+        "clearance_mm": 31.0,
+        "offset_mm": 3.79,
+        "height_mm": 67.63
+      },
+      {
+        "source": "R",
+        "clearance_mm": 12.35,
+        "offset_mm": 0.29,
+        "height_mm": 84.31
+      }
+    ],
+    "lowest_finger_mm": 20.4,
+    "inner_margin_mm": 1.72,
+    "centres_mm": {
+      "L": [
+        181.8,
+        -95.4
+      ],
+      "M": [
+        211.1,
+        33.1
+      ],
+      "R": [
+        136.7,
+        145.9
+      ]
+    }
+  },
+  {
+    "config": {
+      "spread": 45,
+      "opening": 0.3,
+      "sag": 4,
+      "offset": 0,
+      "error": 2,
+      "seed": 151,
+      "carry": 116,
+      "tilt": 16,
+      "reach": 210,
+      "match": true,
+      "inset": 1.5
+    },
+    "ok": true,
+    "issues": [],
+    "drops": [
+      {
+        "source": "L",
+        "clearance_mm": 37.0,
+        "offset_mm": 1.27,
+        "height_mm": 66.05
+      },
+      {
+        "source": "R",
+        "clearance_mm": 20.25,
+        "offset_mm": 0.59,
+        "height_mm": 82.33
+      }
+    ],
+    "lowest_finger_mm": 20.4,
+    "inner_margin_mm": 2.44,
+    "centres_mm": {
+      "L": [
+        183.7,
+        -97.7
+      ],
+      "M": [
+        210.8,
+        34.6
+      ],
+      "R": [
+        135.9,
+        144.9
+      ]
+    }
+  },
+  {
+    "config": {
+      "spread": 45,
+      "opening": 0.3,
+      "sag": 7,
+      "offset": 0,
+      "error": 2,
+      "seed": 152,
+      "carry": 116,
+      "tilt": 16,
+      "reach": 210,
+      "match": true,
+      "inset": 1.5
+    },
+    "ok": true,
+    "issues": [],
+    "drops": [
+      {
+        "source": "L",
+        "clearance_mm": 34.0,
+        "offset_mm": 2.34,
+        "height_mm": 66.05
+      },
+      {
+        "source": "R",
+        "clearance_mm": 17.57,
+        "offset_mm": 2.26,
+        "height_mm": 81.89
+      }
+    ],
+    "lowest_finger_mm": 20.4,
+    "inner_margin_mm": 1.55,
+    "centres_mm": {
+      "L": [
+        182.6,
+        -98.1
+      ],
+      "M": [
+        208.2,
+        34.0
+      ],
+      "R": [
+        136.1,
+        146.1
+      ]
+    }
+  },
+  {
+    "config": {
+      "spread": 45,
+      "opening": 0.3,
+      "sag": 10,
+      "offset": 0,
+      "error": 2,
+      "seed": 153,
+      "carry": 116,
+      "tilt": 16,
+      "reach": 210,
+      "match": true,
+      "inset": 1.5
+    },
+    "ok": true,
+    "issues": [],
+    "drops": [
+      {
+        "source": "L",
+        "clearance_mm": 31.0,
+        "offset_mm": 2.66,
+        "height_mm": 65.7
+      },
+      {
+        "source": "R",
+        "clearance_mm": 15.3,
+        "offset_mm": 2.48,
+        "height_mm": 81.87
+      }
+    ],
+    "lowest_finger_mm": 20.4,
+    "inner_margin_mm": 0.67,
+    "centres_mm": {
+      "L": [
+        185.5,
+        -97.0
+      ],
+      "M": [
+        208.4,
+        35.2
+      ],
+      "R": [
+        135.5,
+        146.7
+      ]
+    }
+  },
+  {
+    "config": {
+      "spread": 45,
+      "opening": 0.3,
+      "sag": 4,
+      "offset": 0,
+      "error": 2,
+      "seed": 154,
+      "carry": 116,
+      "tilt": 16,
+      "reach": 210,
+      "match": true,
+      "inset": 1.5
+    },
+    "ok": true,
+    "issues": [],
+    "drops": [
+      {
+        "source": "L",
+        "clearance_mm": 37.0,
+        "offset_mm": 2.12,
+        "height_mm": 66.03
+      },
+      {
+        "source": "R",
+        "clearance_mm": 20.89,
+        "offset_mm": 1.68,
+        "height_mm": 81.98
+      }
+    ],
+    "lowest_finger_mm": 20.4,
+    "inner_margin_mm": 1.78,
+    "centres_mm": {
+      "L": [
+        184.1,
+        -96.5
+      ],
+      "M": [
+        208.8,
+        32.6
+      ],
+      "R": [
+        137.6,
+        143.3
+      ]
+    }
+  },
+  {
+    "config": {
+      "spread": 45,
+      "opening": 0.3,
+      "sag": 7,
+      "offset": 0,
+      "error": 2,
+      "seed": 155,
+      "carry": 116,
+      "tilt": 16,
+      "reach": 210,
+      "match": true,
+      "inset": 1.5
+    },
+    "ok": true,
+    "issues": [],
+    "drops": [
+      {
+        "source": "L",
+        "clearance_mm": 34.0,
+        "offset_mm": 0.93,
+        "height_mm": 66.17
+      },
+      {
+        "source": "R",
+        "clearance_mm": 17.01,
+        "offset_mm": 1.4,
+        "height_mm": 82.17
+      }
+    ],
+    "lowest_finger_mm": 20.4,
+    "inner_margin_mm": 1.13,
+    "centres_mm": {
+      "L": [
+        183.0,
+        -95.8
+      ],
+      "M": [
+        209.5,
+        34.4
+      ],
+      "R": [
+        135.0,
+        145.8
+      ]
+    }
+  },
+  {
+    "config": {
+      "spread": 45,
+      "opening": 0.3,
+      "sag": 10,
+      "offset": 0,
+      "error": 2,
+      "seed": 156,
+      "carry": 116,
+      "tilt": 16,
+      "reach": 210,
+      "match": true,
+      "inset": 1.5
+    },
+    "ok": true,
+    "issues": [],
+    "drops": [
+      {
+        "source": "L",
+        "clearance_mm": 31.0,
+        "offset_mm": 2.12,
+        "height_mm": 66.44
+      },
+      {
+        "source": "R",
+        "clearance_mm": 13.57,
+        "offset_mm": 3.34,
+        "height_mm": 82.73
+      }
+    ],
+    "lowest_finger_mm": 20.4,
+    "inner_margin_mm": 1.04,
+    "centres_mm": {
+      "L": [
+        182.3,
+        -99.1
+      ],
+      "M": [
+        208.4,
+        32.1
+      ],
+      "R": [
+        135.0,
+        146.0
+      ]
+    }
+  },
+  {
+    "config": {
+      "spread": 45,
+      "opening": 0.3,
+      "sag": 4,
+      "offset": 0,
+      "error": 2,
+      "seed": 157,
+      "carry": 116,
+      "tilt": 16,
+      "reach": 210,
+      "match": true,
+      "inset": 1.5
+    },
+    "ok": true,
+    "issues": [],
+    "drops": [
+      {
+        "source": "L",
+        "clearance_mm": 37.0,
+        "offset_mm": 2.02,
+        "height_mm": 66.06
+      },
+      {
+        "source": "R",
+        "clearance_mm": 20.56,
+        "offset_mm": 2.87,
+        "height_mm": 81.98
+      }
+    ],
+    "lowest_finger_mm": 20.4,
+    "inner_margin_mm": 0.72,
+    "centres_mm": {
+      "L": [
+        182.8,
+        -95.7
+      ],
+      "M": [
+        209.6,
+        32.6
+      ],
+      "R": [
+        135.3,
+        146.5
+      ]
+    }
+  },
+  {
+    "config": {
+      "spread": 45,
+      "opening": 0.3,
+      "sag": 7,
+      "offset": 0,
+      "error": 2,
+      "seed": 158,
+      "carry": 116,
+      "tilt": 16,
+      "reach": 210,
+      "match": true,
+      "inset": 1.5
+    },
+    "ok": true,
+    "issues": [],
+    "drops": [
+      {
+        "source": "L",
+        "clearance_mm": 34.0,
+        "offset_mm": 1.74,
+        "height_mm": 65.77
+      },
+      {
+        "source": "R",
+        "clearance_mm": 18.23,
+        "offset_mm": 1.69,
+        "height_mm": 81.7
+      }
+    ],
+    "lowest_finger_mm": 20.4,
+    "inner_margin_mm": 0.25,
+    "centres_mm": {
+      "L": [
+        185.6,
+        -96.0
+      ],
+      "M": [
+        210.4,
+        34.2
+      ],
+      "R": [
+        136.9,
+        146.9
+      ]
+    }
+  },
+  {
+    "config": {
+      "spread": 45,
+      "opening": 0.3,
+      "sag": 10,
+      "offset": 0,
+      "error": 2,
+      "seed": 159,
+      "carry": 116,
+      "tilt": 16,
+      "reach": 210,
+      "match": true,
+      "inset": 1.5
+    },
+    "ok": true,
+    "issues": [],
+    "drops": [
+      {
+        "source": "L",
+        "clearance_mm": 31.0,
+        "offset_mm": 2.28,
+        "height_mm": 65.91
+      },
+      {
+        "source": "R",
+        "clearance_mm": 14.73,
+        "offset_mm": 1.85,
+        "height_mm": 82.09
+      }
+    ],
+    "lowest_finger_mm": 20.4,
+    "inner_margin_mm": 1.23,
+    "centres_mm": {
+      "L": [
+        185.0,
+        -96.8
+      ],
+      "M": [
+        209.4,
+        33.0
+      ],
+      "R": [
+        137.9,
+        144.5
+      ]
+    }
+  }
+]
