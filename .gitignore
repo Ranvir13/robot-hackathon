@@ -18,3 +18,4 @@ snapshots/
 # vendored SDK docs clone (has its own repo)
 rua-docs/
 plan/
+testdata/
