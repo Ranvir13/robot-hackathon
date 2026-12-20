@@ -80,7 +80,7 @@ async def main():
 
         r = await c.get("/api/frame.jpg?overlay=labels&k=testkey", headers=REMOTE)
         img = cv2.imdecode(np.frombuffer(await r.read(), np.uint8), cv2.IMREAD_COLOR)
-        check("labelled frame is live|survey (960x360)", img is not None and img.shape[1] == 960)
+        check("labelled frame is live over survey (480x720)", img is not None and img.shape[:2] == (720, 480))
 
         target = next(i for i in ids if i.startswith("red"))
         r = await c.post("/api/skill/pick_cup", json={"cup_id": target, "speed": 3.0})

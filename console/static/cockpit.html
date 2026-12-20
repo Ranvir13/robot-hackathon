@@ -20,8 +20,8 @@ header h1{font-size:22px;margin:0;letter-spacing:1px;white-space:nowrap}
 #banner.warn{background:#3a3000;color:var(--acc)}
 #banner.bad{background:#3d0f10;color:#ffb3b4}
 main{flex:1 1 auto;display:flex;gap:14px;padding:10px 16px;min-height:0}
-#camcol{flex:0 0 auto;display:flex;flex-direction:column;gap:4px;width:min(52vw, calc((100vh - 272px) * 4 / 3))}
-#camwrap{position:relative;width:100%;aspect-ratio:4/3;background:#000;border:1px solid var(--line);border-radius:6px;overflow:hidden;max-width:100%}
+#camcol{flex:0 0 auto;display:flex;flex-direction:column;gap:4px;width:min(40vw, calc((100vh - 250px) * 2 / 3))}
+#camwrap{position:relative;width:100%;aspect-ratio:2/3;background:#000;border:1px solid var(--line);border-radius:6px;overflow:hidden;max-width:100%}
 #cam{width:100%;height:100%;object-fit:contain;display:block}
 #camnote{font-size:16px;color:var(--mute);white-space:nowrap}
 #camnote.stale{color:#ffb3b4;font-weight:700}
@@ -120,7 +120,7 @@ function buildButtons(sc) {
   for (const g of ['stacking', 'throwing', 'core']) $('g-' + g).textContent = '';
   buttons = [];
   for (const s of sc.skills || []) {
-    if (s.name === 'stop') continue;   // the big STOP button covers it
+    if (s.name === 'stop' || s.name === 'say') continue;   // STOP has its own button; say needs typed text
     const grp = ['stacking', 'throwing', 'core'].includes(s.group) ? s.group : 'core';
     for (const b of expandSkill(s, objects)) {
       const el = document.createElement('button');

@@ -45,7 +45,7 @@ WHITELIST: dict[str, tuple] = {
                        {"goal": "nest each colour into one stack", "use_llm": False}),
     "pick_cube": ("PICK CUBE", None, "throwing", True, "pick_cube", {}),
     "drop_shot": ("DROP SHOT", None, "throwing", True, "drop_shot", {}),
-    "throw": ("THROW SOFT", None, "throwing", True, "throw", {"preset": "soft"}),
+    "throw": ("THROW", None, "throwing", True, "throw", {"preset": "soft"}),
     "score_shot": ("SCORE SHOT", None, "throwing", True, "score_shot", {"use_llm": False}),
     "go_home": ("GO HOME", None, "core", True, "move_to_pose", {"name": "home", "speed": 0.3}),
     "look": ("LOOK", None, "core", False, "look", {"detector": "colour"}),
@@ -72,6 +72,7 @@ class SkillAPI:
         self.survey_jpeg: bytes | None = None
         self.holding: str | None = None
         self.last_result: dict | None = None
+        self.result_n = 0
         LOGS.mkdir(exist_ok=True)
         self.audit_path = LOGS / "skills.jsonl"
 
@@ -131,7 +132,7 @@ class SkillAPI:
         })
 
     async def frame(self, request):
-        """Live frame; with overlay=labels and a survey, live | last survey with labels."""
+        """Live frame; with overlay=labels and a survey: live on top, last survey (labelled) below."""
         self.check_key(request)
         live = self.c.frame
         if live is None:
@@ -154,7 +155,7 @@ class SkillAPI:
         for img, title in ((a, "LIVE"), (b, f"LAST SURVEY #{self.survey_id}")):
             cv2.rectangle(img, (0, 0), (480, 30), (0, 0, 0), -1)
             cv2.putText(img, title, (8, 22), cv2.FONT_HERSHEY_SIMPLEX, 0.7, (255, 255, 255), 2)
-        return cv2.imencode(".jpg", np.hstack([a, b]), [cv2.IMWRITE_JPEG_QUALITY, 80])[1].tobytes()
+        return cv2.imencode(".jpg", np.vstack([a, b]), [cv2.IMWRITE_JPEG_QUALITY, 80])[1].tobytes()
 
     async def lease(self, request):
         if not is_local(request):
@@ -212,8 +213,9 @@ class SkillAPI:
         took = round(time.time() - t0, 1)
         self._after(name, call_args, result)
         text = self._sentence(what, result)
-        self.last_result = {"skill": name, "args": args, "ok": bool(result.get("ok")), "text": text,
-                            "took_s": took}
+        self.result_n += 1
+        self.last_result = {"n": self.result_n, "skill": name, "args": args, "ok": bool(result.get("ok")),
+                            "text": text, "took_s": took}
         self.audit({"event": "skill", "source": source, "skill": name, "args": call_args,
                     "ok": result.get("ok"), "error": result.get("error"), "took_s": took})
         self.c.log_fn(f"{'DONE ' if result.get('ok') else 'FAIL '} {what}: {text}")
@@ -225,7 +227,9 @@ class SkillAPI:
     def _fail(self, name, args, source, status, error):
         self.audit({"event": "skill", "source": source, "skill": name, "args": args, "ok": False,
                     "error": error})
-        self.last_result = {"skill": name, "args": args, "ok": False, "text": error, "took_s": 0}
+        self.result_n += 1
+        self.last_result = {"n": self.result_n, "skill": name, "args": args, "ok": False, "text": error,
+                            "took_s": 0}
         return web.json_response({"ok": False, "error": error}, status=status)
 
     def _after(self, name: str, args: dict, result: dict) -> None:

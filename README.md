@@ -46,3 +46,15 @@ The `hebbian-rua` 0.3.0 wheel on PyPI fails on `import hebbian_rua`
 (`_native` has no `NativeInteractiveJob`). `rua_compat.py` patches this, so import it first.
 
 RUA tokens last ~30 min; `rua_auth.py` fetches them from the native `rua` CLI and `robot_skills.Robot` reconnects before expiry. The cloud server requires session recording.
+
+## Skydive / voice control (docs/PLAN_skydive.md)
+
+```sh
+uv run console/server.py --lan          # real arm; prints the cockpit URL (with key) for Skydive
+uv run console/server.py --fake --lan   # simulated table, rehearse with no robot
+uv run realtime_agent.py --server http://127.0.0.1:8800   # voice agent (needs libportaudio2)
+```
+- The Skydive laptop opens the printed `/cockpit?k=...` URL. One button = one whole skill.
+- Motion is LOCKED until the operator clicks "Allow motion 2 min / 5 min" on http://127.0.0.1:8800 (localhost only).
+- Remote clients can only reach the cockpit, scene, frame, skill and stop endpoints. Every call is logged in `logs/skills.jsonl`.
+- Tests: `console/test_skill_server.py` (25 safety checks), `test_realtime_agent.py`.
