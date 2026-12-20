@@ -90,19 +90,41 @@ class Console:
         self.busy: str | None = None
 
     async def start(self, app) -> None:
-        await self.robot.__aenter__()
-        if self.fake:
-            await self.robot.enable()
-        log(f"connected: arm={self.robot.arm_name} cameras={self.robot.cameras}"
-            + (" [FAKE simulated table]" if self.fake else ""))
+        self.connected = False
+        app["connect"] = asyncio.create_task(self.connect_loop())
         app["frames"] = asyncio.create_task(self.frame_loop())
+
+    async def connect_loop(self) -> None:
+        """Keep trying until the robot host is online (it drops out often)."""
+        delay = 2.0
+        while not self.connected:
+            try:
+                await self.robot.__aenter__()
+                if self.fake:
+                    await self.robot.enable()
+                self.connected = True
+                log(f"connected: arm={self.robot.arm_name} cameras={self.robot.cameras}"
+                    + (" [FAKE simulated table]" if self.fake else ""))
+            except Exception as e:
+                log(f"robot not reachable yet ({str(e)[:90]}); retrying in {delay:.0f}s")
+                try:
+                    await self.robot._close()
+                except Exception:
+                    pass
+                await asyncio.sleep(delay)
+                delay = min(delay * 1.5, 15.0)
 
     async def stop_app(self, app) -> None:
         app["frames"].cancel()
-        await self.robot.__aexit__(None, None, None)
+        app["connect"].cancel()
+        if self.connected:
+            await self.robot.__aexit__(None, None, None)
 
     async def frame_loop(self) -> None:
         while True:
+            if not self.connected:
+                await asyncio.sleep(1.0)
+                continue
             try:
                 self.frame = await self.robot.get_wrist_jpeg()
                 self.frame_time = time.time()
@@ -164,6 +186,12 @@ async def detections(request):
 
 
 async def state(_):
+    if not C.connected:
+        return ok(arm="-", mode="offline", fault="robot host offline, retrying", revision=0,
+                  joints_deg=[], joint_names=robot_skills.JOINT_NAMES, tool_mm=None, gripper=None,
+                  busy=C.busy, poses=list(robot_skills.load_poses()), speed_limit=robot_skills.SPEED_LIMIT,
+                  frame_age_s=None, token_min_left=0, lease_s_left=C.api.lease_left(),
+                  cockpit_url=C.cockpit_url, fake=C.fake)
     st = await C.robot.state()
     return ok(
         arm=st.arm, mode=str(st.mode), fault=st.fault, revision=st.revision,

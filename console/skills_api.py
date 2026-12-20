@@ -116,6 +116,8 @@ class SkillAPI:
         self.check_key(request)
         mode, online = "offline", False
         try:
+            if not getattr(self.c, "connected", True):
+                raise ConnectionError("offline")
             st = await self.c.robot.state()
             mode = str(st.mode)
             online = mode not in ("faulted", "disconnected") and not st.fault
@@ -173,6 +175,8 @@ class SkillAPI:
         label, needs, _grp, motion, tool, fixed = WHITELIST[name]
         body = await request.json() if request.can_read_body else {}
         args = {k: v for k, v in (body or {}).items() if k in ALLOWED_ARGS.get(name, set())}
+        if motion and not getattr(self.c, "connected", True):
+            return self._fail(name, args, source, 503, "Robot OFFLINE: wait for it to reconnect")
         if motion and self.lease_left() <= 0:
             return self._fail(name, args, source, 403, "Motion LOCKED: ask the operator")
         if name == "throw":
