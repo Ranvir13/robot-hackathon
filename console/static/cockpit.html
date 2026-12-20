@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Robot Cockpit</title>
+<style>
+/* Operated by OpenAI Skydive (screen reading + clicking). Rules: one screen, no
+   scrolling, real buttons with full text, no dialogs, no animations. */
+:root{--bg:#0f1317;--panel:#171d23;--line:#2a333c;--ink:#f2f5f8;--mute:#a4b0bc;--acc:#ffd84a;--red:#e5383b;--ok:#3fb950;--btn:#24303b;--btnline:#4a5866}
+*{box-sizing:border-box;min-width:0}
+*,*::before,*::after{animation:none!important;transition:none!important}
+html,body{height:100%;margin:0;overflow:hidden}
+body{background:var(--bg);color:var(--ink);font:18px/1.35 system-ui,sans-serif;display:flex;flex-direction:column}
+header{display:flex;align-items:center;gap:18px;padding:8px 16px;border-bottom:1px solid var(--line);flex:0 0 auto}
+header h1{font-size:22px;margin:0;letter-spacing:1px;white-space:nowrap}
+#status{font-size:19px;font-weight:600;flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#ctl{font-size:15px;color:var(--mute);white-space:nowrap}
+#banner{flex:0 0 auto;padding:7px 16px;font-size:20px;font-weight:700;border-bottom:1px solid var(--line);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;background:#13281a;color:#7ee787}
+#banner.warn{background:#3a3000;color:var(--acc)}
+#banner.bad{background:#3d0f10;color:#ffb3b4}
+main{flex:1 1 auto;display:flex;gap:14px;padding:10px 16px;min-height:0}
+#camcol{flex:0 0 auto;display:flex;flex-direction:column;gap:4px;width:min(52vw, calc((100vh - 272px) * 4 / 3))}
+#camwrap{position:relative;width:100%;aspect-ratio:4/3;background:#000;border:1px solid var(--line);border-radius:6px;overflow:hidden;max-width:100%}
+#cam{width:100%;height:100%;object-fit:contain;display:block}
+#camnote{font-size:16px;color:var(--mute);white-space:nowrap}
+#camnote.stale{color:#ffb3b4;font-weight:700}
+#controls{flex:1 1 auto;display:flex;flex-direction:column;gap:4px;overflow:hidden}
+h2{font-size:16px;color:var(--mute);margin:4px 0 0;font-weight:700;text-transform:uppercase;letter-spacing:1px;border-bottom:1px solid var(--line);padding-bottom:2px}
+.grid{display:flex;flex-wrap:wrap;gap:8px}
+#seen{font-size:17px;color:var(--mute)}
+#seen b{color:var(--ink)}
+button{font:inherit;font-size:19px;font-weight:700;color:var(--ink);background:var(--btn);border:2px solid var(--btnline);border-radius:8px;padding:6px 16px;min-height:56px;cursor:pointer;white-space:nowrap}
+button:hover{border-color:var(--ink)}
+button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+button.off{background:#1a1e22;color:#69737d;border-color:#2c3339;cursor:not-allowed}
+footer{flex:0 0 auto;border-top:1px solid var(--line);padding:6px 16px 10px;display:flex;flex-direction:column;gap:6px}
+#result{font-size:19px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#result .lbl{color:var(--mute)}
+#result.fail #rtext{color:#ffb3b4}
+#result.good #rtext{color:#7ee787}
+#stop{width:100%;min-height:76px;background:var(--red);border:3px solid #ff8a8c;color:#fff;font-size:30px;font-weight:900;letter-spacing:3px}
+#stop:hover{background:#ff4548}
+</style>
+</head>
+<body>
+<header>
+  <h1>ROBOT COCKPIT</h1>
+  <div id="status" role="status" aria-live="polite">State: CONNECTING · Motion: – · Holding: –</div>
+  <div id="ctl">Controlled by: Skydive (cockpit)</div>
+</header>
+<div id="banner" class="warn" role="alert" aria-label="Robot status banner">Connecting to the robot server…</div>
+<main>
+  <div id="camcol">
+    <div id="camwrap"><img id="cam" alt="Wrist camera with object labels"></div>
+    <div id="camnote">Wrist camera: waiting for the first frame…</div>
+  </div>
+  <div id="controls" aria-label="Robot actions">
+    <h2 id="h-stacking">Stacking</h2>
+    <div id="seen">Cups seen: none yet (press SURVEY TABLE)</div>
+    <div class="grid" id="g-stacking" aria-labelledby="h-stacking"></div>
+    <h2 id="h-throwing">Throwing</h2>
+    <div class="grid" id="g-throwing" aria-labelledby="h-throwing"></div>
+    <h2 id="h-core">Robot</h2>
+    <div class="grid" id="g-core" aria-labelledby="h-core"></div>
+  </div>
+</main>
+<footer>
+  <div id="result" aria-live="polite"><span class="lbl">Last result: </span><span id="rtext">nothing yet</span></div>
+  <button id="stop" aria-label="STOP ROBOT">STOP ROBOT</button>
+</footer>
+<script>
+'use strict';
+const $ = id => document.getElementById(id);
+const KEY = new URLSearchParams(location.search).get('k') || '';
+const HDR = {'X-Cockpit-Key': KEY};
+// Skills that never move the arm: allowed while the lease is off (server may also send "motion": false).
+const NO_MOTION = new Set(['look', 'get_state', 'check_grasp', 'say', 'stop']);
+// Default args for skills that need them when the server does not give "args".
+const DEFAULT_ARGS = {run_stack_plan: {goal: 'stack all cups by colour', use_llm: false}};
+const CUP_KINDS = new Set(['cup', 'cup_target']);
+
+let scene = null, reachable = false, sceneFails = 0;
+let localBusy = null;          // label of the request this page has in flight
+let layoutKey = null;          // survey_id + skill names; buttons rebuilt only when it changes
+let lastResultKey = null;      // last server last_result shown
+let buttons = [];
+let suppressUntil = 0;          // after our own call, absorb the matching server last_result silently
+
+function fmtLease(s) { const m = Math.floor(s / 60), r = s % 60; return m + ':' + String(r).padStart(2, '0'); }
+function sentence(t) { t = String(t || '').trim().replace(/\s+/g, ' '); return t.length > 160 ? t.slice(0, 157) + '…' : t; }
+
+function showResult(text, ok, took) {
+  const r = $('result');
+  r.className = ok === true ? 'good' : ok === false ? 'fail' : '';
+  $('rtext').textContent = sentence(text) + (took != null ? ` (${Number(took).toFixed(1)} s)` : '');
+}
+
+// ---- button grid -------------------------------------------------------------
+function skillArgs(s) { return s.args || DEFAULT_ARGS[s.name] || {}; }
+function isMotion(s) { return s.motion !== undefined ? !!s.motion : !NO_MOTION.has(s.name); }
+
+function expandSkill(s, objects) {
+  const motion = isMotion(s), base = skillArgs(s);
+  const label = (s.label || s.name.replace(/_/g, ' ')).toUpperCase();
+  if (s.needs === 'cup' || s.needs === 'target') {
+    const cups = objects.filter(o => CUP_KINDS.has(o.kind));
+    const verb = s.needs === 'cup' ? 'PICK' : 'NEST INTO';
+    const key = s.needs === 'cup' ? 'cup_id' : 'target_id';
+    return cups.map(o => ({text: `${verb} ${o.id}`, skill: s.name, args: {...base, [key]: o.id}, motion}));
+  }
+  if (s.name === 'throw' && !s.args) {   // fixed presets only, never raw params
+    return ['soft', 'medium'].map(p => ({text: `THROW ${p.toUpperCase()}`, skill: 'throw', args: {preset: p}, motion}));
+  }
+  return [{text: label, skill: s.name, args: base, motion}];
+}
+
+function buildButtons(sc) {
+  const objects = sc.objects || [];
+  for (const g of ['stacking', 'throwing', 'core']) $('g-' + g).textContent = '';
+  buttons = [];
+  for (const s of sc.skills || []) {
+    if (s.name === 'stop') continue;   // the big STOP button covers it
+    const grp = ['stacking', 'throwing', 'core'].includes(s.group) ? s.group : 'core';
+    for (const b of expandSkill(s, objects)) {
+      const el = document.createElement('button');
+      el.type = 'button';
+      el.textContent = b.text;
+      el.setAttribute('aria-label', b.text);
+      el.addEventListener('click', () => runSkill(b, el));
+      $('g-' + grp).append(el);
+      buttons.push({...b, el});
+    }
+  }
+  for (const g of ['stacking', 'throwing', 'core']) {
+    const empty = !$('g-' + g).children.length;
+    $('h-' + g).hidden = empty && g !== 'stacking';
+    $('g-' + g).hidden = empty && g !== 'stacking';
+  }
+  const cups = objects.filter(o => CUP_KINDS.has(o.kind)).map(o => o.id);
+  const other = objects.filter(o => !CUP_KINDS.has(o.kind)).map(o => o.id);
+  const seen = $('seen');
+  seen.textContent = '';
+  seen.append('Cups seen: ');
+  if (cups.length) { const b = document.createElement('b'); b.textContent = cups.join(' · '); seen.append(b); }
+  else seen.append(sc.survey_id ? 'none' : 'none yet (press SURVEY TABLE)');
+  if (other.length) { seen.append('   Other: '); const b = document.createElement('b'); b.textContent = other.join(' · '); seen.append(b); }
+}
+
+// Why a button can't be used right now (null = usable).
+function blockReason(b) {
+  if (!reachable) return 'Cockpit server not reachable';
+  const busy = localBusy || (scene && scene.busy);
+  if (busy) return `BUSY: ${busy}… wait for it to finish`;
+  if (scene && scene.robot_online === false) return 'Robot OFFLINE';
+  if (b.motion && !(scene && scene.lease_s_left > 0)) return 'Motion: LOCKED (ask the operator)';
+  return null;
+}
+
+function refreshEnabled() {
+  for (const b of buttons) {
+    const why = blockReason(b);
+    b.el.classList.toggle('off', !!why);
+    b.el.setAttribute('aria-disabled', why ? 'true' : 'false');
+    b.el.title = why || b.text;
+  }
+}
+
+async function runSkill(b, el) {
+  const why = blockReason(b);
+  if (why) { showResult(`${b.text} not sent: ${why}.`, false); return; }
+  localBusy = `${b.skill} ${Object.values(b.args).filter(v => typeof v === 'string').join(' ')}`.trim();
+  render();
+  showResult(`${b.text}: running…`);
+  try {
+    const r = await fetch('/api/skill/' + encodeURIComponent(b.skill), {
+      method: 'POST', headers: {...HDR, 'Content-Type': 'application/json'}, body: JSON.stringify(b.args)});
+    let j = {};
+    try { j = await r.json(); } catch (e) { j = {}; }
+    if (r.ok && j.ok !== false) {
+      showResult(j.text || `${b.text} OK.`, true, j.took_s);
+    } else {
+      const err = j.error || j.text || `HTTP ${r.status}`;
+      const pre = r.status === 401 ? 'not run (bad cockpit key, reopen the link from the server terminal)'
+        : r.status === 403 ? 'refused' : r.status === 409 ? 'not run, robot busy' : 'failed';
+      showResult(`${b.text} ${pre}: ${err}`, false, j.took_s);
+    }
+  } catch (e) {
+    showResult(`${b.text} failed: cockpit server not reachable.`, false);
+  } finally {
+    // the server's last_result for this call must not overwrite the line we just wrote
+    suppressUntil = Date.now() + 1500;
+    localBusy = null;
+    pollScene();
+  }
+}
+
+// ---- STOP (no key needed, always enabled) -----------------------------------
+$('stop').addEventListener('click', async () => {
+  showResult('STOP sent to the robot…', null);
+  try {
+    const r = await fetch('/api/stop', {method: 'POST', headers: {...HDR, 'Content-Type': 'application/json'}, body: '{}'});
+    const j = await r.json().catch(() => ({}));
+    showResult(r.ok && j.ok !== false ? 'STOP: robot stopped.' : `STOP failed: ${j.error || 'HTTP ' + r.status}. Use the physical power switch.`, r.ok && j.ok !== false);
+  } catch (e) {
+    showResult('STOP failed: server not reachable. Use the physical power switch.', false);
+  }
+});
+
+// ---- scene polling (~2/s) ----------------------------------------------------
+function render() {
+  const sc = scene;
+  const st = $('status'), bn = $('banner');
+  const busy = localBusy || (sc && sc.busy);
+  let state, motion, holding;
+  if (!reachable) { state = 'NO CONNECTION'; motion = '–'; holding = '–'; }
+  else {
+    state = sc.robot_online === false ? 'OFFLINE' : busy ? 'BUSY' : String(sc.mode || 'ready').toUpperCase();
+    if (state === 'HOLDING') state = 'READY';
+    motion = sc.lease_s_left > 0 ? `ALLOWED (${fmtLease(sc.lease_s_left)} left)` : 'LOCKED';
+    holding = sc.holding || 'nothing';
+  }
+  st.textContent = `State: ${state} · Motion: ${motion} · Holding: ${holding}`;
+
+  let text, cls;
+  if (!reachable) { text = lastHttp === 401 ? 'Bad cockpit key: reopen the cockpit link printed by the server' : 'Cockpit server not reachable: retrying…'; cls = 'bad'; }
+  else if (sc.robot_online === false) { text = 'Robot OFFLINE: wait for the operator'; cls = 'bad'; }
+  else if (busy) { text = `BUSY: ${busy}… (wait)`; cls = 'warn'; }
+  else if (sc.mode === 'faulted') { text = 'Robot FAULTED: ask the operator'; cls = 'bad'; }
+  else if (!(sc.lease_s_left > 0)) { text = 'Motion: LOCKED (ask the operator)'; cls = 'warn'; }
+  else if (sc.mode === 'disabled') { text = `Robot is DISABLED (motors off). Motion allowed for ${fmtLease(sc.lease_s_left)}`; cls = 'warn'; }
+  else { text = `READY: choose an action. Motion allowed for ${fmtLease(sc.lease_s_left)}`; cls = ''; }
+  if (bn.textContent !== text) bn.textContent = text;
+  bn.className = cls;
+  refreshEnabled();
+}
+
+let lastHttp = 0, polling = false;
+async function pollScene() {
+  if (polling) return;
+  polling = true;
+  try {
+    const r = await fetch('/api/scene', {headers: HDR, cache: 'no-store'});
+    lastHttp = r.status;
+    if (!r.ok) throw new Error('HTTP ' + r.status);
+    const sc = await r.json();
+    scene = sc; reachable = true; sceneFails = 0;
+    const key = (sc.survey_id ?? 0) + '|' + (sc.skills || []).map(s => s.name + ':' + (s.label || '')).join(',') +
+      '|' + (sc.objects || []).map(o => o.id + ':' + o.kind).join(',');
+    // Object buttons change only after a new survey, never mid-action (no layout jumps).
+    if (key !== layoutKey && !(sc.busy || localBusy) || layoutKey === null) { layoutKey = key; buildButtons(sc); }
+    const lr = sc.last_result;
+    const lrKey = lr ? JSON.stringify(lr) : null;
+    if (lr && lrKey !== lastResultKey) {
+      lastResultKey = lrKey;
+      if (!localBusy && Date.now() > suppressUntil) showResult(lr.text || `${lr.skill} ${lr.ok ? 'OK' : 'failed'}`, !!lr.ok, lr.took_s);
+    }
+  } catch (e) {
+    sceneFails++;
+    if (sceneFails >= 2 || scene === null) reachable = false;
+  } finally {
+    polling = false;
+    render();
+  }
+}
+
+// ---- camera (~3/s, one request in flight, stale indicator) -------------------
+let lastFrameAt = 0, frameLoading = false;
+const cam = $('cam');
+function loadFrame() {
+  if (frameLoading || document.hidden) return;
+  frameLoading = true;
+  const img = new Image();
+  const done = ok => {
+    frameLoading = false;
+    if (ok) { cam.src = img.src; lastFrameAt = Date.now(); }
+  };
+  img.onload = () => done(true);
+  img.onerror = () => done(false);
+  img.src = '/api/frame.jpg?overlay=labels&k=' + encodeURIComponent(KEY) + '&t=' + Date.now();
+  setTimeout(() => { if (frameLoading && img.src) { img.src = ''; frameLoading = false; } }, 3000);
+}
+function frameNote() {
+  const n = $('camnote');
+  if (!lastFrameAt) { n.textContent = 'Wrist camera: NO FRAME yet'; n.className = 'stale'; return; }
+  const age = (Date.now() - lastFrameAt) / 1000;
+  if (age > 1.5) { n.textContent = `Wrist camera: STALE, last frame ${age.toFixed(0)} s ago`; n.className = 'stale'; }
+  else { n.textContent = 'Wrist camera: live. Object ids are drawn on the image.'; n.className = ''; }
+}
+
+pollScene();
+loadFrame();
+setInterval(pollScene, 500);
+setInterval(loadFrame, 333);
+setInterval(frameNote, 500);
+</script>
+</body>
+</html>
